@@ -8,11 +8,15 @@ ALLOWED_TAGS = {
 ALLOWED_ATTRIBUTES = {"a": {"href", "title"}, "img": {"src", "alt", "title"}, "th": {"align"}, "td": {"align"}}
 
 
-def clean_html(html):
-    """Санитизация HTML из внешних источников (словари, markdown пользователей)."""
+def clean_html(html, links=True):
+    """Санитизация HTML из внешних источников (словари, markdown пользователей).
+
+    links=False — ссылки убираются, текст остаётся (для статей во всплывающем переводе:
+    относительные ссылки Wiktionary вели бы на несуществующие страницы нашего сайта).
+    """
     return nh3.clean(
         html,
-        tags=ALLOWED_TAGS,
+        tags=ALLOWED_TAGS if links else ALLOWED_TAGS - {"a"},
         attributes=ALLOWED_ATTRIBUTES,
         url_schemes={"http", "https", "mailto"},
         link_rel="noopener noreferrer nofollow",

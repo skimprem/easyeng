@@ -72,6 +72,8 @@
         (r !== first && r.translations.length ? '<div class="tr-opts small">' + options(r.translations, r.headword) + "</div>" : "") +
         (r.html || "") + "</section>");
     details.innerHTML = sections.join("");
+    // Ссылки из статей (в т. ч. закэшированных) ведут на несуществующие страницы — оставляем только текст
+    details.querySelectorAll("a").forEach((a) => a.replaceWith(...a.childNodes));
     numberOptions();
     setStar(data.vocab);
     more.hidden = sections.length === 0;

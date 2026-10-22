@@ -11,7 +11,8 @@ from django.urls import reverse
 
 from dictionary.importers import ImportError_, import_dictionary
 from dictionary.models import Dictionary
-from dictionary.providers.local import short_translations
+from dictionary.providers.local import mark_translations, short_translations
+from dictionary.providers.wiktionary import WiktionaryProvider
 from dictionary.service import lookup
 from dictionary.text import candidates, clean_word
 
@@ -93,6 +94,31 @@ class ImportTests(TestCase):
             path.write_bytes(b"\0\1\2")
             with self.assertRaises(ImportError_):
                 import_dictionary(path, "en", "ru")
+
+    def test_mark_translations_makes_every_translation_pinnable(self):
+        html = ("<div><div>verb</div><ol><li>To move.<ol><li><div>ходи́ть</div></li><li><div>&quot;идти&quot;</div></li>"
+                "</ol></li></ol></div>")
+        marked = mark_translations(html, "go")
+        self.assertIn('<button type="button" class="tr-opt" data-tr="ходить" data-hw="go">ходи́ть</button>', marked)
+        self.assertIn('data-tr="&quot;идти&quot;"', marked)  # кавычки в атрибуте экранированы
+        self.assertIn("<div>verb</div>", marked)  # помета части речи — не перевод
+        self.assertIn("<li>To move.", marked)  # толкование не трогаем
+        # TSV: переводы в <li>
+        self.assertIn('data-tr="яблоко"', mark_translations("<ol><li>яблоко</li></ol>", "apple"))
+
+    def test_local_lookup_returns_marked_html(self):
+        d = Dictionary.objects.create(name="D", source_lang="en", target_lang="ru", format="tsv")
+        d.entries.create(headword="cat", key="cat", definition="<ol><li>кот</li><li>кошка</li></ol>")
+        html = lookup("cat", "en", "ru", providers=["local"])["results"][0]["html"]
+        self.assertEqual(html.count('class="tr-opt"'), 2)
+
+    def test_wiktionary_links_are_removed(self):
+        data = {"en": [{"partOfSpeech": "Adjective", "definitions": [
+            {"definition": 'Not <a rel="mw:WikiLink" href="/wiki/wanting">wanting</a> to act'}]}]}
+        with mock.patch.object(WiktionaryProvider, "get_json", return_value=data):
+            html = WiktionaryProvider().lookup("reluctant", "en", "ru")[0].html
+        self.assertNotIn("<a", html)
+        self.assertIn("Not wanting to act", html)
 
     def test_short_translations_skip_part_of_speech(self):
         html = "<div>/ɡoʊ/<br><div>noun</div><ol><li>A turn.<div>о́чередь</div></li></ol></div>"

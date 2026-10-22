@@ -35,4 +35,4 @@ class WiktionaryProvider(OnlineProvider):
                 parts.append(f"<p><em>{sec.get('partOfSpeech', '')}</em></p><ol>{items}</ol>")
         if not parts:
             return []
-        return [LookupResult(provider=self.key, source=self.name, headword=word, html=clean_html("".join(parts)))]
+        return [LookupResult(provider=self.key, source=self.name, headword=word, html=clean_html("".join(parts), links=False))]

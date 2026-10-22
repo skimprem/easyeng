@@ -1,5 +1,5 @@
 import re
-from html import unescape
+from html import escape, unescape
 
 from django.db.models import Q
 
@@ -45,7 +45,7 @@ class LocalProvider(Provider):
                     provider=self.key, source=e.dictionary.name, headword=e.headword
                 )
             r.translations = merge_unique(r.translations, short_translations(e.definition))
-            r.html += e.definition
+            r.html += mark_translations(e.definition, e.headword)
         return list(by_dict.values())
 
 
@@ -57,6 +57,30 @@ def merge_unique(a, b, limit=MAX_TRANSLATIONS):
             seen.add(x.lower())
             result.append(x)
     return result
+
+
+def _is_translation(text):
+    return text.strip().lower() not in POS_WORDS
+
+
+def mark_translations(definition_html, headword):
+    """Превращает переводы в статье в кнопки — чтобы закрепить над словом любой из них.
+
+    Те же правила, что в short_translations(): листовые <div> (кроме помет части
+    речи), а если таких нет — листовые <li>. Толкования на языке оригинала не трогаем.
+    """
+    use_divs = any(_is_translation(i) for i in LEAF_DIV_RE.findall(definition_html))
+    regex, tag = (LEAF_DIV_RE, "div") if use_divs else (LEAF_LI_RE, "li")
+
+    def button(m):
+        text = m.group(1)  # уже экранированный HTML из санитизированной статьи
+        value = STRESS_RE.sub("", unescape(text)).strip()
+        if not value or (tag == "div" and not _is_translation(text)):
+            return m.group(0)
+        return (f'<{tag}><button type="button" class="tr-opt" data-tr="{escape(value)}" '
+                f'data-hw="{escape(headword)}">{text}</button></{tag}>')
+
+    return regex.sub(button, definition_html)
 
 
 def short_translations(definition_html):

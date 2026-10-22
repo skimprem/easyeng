@@ -252,6 +252,12 @@ dialog.confirm p { margin: 0 0 1.2rem; }
   background: color-mix(in srgb, var(--pop-text) 12%, transparent);
 }
 .tr-opts.small { margin-bottom: .3rem; }
+/* Переводы внутри статьи «Подробнее» — тоже кнопки: клик закрепляет перевод */
+.pop-details .tr-opt {
+  margin: 1px 0 1px -.35rem; font-size: inherit; font-weight: 500; opacity: 1;
+  text-decoration: underline dotted color-mix(in srgb, var(--pop-text) 45%, transparent); text-underline-offset: 3px;
+}
+.pop-details .tr-opt:hover { text-decoration: none; }
 .tr-opts.small .tr-opt { font-size: .85rem; font-weight: 400; }
 .pop-main .src { display: block; font-size: .72rem; opacity: .5; font-weight: 400; margin-top: .2rem; }
 .pop-main .none { opacity: .7; font-weight: 400; font-size: .95rem; }
