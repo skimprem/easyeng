@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "library",
     "dictionary",
     "vocab",
+    "course",
 ]
 
 MIDDLEWARE = [

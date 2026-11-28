@@ -10,4 +10,5 @@ urlpatterns = [
     path("texts/", include("library.urls")),
     path("dictionaries/", include("dictionary.urls")),
     path("vocab/", include("vocab.urls")),
+    path("course/", include("course.urls")),
 ]

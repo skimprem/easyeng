@@ -1,0 +1,32 @@
+# Pre-intermediate (A2–B1).
+#
+# Урок устроен как разворот учебника: пронумерованные разделы (Vocabulary / Grammar / Pronunciation /
+# Listening / Reading / Speaking / Writing), внутри — шаги a, b, c; правило, рамки-подсказки,
+# аудирование, ролевые игры, Practical English и домашнее задание в стиле рабочей тетради.
+# Темы уроков (G/V/P) взяты из программы уровня; все тексты, диалоги, персонажи, упражнения
+# и иллюстрации — собственные.
+#
+# Загрузка: manage.py import_course content/preintermediate/course.yaml
+# Форматы шагов — course/grading.py. Ключи шагов (key) не меняйте: к ним привязан прогресс.
+
+level:
+  slug: pre-intermediate
+  title: Pre-intermediate
+  cefr: A2–B1
+  description: >-
+    Для тех, кто знает базовую грамматику и хочет заговорить свободнее. В каждом уроке —
+    грамматика, лексика и произношение плюс аудирование, чтение, говорение и письмо;
+    к каждому уроку есть домашнее задание.
+
+units:
+  - number: 1
+    title: People and questions
+    description: >-
+      Знакомство и вопросы, внешность и характер, одежда и описание картинки.
+      Practical English — как сообщить о проблеме и встретить старого друга.
+    lessons:
+      - include: unit1/1a.yaml
+      - include: unit1/1b.yaml
+      - include: unit1/1c.yaml
+      - include: unit1/pe1.yaml
+      - include: unit1/review.yaml

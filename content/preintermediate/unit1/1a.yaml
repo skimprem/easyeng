@@ -1,0 +1,448 @@
+slug: 1a
+code: 1A
+title: "Questions, questions"
+grammar: word order in questions
+vocabulary: common verb phrases
+pronunciation: the alphabet
+goals:
+  - задавать вопросы с be, can и do / does / did в правильном порядке слов
+  - поддерживать разговор уточняющими вопросами
+  - называть буквы и понимать их на слух — продиктовать имя, e-mail, адрес
+can_do:
+  - ask and answer questions about everyday life and the past
+  - keep a conversation going with follow-up questions
+  - spell my name, email and address and understand someone spelling theirs
+teacher_tips: |
+  Для русскоязычных учеников главная ловушка — вопрос без вспомогательного глагола, только с интонацией
+  («You work here?»), и прямой порядок после вопросительного слова («Where your sister works?»).
+  Отрабатывайте схему Question word – Auxiliary – Subject – Verb устно, по цепочке.
+  В алфавите чаще всего путают A / E / I, G / J, K / Q и R. Хорошо работает мини-диктант e-mail-адресов в парах.
+
+scripts:
+  club:
+    title: "Speak Easy Club: the questionnaire"
+    voices: {Mia: f}
+    lines:
+      - [Mia, "Hi everyone, and welcome to the Speak Easy Club! Here are our questions for new members."]
+      - [Mia, "One. What do you do in your free time?"]
+      - [Mia, "Two. How often do you go to the gym or do any sport?"]
+      - [Mia, "Three. What kind of podcasts do you listen to?"]
+      - [Mia, "Four. Can you play a musical instrument?"]
+      - [Mia, "Five. What time do you usually get up at the weekend?"]
+      - [Mia, "Six. Do you have any pets?"]
+      - [Mia, "Seven. Where did you have your last holiday?"]
+      - [Mia, "Eight. What series are you watching at the moment?"]
+      - [Mia, "Nine. What did you have for dinner last night?"]
+      - [Mia, "Ten. Why do you want to speak English?"]
+  follow:
+    title: "Two conversations"
+    voices: {Ben: m, Olga: f, Sam: m, Lucy: f}
+    lines:
+      - [Ben, "Do you play any sports, Olga?"]
+      - [Olga, "Yes, I do. I play volleyball."]
+      - [Ben, "Really? Where do you play?"]
+      - [Olga, "At a sports centre near my office. What about you?"]
+      - [Ben, "Me? I just go running. It's cheaper!"]
+      - [Sam, "Did you go anywhere at the weekend, Lucy?"]
+      - [Lucy, "Yes, I went to the mountains with my brother."]
+      - [Sam, "Oh, nice! How did you get there?"]
+      - [Lucy, "We drove. It took four hours. Did you do anything special?"]
+      - [Sam, "Not really. I stayed at home and cooked."]
+  letters:
+    title: "Letter groups"
+    voices: {Narrator: f}
+    lines:
+      - [Narrator, "Day: A. H. J. K."]
+      - [Narrator, "See: B. C. D. E. G. P. T. V."]
+      - [Narrator, "Bed: F. L. M. N. S. X. Z."]
+      - [Narrator, "My: I. Y."]
+      - [Narrator, "Go: O."]
+      - [Narrator, "You: Q. U. W."]
+      - [Narrator, "Far: R."]
+  forms:
+    title: "Five conversations"
+    voices: {Receptionist: f, Martin: m, Nurse: m, Mrs Clark: f, Driver: m, Woman: f, Librarian: f, Student: m, Operator: m, Customer: f}
+    lines:
+      - [Receptionist, "Welcome to Fit Zone. Can I have your surname, please?"]
+      - [Martin, "Yes, it's Hobbs. H, O, double B, S."]
+      - [Receptionist, "Thanks, Mr Hobbs. And your phone number?"]
+      - [Martin, "It's 07734 218 590."]
+      - [Nurse, "Good morning, Dental Care. How can I help?"]
+      - [Mrs Clark, "Hello, I'd like to book an appointment. My name is Clark, Helen Clark."]
+      - [Nurse, "And what's your date of birth, Mrs Clark?"]
+      - [Mrs Clark, "The fourteenth of May, nineteen eighty-two."]
+      - [Driver, "Hi, I have a parcel for flat twelve. Is this Kings Road?"]
+      - [Woman, "No, this is Kingsley Road. K, I, N, G, S, L, E, Y. Kings Road is the next street on the left."]
+      - [Librarian, "To get a library card I need your email address."]
+      - [Student, "Sure. It's tom dot vargas at mail dot com. Vargas is V, A, R, G, A, S."]
+      - [Operator, "City Taxis. Where do you want to go?"]
+      - [Customer, "To the train station, please. I'm at 46 Oak Street."]
+      - [Operator, "46 Oak Street. The car will be there in ten minutes."]
+
+sections:
+  - title: VOCABULARY & SPEAKING
+    subtitle: common verb phrases
+    steps:
+      - key: 1a-verbs-words
+        type: words
+        instructions: "Прослушайте сочетания (🔊) и добавьте их в словарик."
+        data:
+          words:
+            - {en: "be born", ru: "родиться", example: "My brother was born in March."}
+            - {en: "get up", ru: "вставать (с постели)", example: "I get up at seven on weekdays."}
+            - {en: "go to bed", ru: "ложиться спать", example: "We usually go to bed after midnight."}
+            - {en: "have lunch", ru: "обедать", example: "Where do you have lunch?"}
+            - {en: "do sport", ru: "заниматься спортом", example: "Do you do any sport?"}
+            - {en: "go to the gym", ru: "ходить в спортзал", example: "She goes to the gym twice a week."}
+            - {en: "listen to podcasts", ru: "слушать подкасты", example: "I listen to podcasts on the bus."}
+            - {en: "watch a series", ru: "смотреть сериал", example: "What series are you watching?"}
+            - {en: "play an instrument", ru: "играть на инструменте", example: "Can you play an instrument?"}
+            - {en: "have a pet", ru: "держать домашнее животное", example: "Do you have any pets?"}
+            - {en: "go on holiday", ru: "ехать в отпуск", example: "Where did you go on holiday?"}
+            - {en: "go out", ru: "выходить куда-нибудь (развлечься)", example: "We go out on Friday nights."}
+
+      - key: 1a-club-gap
+        type: gap
+        instructions: "Это анкета для новых участников разговорного клуба. Вставьте глагол из списка."
+        data:
+          bank: ["do", "go", "listen", "play", "get", "have", "have", "watching", "want"]
+          items:
+            - {text: "What do you ___ in your free time?", answers: ["do"]}
+            - {text: "How often do you ___ to the gym or do any sport?", answers: ["go"]}
+            - {text: "What kind of podcasts do you ___ to?", answers: ["listen"]}
+            - {text: "Can you ___ a musical instrument?", answers: ["play"]}
+            - {text: "What time do you usually ___ up at the weekend?", answers: ["get"]}
+            - {text: "Do you ___ any pets?", answers: ["have"]}
+            - {text: "Where did you ___ your last holiday?", answers: ["have"]}
+            - {text: "What series are you ___ at the moment?", answers: ["watching"]}
+            - {text: "Why do you ___ to speak English?", answers: ["want"]}
+
+      - key: 1a-club-listen
+        type: listen
+        audio: club
+        instructions: "Послушайте организатора клуба и проверьте свои ответы."
+
+      - key: 1a-tip-follow
+        type: rule
+        title: "Keep the conversation going"
+        category: speaking
+        data:
+          body: |
+            Короткий ответ «Yes» или «No» быстро заканчивает разговор. Чтобы он продолжался:
+            - покажите интерес: *Really? · Oh, nice! · Me too!*
+            - задайте **уточняющий вопрос**: *Do you play any sports? — Yes, volleyball. — **Where do you play?***
+            - верните вопрос собеседнику: ***What about you?*** / ***And you?***
+
+      - key: 1a-club-speak
+        type: speak
+        category: speaking
+        instructions: "Ответьте вслух на вопросы анкеты. После каждого ответа добавьте одну деталь и верните вопрос: «What about you?»"
+        data:
+          prompts:
+            - "What do you do in your free time?"
+            - "How often do you go to the gym or do any sport?"
+            - "What time do you usually get up at the weekend?"
+            - "Where did you have your last holiday?"
+            - "Why do you want to speak English?"
+          phrases: ["Really?", "Oh, nice!", "Me too.", "What about you?", "And you?"]
+
+  - title: GRAMMAR
+    subtitle: word order in questions
+    steps:
+      - key: 1a-correct-question
+        type: choice
+        instructions: "Какой вопрос правильный?"
+        data:
+          items:
+            - {options: ["Where your parents live?", "Where do your parents live?"], answer: 1}
+            - {options: ["Did you enjoy the concert?", "Did you enjoyed the concert?"], answer: 0}
+            - {options: ["What kind of films you like?", "What kind of films do you like?"], answer: 1}
+            - {options: ["Is your flat big?", "Does your flat is big?"], answer: 0}
+            - {options: ["When did they move to Minsk?", "When they moved to Minsk?"], answer: 0}
+            - {options: ["Does your boss speaks English?", "Does your boss speak English?"], answer: 1}
+            - {options: ["Who do you share a flat with?", "With who you share a flat?"], answer: 0}
+            - {options: ["Can you to drive?", "Can you drive?"], answer: 1}
+
+      - key: 1a-rule
+        type: rule
+        title: "Порядок слов в вопросе"
+        category: grammar
+        data:
+          body: |
+            **Be и can** — подлежащее и глагол меняются местами:
+            *Your sister is a doctor.* → **Is your sister** a doctor? · *They can swim.* → **Can they** swim?
+
+            **Остальные глаголы** — нужен вспомогательный *do / does / did*:
+
+            | Question word | Auxiliary | Subject | Verb |
+            |---|---|---|---|
+            |  | **Do** | you | eat meat? |
+            | How often | **does** | Ivan | call you? |
+            | Where | **did** | you | park the car? |
+
+            После *does / did* глагол — в начальной форме: *Where does he **work**?* (❌ works), *Did she **call**?* (❌ called).
+
+            Предлог обычно в конце: *Who are you waiting **for**? · What is the film **about**?*
+
+            ⚠️ По-русски вопрос можно задать интонацией («Ты работаешь здесь?»), по-английски нужен вспомогательный глагол:
+            ❌ *You work here?* → ✅ **Do you work here?**
+
+      - key: 1a-aux-gap
+        type: gap
+        instructions: "Вставьте do, does, did, is, are, was, were или can."
+        data:
+          items:
+            - {text: "How often ___ your brother call you?", answers: ["does"]}
+            - {text: "___ you sleep well last night?", answers: ["Did"]}
+            - {text: "Where ___ your grandparents live?", answers: ["do"]}
+            - {text: "___ your cousin born in Kazan?", answers: ["Was"]}
+            - {text: "___ you ride a bike? — Yes, since I was six.", answers: ["Can"]}
+            - {text: "Who ___ you waiting for?", answers: ["are"]}
+            - {text: "What time ___ the train leave yesterday?", answers: ["did"]}
+            - {text: "___ there a bus stop near your house?", answers: ["Is"]}
+            - {text: "Where ___ you on New Year's Eve?", answers: ["were"]}
+            - {text: "What ___ this word mean?", answers: ["does"]}
+
+      - key: 1a-order
+        type: order
+        instructions: "Соберите вопрос: нажимайте на слова по порядку (нажатие на слово в ответе возвращает его)."
+        data:
+          items:
+            - {words: ["books", "do", "kind", "read", "what", "you", "of"], answer: "What kind of books do you read?"}
+            - {words: ["live", "your", "where", "does", "brother"], answer: "Where does your brother live?"}
+            - {words: ["you", "weekend", "do", "what", "last", "did"], answer: "What did you do last weekend?"}
+            - {words: ["cook", "can", "Italian", "food", "you"], answer: "Can you cook Italian food?"}
+            - {words: ["born", "your", "where", "were", "parents"], answer: "Where were your parents born?"}
+            - {words: ["work", "who", "with", "you", "do"], answer: "Who do you work with?"}
+            - {words: ["finish", "time", "work", "does", "she", "what"], answer: "What time does she finish work?"}
+
+      - key: 1a-follow-listen
+        type: listen
+        audio: follow
+        instructions: "Послушайте два коротких разговора. Обратите внимание, как люди задают уточняющие вопросы."
+
+      - key: 1a-follow-gap
+        type: gap
+        instructions: "Допишите уточняющий вопрос (одно-два слова в каждом пропуске)."
+        data:
+          items:
+            - {text: "Do you play any sports? — Yes, volleyball. — Where ___ you ___?", answers: ["do", "play"]}
+            - {text: "Did you go anywhere at the weekend? — Yes, to the mountains. — How ___ you ___ there?", answers: ["did", "get"]}
+            - {text: "Do you have any pets? — Yes, a cat. — What ___ its name?", answers: ["is|'s"]}
+            - {text: "Can you speak any other languages? — Yes, German. — Where ___ you learn it?", answers: ["did"]}
+            - {text: "Did you watch anything good last night? — Yes, a film. — What ___ it about?", answers: ["was"]}
+            - {text: "Does your sister work? — Yes, in a bank. — ___ she like it?", answers: ["Does"]}
+
+      - key: 1a-mingle
+        type: speak
+        category: speaking
+        instructions: "Задайте каждый вопрос (одногруппнику, партнёру или себе вслух). Если ответ «Yes», задайте ещё один уточняющий вопрос."
+        data:
+          prompts:
+            - "Do you drink a lot of coffee? → How many cups…?"
+            - "Did you go to bed late last night? → What time…?"
+            - "Do you listen to podcasts? → Which…?"
+            - "Did you buy anything online last week? → What…?"
+            - "Can you cook? → What… best?"
+
+  - title: PRONUNCIATION
+    subtitle: the alphabet
+    steps:
+      - key: 1a-letters-tip
+        type: rule
+        title: "The alphabet: letters and sounds"
+        category: pronunciation
+        data:
+          body: |
+            Буквы английского алфавита делятся на группы по гласному звуку в их названии.
+            Запомните группу по ключевому слову:
+
+            | /eɪ/ **day** | /iː/ **see** | /e/ **bed** | /aɪ/ **my** | /əʊ/ **go** | /uː/ **you** | /ɑː/ **far** |
+            |---|---|---|---|---|---|---|
+            | A H J K | B C D E G P T V | F L M N S X Z | I Y | O | Q U W | R |
+
+            Самые коварные пары: **E** /iː/ и **I** /aɪ/, **G** /dʒiː/ и **J** /dʒeɪ/, **A** /eɪ/ и **R** /ɑː/.
+            Двойные буквы читаются так: *double L, double S*.
+
+      - key: 1a-letters-listen
+        type: listen
+        audio: letters
+        instructions: "Послушайте группы букв и повторите их вслух."
+
+      - key: 1a-letter-sort
+        type: choice
+        instructions: "В какой группе эта буква? Назовите её вслух (или нажмите 🔊) и выберите ключевое слово."
+        data:
+          inline: true
+          items:
+            - {text: "K", say: "K", options: ["day", "see", "bed"], answer: 0}
+            - {text: "G", say: "G", options: ["day", "see", "you"], answer: 1}
+            - {text: "X", say: "X", options: ["see", "bed", "my"], answer: 1}
+            - {text: "Y", say: "Y", options: ["you", "my", "day"], answer: 1}
+            - {text: "Q", say: "Q", options: ["you", "go", "see"], answer: 0}
+            - {text: "R", say: "R", options: ["day", "far", "bed"], answer: 1}
+            - {text: "J", say: "J", options: ["day", "see", "my"], answer: 0}
+            - {text: "E", say: "E", options: ["bed", "see", "my"], answer: 1}
+            - {text: "I", say: "I", options: ["see", "my", "day"], answer: 1}
+            - {text: "W", say: "W", options: ["go", "bed", "you"], answer: 2}
+
+      - key: 1a-spelling
+        type: gap
+        category: listening
+        instructions: "Нажмите 🔊 — слово продиктуют по буквам. Запишите его."
+        data:
+          items:
+            - {text: "Surname: ___", answers: ["Fenwick"], say: "F. E. N. W. I. C. K."}
+            - {text: "City: ___", answers: ["York"], say: "Y. O. R. K."}
+            - {text: "First name: ___", answers: ["Gemma"], say: "G. E. double M. A."}
+            - {text: "Street: ___ Lane", answers: ["Quayle"], say: "Q. U. A. Y. L. E."}
+            - {text: "Postcode: ___", answers: ["JR4 9HX"], say: "J. R. four. nine. H. X."}
+            - {text: "Email: ___@post.com", answers: ["ivy.rhodes"], say: "I. V. Y. dot. R. H. O. D. E. S."}
+
+      - key: 1a-spell-speak
+        type: speak
+        instructions: "Продиктуйте по буквам свои данные. Запишите себя и проверьте, не перепутали ли вы E / I, G / J, A / R."
+        data:
+          prompts:
+            - "your first name and surname"
+            - "the name of your street"
+            - "your email address"
+            - "the name of your favourite singer or band"
+
+  - title: LISTENING & SPEAKING
+    steps:
+      - key: 1a-forms-gap
+        type: gap
+        audio: forms
+        instructions: "Послушайте пять разговоров и запишите информацию."
+        data:
+          items:
+            - {text: "1 Surname: ___", answers: ["Hobbs"]}
+            - {text: "1 Phone number: ___", answers: ["07734 218 590|07734218590"]}
+            - {text: "2 Date of birth: ___ May 1982", answers: ["14|14th|fourteenth"]}
+            - {text: "3 Street: ___ Road", answers: ["Kingsley"]}
+            - {text: "4 Email: ___@mail.com", answers: ["tom.vargas"]}
+            - {text: "5 Address: ___ Oak Street", answers: ["46"]}
+
+      - key: 1a-forms-match
+        type: match
+        instructions: "Где происходит каждый разговор?"
+        data:
+          left_title: Разговор
+          right_title: Ситуация
+          pairs:
+            - ["1", "joining a gym"]
+            - ["2", "booking a dentist appointment"]
+            - ["3", "delivering a parcel"]
+            - ["4", "getting a library card"]
+            - ["5", "ordering a taxi"]
+
+      - key: 1a-form-roleplay
+        type: speak
+        instructions: "Ролевая игра: вы записываетесь в спортзал. Сыграйте обе роли (или с партнёром) и запишите себя."
+        data:
+          roles:
+            A: "Администратор. Узнайте имя и фамилию (попросите продиктовать по буквам), адрес, телефон и e-mail."
+            B: "Посетитель. Отвечайте, диктуйте по буквам. В конце спросите, во сколько открывается зал."
+          phrases: ["Can you spell that, please?", "What's your phone number?", "Sorry, was that M or N?", "What time do you open?"]
+
+homework:
+  - title: VOCABULARY
+    steps:
+      - key: 1a-hw-match
+        type: match
+        instructions: "Соедините глагол с продолжением."
+        data:
+          pairs:
+            - ["play", "the piano"]
+            - ["do", "yoga"]
+            - ["go", "swimming"]
+            - ["watch", "a football match"]
+            - ["listen to", "the radio"]
+            - ["have", "a dog"]
+            - ["speak", "three languages"]
+            - ["live", "in a flat"]
+            - ["read", "the news online"]
+
+      - key: 1a-hw-conv
+        type: gap
+        instructions: "Вставьте одно пропущенное слово."
+        data:
+          items:
+            - {text: "A: What time do you usually ___ to bed? B: At about eleven.", answers: ["go"]}
+            - {text: "A: Do you ___ any sport? B: Yes, I play tennis.", answers: ["do"]}
+            - {text: "A: Where did you ___ on holiday? B: To Turkey.", answers: ["go"]}
+            - {text: "A: What do you usually have for ___? B: A salad or some soup.", answers: ["lunch"]}
+            - {text: "A: Can you ___ an instrument? B: Yes, the guitar.", answers: ["play"]}
+            - {text: "A: Where were you ___? B: In Tula, in 1999.", answers: ["born"]}
+
+  - title: GRAMMAR
+    steps:
+      - key: 1a-hw-circle
+        type: choice
+        instructions: "Выберите правильный вариант."
+        data:
+          items:
+            - {options: ["What does your mum do?", "What your mum does?"], answer: 0}
+            - {options: ["Are you tired?", "Do you are tired?"], answer: 0}
+            - {options: ["Where did she buy that coat?", "Where she bought that coat?"], answer: 0}
+            - {options: ["How many brothers you have?", "How many brothers do you have?"], answer: 1}
+            - {options: ["Is there a lift in this building?", "There is a lift in this building?"], answer: 0}
+            - {options: ["What are you talking about?", "About what you are talking?"], answer: 0}
+
+      - key: 1a-hw-order
+        type: order
+        instructions: "Соберите вопрос."
+        data:
+          items:
+            - {words: ["you", "often", "how", "cinema", "go", "do", "the", "to"], answer: "How often do you go to the cinema?"}
+            - {words: ["languages", "speak", "she", "does", "many", "how"], answer: "How many languages does she speak?"}
+            - {words: ["English", "start", "learning", "when", "did", "you"], answer: "When did you start learning English?"}
+            - {words: ["about", "is", "book", "what", "the"], answer: "What is the book about?|What's the book about?"}
+            - {words: ["the", "can", "open", "you", "window"], answer: "Can you open the window?"}
+
+  - title: READING
+    steps:
+      - key: 1a-hw-text
+        type: text
+        title: "My language exchange"
+        data:
+          body: |
+            Every Thursday evening I meet Carlos in a small café near the university. I help him with his Russian,
+            and he helps me with my English. We call it our **language exchange**.
+
+            We always start with the same questions: *How was your week? What did you do at the weekend?*
+            Carlos speaks quickly, so I often ask him to repeat things. At first I was shy, and I only answered
+            his questions. Now I ask questions too, and our conversations are much longer.
+
+            Carlos is from Valencia. He works for a travel company and wants to move to Saint Petersburg next year.
+            He can already read Russian, but he finds our verbs very difficult. I find English pronunciation difficult,
+            especially words like *thought* and *through*. We laugh a lot.
+
+            My advice? Find a partner, meet regularly, and don't worry about mistakes.
+          glossary:
+            - {w: "language exchange", d: "встречи, на которых двое учат друг друга своим языкам"}
+            - {w: "regularly", d: "регулярно"}
+
+      - key: 1a-hw-text-q
+        type: choice
+        instructions: "Выберите правильный ответ."
+        data:
+          items:
+            - {text: "How often do they meet?", options: ["every day", "once a week", "once a month"], answer: 1}
+            - {text: "What does Carlos do?", options: ["He's a student.", "He's a teacher.", "He works for a travel company."], answer: 2}
+            - {text: "Why does the writer ask Carlos to repeat things?", options: ["He speaks quickly.", "He speaks quietly.", "He uses difficult words."], answer: 0}
+            - {text: "What does Carlos find difficult?", options: ["reading Russian", "Russian verbs", "pronunciation"], answer: 1}
+            - {text: "How are their conversations different now?", options: ["They are shorter.", "They are longer.", "They are only in English."], answer: 1}
+
+  - title: WRITING
+    steps:
+      - key: 1a-hw-write
+        type: write
+        data:
+          prompt: "К вам в группу пришёл новый ученик. Напишите 8 вопросов, которые вы ему зададите: минимум два с be, один с can, два в Past Simple и два уточняющих вопроса."
+          min_words: 40
+          checklist:
+            - "в каждом вопросе есть вспомогательный глагол (или be / can)"
+            - "после does / did — начальная форма глагола"
+            - "предлоги — в конце вопроса (Who do you live with?)"

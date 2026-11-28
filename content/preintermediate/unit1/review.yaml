@@ -1,0 +1,94 @@
+slug: review
+code: R1
+kind: review
+title: "Review and check"
+goals:
+  - повторить грамматику, лексику и произношение юнита 1
+  - понимать короткие ответы разных людей в живой речи
+can_do:
+  - use questions, the present simple and the present continuous correctly
+  - describe people, clothes and where things are
+teacher_tips: |
+  Урок повторения можно дать как самостоятельную работу. «Уличные интервью» — проверка понимания
+  быстрой живой речи; перед прослушиванием попросите учеников ответить на те же вопросы сами.
+
+scripts:
+  street:
+    title: "On the street"
+    voices: {Reporter: f, Dan: m, Elif: f, Marco: m, Grace: f}
+    lines:
+      - [Reporter, "Excuse me, can I ask you a few questions? What do you do, and what are you doing today?"]
+      - [Dan, "I'm a bus driver. Today's my day off, so I'm buying a present for my wife. It's her birthday tomorrow."]
+      - [Reporter, "And you?"]
+      - [Elif, "I'm a student. I study chemistry. Right now I'm going to the library — I have an exam on Friday."]
+      - [Reporter, "How would you describe your best friend?"]
+      - [Marco, "My best friend is called Luca. He's tall and he has very curly hair. He's really generous, but he's always late!"]
+      - [Reporter, "What do you usually wear at the weekend?"]
+      - [Grace, "Jeans and trainers, always. During the week I wear a suit for work, so at the weekend I want to be comfortable."]
+
+sections:
+  - title: GRAMMAR
+    steps:
+      - key: r1-quiz
+        type: choice
+        instructions: "Выберите правильный вариант."
+        data:
+          items:
+            - {text: "Where ___ your parents live?", options: ["do", "does", "are"], answer: 0}
+            - {text: "___ you at the party on Saturday?", options: ["Did", "Were", "Was"], answer: 1}
+            - {text: "She ___ coffee in the morning.", options: ["never drinks", "doesn't never drink", "drinks never"], answer: 0}
+            - {text: "He ___ late for work.", options: ["always is", "is always", "always"], answer: 1}
+            - {text: "Shh! I ___ to the news.", options: ["listen", "am listening", "listening"], answer: 1}
+            - {text: "I ___ your name. Can you spell it?", options: ["don't remember", "am not remembering", "not remember"], answer: 0}
+            - {text: "What ___ last night?", options: ["you did", "did you do", "did you"], answer: 1}
+            - {text: "How often ___ to the gym?", options: ["does he go", "he goes", "does he goes"], answer: 0}
+
+  - title: VOCABULARY
+    steps:
+      - key: r1-vocab
+        type: choice
+        instructions: "Выберите правильное слово."
+        data:
+          items:
+            - {text: "He doesn't have any hair. He's ___.", options: ["bald", "blonde", "slim"], answer: 0}
+            - {text: "She never shares anything. She's so ___!", options: ["generous", "mean", "kind"], answer: 1}
+            - {text: "It's cold — put on a ___.", options: ["sweater", "T-shirt", "cap"], answer: 0}
+            - {text: "The keys are ___ the table, next to my phone.", options: ["on", "in", "between"], answer: 0}
+            - {text: "Do you ___ any sport?", options: ["make", "do", "play"], answer: 1}
+            - {text: "What does she ___ like? — She's tall with red hair.", options: ["look", "is", "be"], answer: 0}
+
+  - title: PRONUNCIATION
+    steps:
+      - key: r1-pron
+        type: choice
+        instructions: "Какое слово звучит иначе?"
+        data:
+          items:
+            - {text: "Letters: which letter has a different vowel sound?", options: ["A", "J", "E"], answer: 2}
+            - {text: "Endings: which -s is different?", options: ["works", "lives", "plays"], answer: 0}
+            - {text: "Which word has /ɜː/?", options: ["sweater", "shirt", "jacket"], answer: 1}
+            - {text: "Which -es is a separate syllable /ɪz/?", options: ["goes", "watches", "likes"], answer: 1}
+
+  - title: CAN YOU UNDERSTAND THESE PEOPLE?
+    category: listening
+    steps:
+      - key: r1-street
+        type: choice
+        audio: street
+        instructions: "Послушайте четыре коротких интервью на улице и выберите правильный ответ."
+        data:
+          items:
+            - {text: "Dan is buying a present because…", options: ["it's his wife's birthday tomorrow", "he's a bus driver", "it's his day off"], answer: 0}
+            - {text: "Elif is going to the library because…", options: ["she works there", "she has an exam", "she wants a book about chemistry"], answer: 1}
+            - {text: "Marco's friend Luca is…", options: ["short and shy", "tall and generous", "always early"], answer: 1}
+            - {text: "Grace wears jeans at the weekend because…", options: ["she wants to be comfortable", "she doesn't have a suit", "it's cold"], answer: 0}
+
+      - key: r1-speak
+        type: speak
+        category: speaking
+        instructions: "Ответьте на вопросы репортёра сами. Запишите себя и сравните с интервью."
+        data:
+          prompts:
+            - "What do you do, and what are you doing today?"
+            - "How would you describe your best friend?"
+            - "What do you usually wear at the weekend?"

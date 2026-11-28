@@ -1,0 +1,333 @@
+slug: 1c
+code: 1C
+title: "A rainy afternoon"
+grammar: present continuous
+vocabulary: "clothes, prepositions of place"
+pronunciation: "/ə/ and /ɜː/"
+goals:
+  - рассказывать, что происходит сейчас и что изображено на картинке
+  - различать Present Simple и Present Continuous
+  - называть одежду и объяснять, где что находится
+can_do:
+  - describe what people are wearing
+  - say what is happening in a picture
+  - explain where things are in a room
+teacher_tips: |
+  Present Continuous ученики знают, но злоупотребляют им с глаголами состояния («I'm knowing», «I'm liking it»).
+  Дайте правило: like, want, need, know, understand — без -ing.
+  Для предлогов места хорошо работает игра «опиши — нарисуй»: один описывает картинку или комнату, другой рисует.
+  Звук /ə/ — самый частый звук английского и бывает только в безударных слогах; /ɜː/ — долгий, под ударением.
+
+scripts:
+  sounds:
+    title: "/ə/ and /ɜː/"
+    voices: {Narrator: f}
+    lines:
+      - [Narrator, "Schwa, as in teacher: jacket, sweater, trousers, banana, about, doctor."]
+      - [Narrator, "Long sound, as in shirt: skirt, first, work, learn, Thursday, purple."]
+  photographer:
+    title: "A street photographer"
+    voices: {Interviewer: m, Lena: f}
+    lines:
+      - [Interviewer, "Lena, you take photos of strangers in cafés and on the street. How did you start?"]
+      - [Lena, "Ten years ago I was a waitress in a busy café. Every day I watched people — what they wore, how they sat, who they talked to. One day I brought my old camera to work, and that was it."]
+      - [Interviewer, "Do people know you're taking their photo?"]
+      - [Lena, "Not at first. I take the picture, and then I go and talk to them. I always show them the photo, and if they don't like it, I delete it. Most people are happy, actually."]
+      - [Interviewer, "What makes a good café photo?"]
+      - [Lena, "Light, first of all. I love rainy days — the light through a wet window is beautiful. And small details: a dog sleeping under a table, a man who's looking at his phone and isn't drinking his coffee."]
+      - [Interviewer, "What are you working on at the moment?"]
+      - [Lena, "I'm making a book about cafés in five different cities. This month I'm photographing Lisbon. It's raining a lot, so I'm very happy!"]
+  scene:
+    title: "The café picture"
+    voices: {Guide: m}
+    lines:
+      - [Guide, "In this picture we're in a small café. There's a window on the left, and it's raining outside."]
+      - [Guide, "There's a big plant in the corner. There's a picture on the wall, above the table."]
+      - [Guide, "A woman is sitting at the table. She's reading a book. There are two cups on the table, and a dog is sleeping under the table."]
+      - [Guide, "A man in a red coat is standing between the table and the counter. He's looking at his phone."]
+      - [Guide, "Behind the counter there's a barista. He's pouring coffee. The door is on the right, and there's a clock above the door."]
+
+sections:
+  - title: VOCABULARY
+    subtitle: clothes
+    image: course/preintermediate/cafe.svg
+    image_alt: "Кафе в дождливый день: женщина за столом читает книгу, мужчина в красном пальто смотрит в телефон, бариста за стойкой наливает кофе, под столом спит собака"
+    steps:
+      - key: 1c-clothes
+        type: words
+        instructions: "Одежда и аксессуары: прослушайте и добавьте в словарик."
+        data:
+          words:
+            - {en: "trousers", ru: "брюки", ipa: "ˈtraʊzəz"}
+            - {en: "jeans", ru: "джинсы"}
+            - {en: "skirt", ru: "юбка", ipa: "skɜːt"}
+            - {en: "dress", ru: "платье"}
+            - {en: "shirt", ru: "рубашка", ipa: "ʃɜːt"}
+            - {en: "sweater", ru: "свитер", ipa: "ˈswetə"}
+            - {en: "jacket", ru: "куртка, пиджак"}
+            - {en: "coat", ru: "пальто"}
+            - {en: "trainers", ru: "кроссовки", ipa: "ˈtreɪnəz"}
+            - {en: "boots", ru: "ботинки, сапоги"}
+            - {en: "scarf", ru: "шарф"}
+            - {en: "cap", ru: "кепка"}
+            - {en: "apron", ru: "фартук", ipa: "ˈeɪprən"}
+            - {en: "T-shirt", ru: "футболка"}
+            - {en: "earrings", ru: "серьги"}
+            - {en: "glasses", ru: "очки"}
+
+      - key: 1c-wearing
+        type: choice
+        instructions: "Посмотрите на картинку. Кто во что одет?"
+        data:
+          inline: true
+          items:
+            - {text: "a yellow sweater", options: ["the woman", "the man", "the barista"], answer: 0}
+            - {text: "a red coat", options: ["the woman", "the man", "the barista"], answer: 1}
+            - {text: "a white cap", options: ["the woman", "the man", "the barista"], answer: 2}
+            - {text: "blue jeans", options: ["the woman", "the man", "the barista"], answer: 0}
+            - {text: "a grey scarf", options: ["the woman", "the man", "the barista"], answer: 1}
+            - {text: "a green apron", options: ["the woman", "the man", "the barista"], answer: 2}
+            - {text: "white trainers", options: ["the woman", "the man", "the barista"], answer: 0}
+            - {text: "black boots", options: ["the woman", "the man", "the barista"], answer: 1}
+
+  - title: PRONUNCIATION
+    subtitle: "/ə/ and /ɜː/"
+    steps:
+      - key: 1c-tip-schwa
+        type: rule
+        title: "Two sounds"
+        category: pronunciation
+        data:
+          body: |
+            **/ə/** (schwa) — короткий «нейтральный» звук. Бывает **только в безударных слогах**: *jack**e**t, sweat**er**, **a**bout, doct**or***.
+            **/ɜː/** — долгий звук, всегда **под ударением**. Обычно пишется *ir, er, ur, or* после *w*: *sh**ir**t, l**ear**n, Th**ur**sday, w**or**k*.
+
+      - key: 1c-sounds-listen
+        type: listen
+        audio: sounds
+        instructions: "Послушайте и повторите слова."
+
+      - key: 1c-schwa
+        type: choice
+        instructions: "Какой звук в выделенной (заглавными буквами) части слова?"
+        data:
+          inline: true
+          items:
+            - {text: "doctOR", say: "doctor", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "SKIRT", say: "skirt", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "PURple", say: "purple", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "Again", say: "again", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "WORD", say: "word", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "sweatER", say: "sweater", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "FIRST", say: "first", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "pictURE", say: "picture", options: ["/ə/", "/ɜː/"], answer: 0}
+
+      - key: 1c-clothes-speak
+        type: speak
+        category: speaking
+        instructions: "Ответьте вслух."
+        data:
+          prompts:
+            - "What are you wearing today?"
+            - "What do you usually wear at the weekend?"
+            - "What do you wear for a special occasion?"
+            - "What's your favourite piece of clothing? Why?"
+
+  - title: GRAMMAR
+    subtitle: present continuous
+    steps:
+      - key: 1c-picture-gap
+        type: gap
+        instructions: "Посмотрите на картинку (в начале урока) и поставьте глагол в Present Continuous."
+        data:
+          items:
+            - {text: "It ___ outside.", hint: "rain", answers: ["'s raining|is raining"]}
+            - {text: "The woman ___ a book.", hint: "read", answers: ["'s reading|is reading"]}
+            - {text: "The barista ___ coffee.", hint: "pour", answers: ["'s pouring|is pouring"]}
+            - {text: "The man ___ at his phone.", hint: "look", answers: ["'s looking|is looking"]}
+            - {text: "He ___ his coat. He's still wearing it!", hint: "not take off", answers: ["isn't taking off|is not taking off|'s not taking off"]}
+            - {text: "The dog ___ under the table.", hint: "sleep", answers: ["'s sleeping|is sleeping"]}
+
+      - key: 1c-rule
+        type: rule
+        title: "Present Continuous и Present Simple"
+        category: grammar
+        data:
+          body: |
+            **Present Continuous** = *am / is / are* + глагол-**ing**:
+            - действие прямо сейчас: *Sorry, I**'m driving**. I'll call you back.*
+            - временная ситуация «в эти дни»: *She**'s learning** to drive this month.*
+            - что происходит на картинке: *In the picture a man **is standing** near the counter.*
+
+            **Present Simple** — привычки и постоянные факты: *He **works** in a bank.*
+            Сравните: *What **do** you **do**?* (профессия) — *What **are** you **doing**?* (сейчас).
+
+            Глаголы **состояния** обычно без -ing: *like, love, hate, want, need, know, understand, remember, believe.*
+            *I **like** this song.* (❌ I'm liking)
+
+            Правописание -ing: *make → making* (убираем -e), *run → running, sit → sitting* (удваиваем согласную),
+            *lie → lying*, *study → studying*.
+
+      - key: 1c-simple-cont
+        type: choice
+        instructions: "Simple или Continuous?"
+        data:
+          items:
+            - {text: "Look! It ___ again.", options: ["snows", "is snowing"], answer: 1}
+            - {text: "I ___ to work by bus every day.", options: ["go", "am going"], answer: 0}
+            - {text: "Be quiet, please — the baby ___.", options: ["sleeps", "is sleeping"], answer: 1}
+            - {text: "She ___ three languages.", options: ["speaks", "is speaking"], answer: 0}
+            - {text: "I ___ what you mean.", options: ["understand", "am understanding"], answer: 0}
+            - {text: "This week he ___ from home.", options: ["works", "is working"], answer: 1}
+            - {text: "— What ___? — I'm a nurse.", options: ["do you do", "are you doing"], answer: 0}
+            - {text: "— What ___? — I'm looking for my keys.", options: ["do you do", "are you doing"], answer: 1}
+
+      - key: 1c-ing
+        type: gap
+        instructions: "Напишите форму на -ing."
+        data:
+          items:
+            - {text: "run → ___", answers: ["running"]}
+            - {text: "make → ___", answers: ["making"]}
+            - {text: "swim → ___", answers: ["swimming"]}
+            - {text: "study → ___", answers: ["studying"]}
+            - {text: "lie → ___", answers: ["lying"]}
+            - {text: "sit → ___", answers: ["sitting"]}
+            - {text: "write → ___", answers: ["writing"]}
+            - {text: "travel → ___", answers: ["travelling|traveling"]}
+
+  - title: LISTENING
+    steps:
+      - key: 1c-photo-predict
+        type: speak
+        category: speaking
+        instructions: "Вы услышите интервью с уличным фотографом. Перед прослушиванием подумайте вслух: где лучше всего фотографировать людей? Что делает фотографию интересной?"
+        data:
+          prompts:
+            - "Where can you take interesting photos of people?"
+            - "Is it OK to photograph strangers? Why (not)?"
+
+      - key: 1c-photo-q
+        type: choice
+        audio: photographer
+        instructions: "Послушайте Лену и выберите правильный ответ."
+        data:
+          items:
+            - {text: "What was Lena's job ten years ago?", options: ["a photographer", "a waitress", "a journalist"], answer: 1}
+            - {text: "When does she talk to the people in her photos?", options: ["before she takes the photo", "after she takes the photo", "never"], answer: 1}
+            - {text: "What does she do if someone doesn't like the photo?", options: ["She deletes it.", "She sells it.", "She takes another one."], answer: 0}
+            - {text: "Why does she love rainy days?", options: ["Cafés are busy.", "The light is beautiful.", "People stay at home."], answer: 1}
+            - {text: "What is she doing this month?", options: ["She's writing a blog.", "She's photographing Lisbon.", "She's working in a café."], answer: 1}
+
+      - key: 1c-photo-notes
+        type: gap
+        instructions: "Послушайте ещё раз и допишите детали, которые любит Лена."
+        data:
+          items:
+            - {text: "the light through a wet ___", answers: ["window"]}
+            - {text: "a ___ sleeping under a table", answers: ["dog"]}
+            - {text: "a man who isn't drinking his ___", answers: ["coffee"]}
+            - {text: "a book about cafés in ___ different cities", answers: ["five|5"]}
+
+  - title: VOCABULARY
+    subtitle: prepositions of place
+    image: course/preintermediate/cafe.svg
+    image_alt: "Та же картинка кафе"
+    steps:
+      - key: 1c-prepositions
+        type: gap
+        instructions: "Посмотрите на картинку и вставьте предлог (нажмите на слово, чтобы вставить его в активное поле)."
+        data:
+          bank: ["above", "behind", "between", "in", "in the corner", "on", "on the left", "on the right", "under"]
+          items:
+            - {text: "The window is ___.", answers: ["on the left"]}
+            - {text: "There's a big plant ___.", answers: ["in the corner"]}
+            - {text: "There's a picture ___ the table.", answers: ["above"]}
+            - {text: "There are two cups ___ the table.", answers: ["on"]}
+            - {text: "The dog is sleeping ___ the table.", answers: ["under"]}
+            - {text: "The man is standing ___ the table and the counter.", answers: ["between"]}
+            - {text: "The barista is ___ the counter.", answers: ["behind"]}
+            - {text: "The door is ___.", answers: ["on the right"]}
+            - {text: "It's raining. There's a lot of water ___ the street.", answers: ["in|on"]}
+
+      - key: 1c-scene-listen
+        type: listen
+        audio: scene
+        instructions: "Послушайте описание картинки и проверьте ответы."
+
+  - title: SPEAKING
+    steps:
+      - key: 1c-tip-describe
+        type: rule
+        title: "Describing a picture"
+        category: speaking
+        data:
+          body: |
+            - Что есть на картинке — ***There is / There are***: *There's a plant in the corner.*
+            - Что делают люди — **Present Continuous**: *A woman is reading a book.*
+            - Где — **предлоги места**: *on the left, in the middle, in the background, next to, behind.*
+            - Ваше мнение: *It looks… · I think… · I like it because…*
+
+      - key: 1c-describe
+        type: speak
+        instructions: "Откройте любую фотографию (из телефона, из интернета) и опишите её за минуту. Запишите себя."
+        data:
+          prompts:
+            - "Where is it? What can you see?"
+            - "What are the people wearing?"
+            - "What are they doing?"
+            - "Where are things in the picture?"
+            - "Do you like it? Why (not)?"
+          phrases: ["In this picture there's…", "On the left / right…", "In the background…", "She's wearing…", "He's holding…", "It looks like…"]
+
+homework:
+  - title: VOCABULARY
+    steps:
+      - key: 1c-hw-clothes
+        type: gap
+        instructions: "Что это? Напишите слово."
+        data:
+          items:
+            - {text: "You wear them on your feet when you go running: ___", answers: ["trainers"]}
+            - {text: "You wear it round your neck when it's cold: ___", answers: ["scarf"]}
+            - {text: "A long warm thing you wear over your other clothes in winter: ___", answers: ["coat"]}
+            - {text: "You wear it in the kitchen to keep your clothes clean: ___", answers: ["apron"]}
+            - {text: "Trousers made of blue cotton: ___", answers: ["jeans"]}
+            - {text: "A warm top, often made of wool: ___", answers: ["sweater|jumper"]}
+
+      - key: 1c-hw-room
+        type: gap
+        instructions: "Опишите свою комнату: вставьте предлог."
+        data:
+          items:
+            - {text: "My bed is ___ the window and the wardrobe.", answers: ["between"]}
+            - {text: "There's a lamp ___ the desk.", answers: ["on"]}
+            - {text: "My cat sleeps ___ the bed, on the floor.", answers: ["under"]}
+            - {text: "There's a mirror ___ the door, on the wall.", answers: ["above|behind|next to"]}
+            - {text: "My bike is in the hall, ___ the front door.", answers: ["next to|behind|by"]}
+
+  - title: GRAMMAR
+    steps:
+      - key: 1c-hw-mixed
+        type: gap
+        instructions: "Present Simple или Present Continuous?"
+        data:
+          items:
+            - {text: "My dad usually ___ a suit, but today he ___ jeans.", hint: "wear", answers: ["wears", "'s wearing|is wearing"]}
+            - {text: "Listen! Someone ___ the piano.", hint: "play", answers: ["'s playing|is playing"]}
+            - {text: "I ___ this film. It's great!", hint: "love", answers: ["love"]}
+            - {text: "We ___ to the gym on Tuesdays.", hint: "go", answers: ["go"]}
+            - {text: "Where's Kate? — She ___ a shower.", hint: "have", answers: ["'s having|is having"]}
+            - {text: "He ___ what to do.", hint: "not know", answers: ["doesn't know|does not know"]}
+
+  - title: WRITING
+    steps:
+      - key: 1c-hw-write
+        type: write
+        data:
+          prompt: "Опишите фотографию, которую вы любите: где она сделана, кто на ней, во что одеты люди, что они делают, почему она вам нравится."
+          min_words: 60
+          checklist:
+            - "There is / There are"
+            - "Present Continuous для того, что происходит на фото"
+            - "минимум три предлога места"

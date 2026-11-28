@@ -1,0 +1,149 @@
+{% with a=it.a d=it.data r=it.result %}
+{% if a.type == "rule" %}
+<aside class="tip-box cat-{{ a.category }}" id="a-{{ a.key }}">
+  {% if a.title %}<div class="tip-title">🔎 {{ a.title }}</div>{% endif %}
+  <div class="rule">{{ d.html|safe }}</div>
+</aside>
+{% else %}
+<article class="activity {% if r.completed %}done{% endif %}" id="a-{{ a.key }}" data-id="{{ a.pk }}" data-type="{{ a.type }}"
+         data-cat="{{ a.category }}" data-check="{% url 'course:check' a.pk %}">
+  <header class="activity-head">
+    <span class="step-letter">{{ a.letter }}</span>
+    <div class="step-task">
+      {% if a.audio %}<span class="audio-badge" title="Аудирование">🔊</span>{% endif %}
+      {% if a.instructions %}{{ a.instructions }}{% elif a.title %}{{ a.title }}{% endif %}
+    </div>
+    <span class="score muted small" data-score>{% if r and r.total %}{{ r.best_score }}/{{ r.total }}{% elif r.completed %}✓{% endif %}</span>
+  </header>
+
+  {% if a.audio %}
+  <div class="tts-player" data-script="{{ a.audio }}">
+    <button type="button" class="btn tts-play" data-tts-play>▶ Слушать</button>
+    <button type="button" class="btn btn-ghost tts-stop" data-tts-stop hidden>■</button>
+    <label class="muted small tts-rate">скорость
+      <select data-tts-rate><option value="0.75">0.75×</option><option value="0.9" selected>0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option></select>
+    </label>
+    <button type="button" class="linklike small" data-tts-transcript>Показать текст</button>
+    <ol class="transcript" hidden></ol>
+  </div>
+  {% endif %}
+
+  <div class="activity-body">
+  {% if a.type == "gap" %}
+    {% if d.bank %}<div class="bank">{% for w in d.bank %}<span class="bank-word">{{ w }}</span>{% endfor %}</div>{% endif %}
+    <ol class="items{% if d.table %} items-table{% endif %}">
+      {% for item in d.items %}
+      <li class="item" data-i="{{ forloop.counter0 }}">
+        {% if item.say %}<button type="button" class="say" data-say="{{ item.say }}" title="Прослушать">🔊</button>{% endif %}
+        {% for part in item.parts %}{{ part }}{% if not forloop.last %}<input type="text" class="blank" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск">{% endif %}{% endfor %}
+        {% if item.hint %}<span class="item-hint muted">({{ item.hint }})</span>{% endif %}
+        <span class="fix"></span>
+      </li>
+      {% endfor %}
+    </ol>
+
+  {% elif a.type == "choice" %}
+    <ol class="items">
+      {% for item in d.items %}
+      {% with i=forloop.counter0 %}
+      <li class="item{% if d.inline %} item-inline{% endif %}" data-i="{{ i }}">
+        {% if item.say %}<button type="button" class="say" data-say="{{ item.say }}" title="Прослушать">🔊</button>{% endif %}
+        {% if item.text %}<span class="q">{{ item.text }}</span>{% endif %}
+        <span class="options">
+          {% for opt in item.options %}
+          <label class="option"><input type="radio" name="a{{ a.pk }}-{{ i }}" value="{{ forloop.counter0 }}"> <span>{{ opt }}</span></label>
+          {% endfor %}
+        </span>
+      </li>
+      {% endwith %}
+      {% endfor %}
+    </ol>
+
+  {% elif a.type == "order" %}
+    <ol class="items">
+      {% for item in d.items %}
+      <li class="item order-item" data-i="{{ forloop.counter0 }}">
+        <div class="order-pool">{% for w in item.words %}<button type="button" class="word-chip">{{ w }}</button>{% endfor %}</div>
+        <div class="order-line" aria-label="Ваш ответ"></div>
+        {% if item.hint %}<span class="item-hint muted">{{ item.hint }}</span>{% endif %}
+        <span class="fix"></span>
+      </li>
+      {% endfor %}
+    </ol>
+
+  {% elif a.type == "match" %}
+    <table class="match">
+      {% if d.left_title or d.right_title %}<thead><tr><th>{{ d.left_title }}</th><th>{{ d.right_title }}</th></tr></thead>{% endif %}
+      <tbody>
+        {% for left in d.lefts %}
+        <tr class="item" data-i="{{ forloop.counter0 }}">
+          <td>{{ left }}</td>
+          <td><select><option value="">—</option>{% for right in d.rights %}<option>{{ right }}</option>{% endfor %}</select><span class="fix"></span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% elif a.type == "words" %}
+    <table class="words">
+      {% for w in d.words %}
+      <tr>
+        <td><button type="button" class="say" data-say="{{ w.en }}" title="Произнести">🔊</button> <b>{{ w.en }}</b>{% if w.ipa %} <span class="ipa muted">/{{ w.ipa }}/</span>{% endif %}</td>
+        <td>{{ w.ru }}{% if w.example %}<div class="muted small"><i>{{ w.example }}</i></div>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <div class="actions left">
+      <button type="button" class="btn" data-add-words="{% url 'course:add_words' a.pk %}">☆ В словарик</button>
+      <span class="muted small" data-words-status>{% if it.in_vocab %}в словарике: {{ it.in_vocab }} из {{ d.words|length }}{% endif %}</span>
+    </div>
+
+  {% elif a.type == "text" %}
+    <div class="reading" lang="en">
+      {% if a.title %}<h3 class="reading-title">{{ a.title }}</h3>{% endif %}
+      {{ d.html|safe }}
+    </div>
+    {% if d.glossary %}
+    <dl class="glossary"><dt class="muted small">Glossary</dt>
+      {% for g in d.glossary %}<dd><b>{{ g.w }}</b> — {{ g.d }}</dd>{% endfor %}
+    </dl>
+    {% endif %}
+    <p class="muted small">Двойной клик по слову (на телефоне — долгое нажатие) — перевод.</p>
+
+  {% elif a.type == "speak" %}
+    {% if d.roles %}
+    <div class="roles">{% for role, task in d.roles.items %}<div class="role"><b>{{ role }}</b> {{ task }}</div>{% endfor %}</div>
+    {% endif %}
+    {% if d.prompts %}<ul class="prompts">{% for p in d.prompts %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+    {% if d.phrases %}<div class="phrases">{% for p in d.phrases %}<span class="phrase">{{ p }}</span>{% endfor %}</div>{% endif %}
+    <div class="recorder">
+      <button type="button" class="btn" data-record>● Записать себя</button>
+      <audio controls hidden data-playback></audio>
+      <span class="muted small">Запись остаётся только в вашем браузере.</span>
+    </div>
+
+  {% elif a.type == "write" %}
+    {% if d.prompt %}<p class="q">{{ d.prompt }}</p>{% endif %}
+    {% if d.checklist %}<ul class="checklist muted">{% for c in d.checklist %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+    {% if d.model %}<details class="model"><summary class="small">Образец</summary><div class="reading" lang="en">{{ d.model|linebreaks }}</div></details>{% endif %}
+    <textarea rows="7" class="essay" placeholder="Пишите по-английски…" lang="en"></textarea>
+    <span class="muted small"><span data-wc>0</span>{% if d.min_words %} / {{ d.min_words }}{% endif %} слов</span>
+  {% endif %}
+  </div>
+
+  <footer class="activity-foot">
+    {% if a.auto_checked %}
+      <button type="button" class="btn btn-primary" data-do-check>Проверить</button>
+      <button type="button" class="btn btn-ghost" data-show hidden>Показать ответы</button>
+      <button type="button" class="btn btn-ghost" data-retry hidden>Заново</button>
+    {% elif a.type == "write" %}
+      <button type="button" class="btn btn-primary" data-do-check>Сохранить</button>
+    {% else %}
+      <button type="button" class="btn {% if not r.completed %}btn-primary{% endif %}" data-do-check>{% if r.completed %}✓ Готово{% else %}Готово{% endif %}</button>
+    {% endif %}
+    <span class="feedback" data-feedback></span>
+  </footer>
+  {{ it.saved|json_script }}
+</article>
+{% endif %}
+{% endwith %}

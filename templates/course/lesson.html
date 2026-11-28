@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ lesson.code }} {{ lesson.title }}{% endblock %}
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'course:home' %}">Курс</a> ›
+  <a href="{% url 'course:unit' level.slug unit.number %}">{{ level.title }} · Unit {{ unit.number }}</a>
+</nav>
+
+<header class="lesson-head kind-{{ lesson.kind }}">
+  <h1><span class="lesson-code">{{ lesson.code }}</span> {{ lesson.title }}</h1>
+  <div class="topics topics-inline">
+    {% if lesson.grammar %}<span><span class="gvp gvp-grammar">G</span> {{ lesson.grammar }}</span>{% endif %}
+    {% if lesson.vocabulary %}<span><span class="gvp gvp-vocabulary">V</span> {{ lesson.vocabulary }}</span>{% endif %}
+    {% if lesson.pronunciation %}<span><span class="gvp gvp-pronunciation">P</span> {{ lesson.pronunciation }}</span>{% endif %}
+  </div>
+  <nav class="part-tabs" aria-label="Часть урока">
+    {% for code, name in parts %}
+    <a href="?part={{ code }}" class="{% if code == part %}active{% endif %}">{{ name }}
+      <span class="muted small">{% if code == "class" %}{{ class_progress }}{% else %}{{ homework_progress }}{% endif %}%</span></a>
+    {% endfor %}
+  </nav>
+</header>
+
+{% if part == "class" and lesson.goals %}
+<div class="goals card">
+  <b>После урока вы сможете:</b>
+  <ul>{% for g in lesson.goals %}<li>{{ g }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+{% if user.is_staff and lesson.teacher_tips %}
+<details class="teacher card">
+  <summary>Для учителя</summary>
+  <div class="teacher-tips">{{ lesson.teacher_tips|linebreaks }}</div>
+</details>
+{% endif %}
+
+{% for sec in sections %}
+<section class="lesson-section" id="s{{ sec.s.number }}">
+  <h2 class="section-title"><span class="section-no">{{ sec.s.number }}</span> {{ sec.s.title }}
+    {% if sec.s.subtitle %}<span class="section-sub">{{ sec.s.subtitle }}</span>{% endif %}</h2>
+  {% if sec.s.image %}
+  <figure class="section-image"><img src="{% static sec.s.image %}" alt="{{ sec.s.image_alt }}"></figure>
+  {% endif %}
+  {% for it in sec.steps %}
+    {% include "course/_activity.html" %}
+  {% endfor %}
+</section>
+{% empty %}
+<div class="empty card"><p class="muted">{% if part == "homework" %}Домашнего задания к этому уроку пока нет.{% else %}Заданий пока нет.{% endif %}</p></div>
+{% endfor %}
+
+{% if part == "class" and lesson.can_do %}
+<section class="lesson-section can-do card">
+  <h2 class="section-title">Can you…?</h2>
+  <ul class="checks-list">
+    {% for c in lesson.can_do %}<li><label><input type="checkbox" data-cando="{{ lesson.pk }}-{{ forloop.counter0 }}"> {{ c }}</label></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<nav class="lesson-nav">
+  {% if prev %}<a class="btn" href="{% url 'course:lesson' level.slug unit.number prev.slug %}">← {{ prev.code }}</a>{% else %}<span></span>{% endif %}
+  {% if part == "class" %}<a class="btn btn-primary" href="?part=homework">Домашнее задание →</a>
+  {% elif next %}<a class="btn btn-primary" href="{% url 'course:lesson' level.slug unit.number next.slug %}">{{ next.code }} →</a>{% endif %}
+</nav>
+
+{{ lesson.scripts|json_script:"lesson-scripts" }}
+<div class="lookup-pop" hidden role="dialog" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}
+<script>window.EE_LOOKUP_URL = "{% url 'dictionary:lookup' %}"; window.EE_VOCAB_ADD_URL = "{% url 'vocab:add' %}";</script>
+<script src="{% static 'js/course.js' %}"></script>
+{% endblock %}

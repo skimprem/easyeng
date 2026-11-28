@@ -1,0 +1,235 @@
+slug: pe1
+code: PE1
+kind: practical
+title: "Problems at the flat"
+vocabulary: reporting a problem, offering help
+goals:
+  - объяснить проблему (в съёмной квартире, отеле) и попросить помощи
+  - предложить помощь с помощью I'll…
+  - поприветствовать знакомого, с которым давно не виделись, и поддержать small talk
+can_do:
+  - explain a problem politely
+  - offer to do something with I'll…
+  - greet a friend I haven't seen for a long time
+teacher_tips: |
+  Сюжет: Майя, графический дизайнер из Торонто, приезжает в Эдинбург на фестиваль дизайна и снимает квартиру.
+  Ключевая функция урока — I'll для спонтанного предложения помощи. Русскоязычные ученики часто говорят
+  «I bring it» или «I will to bring». Ролевую игру «гость — хозяин квартиры» удобно делать по карточкам с проблемами.
+
+scripts:
+  intro:
+    title: "Meet Maya"
+    voices: {Maya: f}
+    lines:
+      - [Maya, "Hi, I'm Maya. I'm a graphic designer from Toronto, and I work for a small studio that makes posters and book covers."]
+      - [Maya, "This week I'm in Edinburgh for a design festival. It's my first time in Scotland! I'm staying in a rented flat in the old town."]
+      - [Maya, "I studied in London for a year, and my best friend there was Sam. He's from Edinburgh. We had the same flat and we cooked terrible dinners together."]
+      - [Maya, "We haven't seen each other for six years, but he still lives here. Tonight we're meeting for dinner. I'm a bit nervous!"]
+  call:
+    title: "Calling the host"
+    voices: {Callum: m, Maya: f}
+    lines:
+      - [Callum, "Hello, Callum speaking."]
+      - [Maya, "Hi Callum, it's Maya. I'm staying in your flat on Castle Street."]
+      - [Callum, "Oh hi, Maya! Is everything OK?"]
+      - [Maya, "Well, not really. I'm sorry to call so late, but the heating doesn't work. It's really cold in here."]
+      - [Callum, "Oh no, I'm sorry. Sometimes you need to press the red button twice. Can you try that?"]
+      - [Maya, "OK… No, nothing."]
+      - [Callum, "Right. I'll come round in twenty minutes and look at it."]
+      - [Maya, "Thanks. And there's one more thing — there aren't any towels in the bathroom."]
+      - [Callum, "Really? I'm so sorry. I'll bring some with me."]
+      - [Maya, "Great, thank you."]
+      - [Callum, "No problem. See you soon."]
+  yousay:
+    title: "Maya's phrases"
+    voices: {Maya: f}
+    lines:
+      - [Maya, "I'm sorry to call so late, but the heating doesn't work."]
+      - [Maya, "It's really cold in here."]
+      - [Maya, "And there's one more thing."]
+      - [Maya, "There aren't any towels in the bathroom."]
+      - [Maya, "Great, thank you."]
+  friend:
+    title: "Maya and Sam"
+    voices: {Sam: m, Maya: f}
+    lines:
+      - [Sam, "Maya! Over here!"]
+      - [Maya, "Sam! Wow, it's so good to see you!"]
+      - [Sam, "You too! You look exactly the same. How was your flight?"]
+      - [Maya, "Long! And then the heating in my flat didn't work. But the owner came and fixed it."]
+      - [Sam, "Welcome to Scotland! So, are you hungry?"]
+      - [Maya, "Starving. What's good here?"]
+      - [Sam, "The fish soup is amazing. Shall I order two?"]
+      - [Maya, "Yes, please. So, tell me everything. Are you still working at the museum?"]
+      - [Sam, "No, I left last year. I'm a tour guide now. I show tourists the old town."]
+      - [Maya, "That's perfect for you — you always talked a lot!"]
+      - [Sam, "Very funny. Listen, are you free on Saturday? I can show you the castle."]
+      - [Maya, "I'd love that. The festival finishes at one."]
+      - [Sam, "Great. Let's meet at two, outside your flat. Don't get lost!"]
+
+sections:
+  - title: INTRODUCTION
+    category: listening
+    steps:
+      - key: pe1-intro-q
+        type: choice
+        audio: intro
+        instructions: "Послушайте Майю и выберите правильный ответ."
+        data:
+          items:
+            - {text: "What does Maya do?", options: ["She's a photographer.", "She's a graphic designer.", "She's a tour guide."], answer: 1}
+            - {text: "Why is she in Edinburgh?", options: ["for a festival", "for a job interview", "on holiday"], answer: 0}
+            - {text: "Where is she staying?", options: ["in a hotel", "with Sam", "in a rented flat"], answer: 2}
+            - {text: "Where did she meet Sam?", options: ["in Toronto", "in London", "in Edinburgh"], answer: 1}
+            - {text: "How long is it since they last met?", options: ["six months", "one year", "six years"], answer: 2}
+            - {text: "How does Maya feel about tonight?", options: ["a bit nervous", "bored", "angry"], answer: 0}
+
+  - title: REPORTING A PROBLEM
+    category: speaking
+    steps:
+      - key: pe1-call-q
+        type: choice
+        audio: call
+        instructions: "Майя звонит хозяину квартиры. Какие у неё две проблемы?"
+        data:
+          items:
+            - {text: "Problem 1", options: ["The heating doesn't work.", "The door doesn't lock.", "The wi-fi is slow."], answer: 0}
+            - {text: "Problem 2", options: ["There's no hot water.", "There aren't any towels.", "The TV is broken."], answer: 1}
+
+      - key: pe1-hear-gap
+        type: gap
+        audio: call
+        instructions: "Послушайте ещё раз и допишите фразы хозяина (Callum)."
+        data:
+          items:
+            - {text: "Oh hi, Maya! Is everything ___?", answers: ["OK|okay|alright|all right"]}
+            - {text: "Sometimes you need to press the red button ___.", answers: ["twice"]}
+            - {text: "I'll come ___ in twenty minutes and look at it.", answers: ["round|around"]}
+            - {text: "I'll ___ some with me.", answers: ["bring"]}
+
+      - key: pe1-tip-ill
+        type: rule
+        title: "I'll"
+        category: speaking
+        data:
+          body: |
+            Когда мы **решаем помочь прямо в момент разговора**, говорим *I'll* (= I will) + глагол:
+            *— It's very cold in here. — **I'll** come round and look at it.*
+            *— There aren't any towels. — **I'll** bring some.*
+
+            ⚠️ ❌ *I bring some.* ❌ *I will to bring some.* — после *will* глагол без *to*.
+
+            Вежливо сообщить о проблеме: *I'm sorry to call so late, but… · The heating doesn't work. · There aren't any… · There's one more thing…*
+
+      - key: pe1-offers
+        type: gap
+        instructions: "Предложите помощь: I'll + глагол из списка."
+        data:
+          bank: ["carry", "check", "close", "get", "lend", "make"]
+          items:
+            - {text: "A: It's freezing in here! B: ___ the window.", answers: ["I'll close|I will close"]}
+            - {text: "A: My suitcase is so heavy. B: ___ it for you.", answers: ["I'll carry|I will carry"]}
+            - {text: "A: I can't find a pen. B: ___ you mine.", answers: ["I'll lend|I will lend"]}
+            - {text: "A: Is the museum open on Mondays? B: Just a moment, ___.", answers: ["I'll check|I will check"]}
+            - {text: "A: I'm really thirsty. B: ___ you some water.", answers: ["I'll get|I will get"]}
+            - {text: "A: I don't have a key card. B: No problem, ___ you a new one.", answers: ["I'll make|I will make"]}
+
+      - key: pe1-problems
+        type: match
+        instructions: "Проблема → предложение помощи."
+        data:
+          left_title: Гость
+          right_title: Хозяин
+          pairs:
+            - ["The shower is leaking.", "I'll call a plumber this morning."]
+            - ["The neighbours are very noisy.", "I'll talk to them."]
+            - ["The TV remote doesn't work.", "I'll get you some new batteries."]
+            - ["I can't open the window.", "I'll come and help you."]
+            - ["There's no milk for my coffee.", "I'll leave some in the fridge tomorrow."]
+            - ["I don't know the wi-fi password.", "I'll send it to you now."]
+
+      - key: pe1-yousay
+        type: listen
+        audio: yousay
+        category: pronunciation
+        instructions: "Послушайте фразы Майи и повторяйте каждую после паузы, копируя ритм и интонацию."
+
+      - key: pe1-roleplay
+        type: speak
+        instructions: "Ролевая игра. Сыграйте обе роли (или с партнёром), потом поменяйтесь. Запишите себя."
+        data:
+          roles:
+            A: "Гость. Вы сняли квартиру. Позвоните хозяину и вежливо расскажите о двух проблемах (придумайте их)."
+            B: "Хозяин. Извинитесь и на каждую проблему предложите решение с I'll…"
+          phrases: ["Hi, it's… I'm staying in your flat.", "I'm sorry to call, but…", "…doesn't work.", "There aren't any…", "There's one more thing…", "I'll…", "Thanks a lot."]
+
+  - title: MEETING AN OLD FRIEND
+    category: listening
+    steps:
+      - key: pe1-friend-tf
+        type: choice
+        audio: friend
+        instructions: "Майя встречает Сэма. Верно (True) или неверно (False)?"
+        data:
+          inline: true
+          items:
+            - {text: "Maya's flight was short.", options: ["True", "False"], answer: 1}
+            - {text: "The owner fixed the heating.", options: ["True", "False"], answer: 0}
+            - {text: "Sam recommends the fish soup.", options: ["True", "False"], answer: 0}
+            - {text: "Sam still works at the museum.", options: ["True", "False"], answer: 1}
+            - {text: "Sam is a tour guide now.", options: ["True", "False"], answer: 0}
+            - {text: "They're going to meet on Sunday.", options: ["True", "False"], answer: 1}
+
+      - key: pe1-social
+        type: choice
+        instructions: "Small talk: выберите самый естественный ответ."
+        data:
+          items:
+            - {text: "It's so good to see you!", options: ["You too!", "Yes, it is good.", "Me too see."], answer: 0}
+            - {text: "How was your flight?", options: ["Long, but OK.", "It was flight.", "Yes, it was."], answer: 0}
+            - {text: "Are you hungry?", options: ["Starving!", "Yes, I'm hunger.", "I'm not food."], answer: 0}
+            - {text: "Shall I order two?", options: ["Yes, please.", "Yes, you shall.", "Order, please."], answer: 0}
+            - {text: "Are you free on Saturday?", options: ["I'd love that.", "Yes, I think so. Why?", "Yes, I'm free person."], answer: 1}
+
+      - key: pe1-social-speak
+        type: speak
+        instructions: "Вы встречаете друга, которого давно не видели. Поздоровайтесь, спросите о дороге, о работе, предложите встретиться ещё раз."
+        data:
+          phrases: ["It's so good to see you!", "You look great!", "How was your journey?", "Are you still…?", "So, tell me everything.", "Are you free on…?", "Let's meet at…"]
+
+homework:
+  - title: PRACTICAL ENGLISH
+    category: speaking
+    steps:
+      - key: pe1-hw-order
+        type: order
+        instructions: "Соберите фразы."
+        data:
+          items:
+            - {words: ["late", "call", "sorry", "I'm", "so", "to"], answer: "I'm sorry to call so late."}
+            - {words: ["work", "doesn't", "the", "heating"], answer: "The heating doesn't work."}
+            - {words: ["thing", "there's", "more", "one"], answer: "There's one more thing."}
+            - {words: ["some", "I'll", "you", "bring"], answer: "I'll bring you some."}
+            - {words: ["see", "good", "so", "it's", "you", "to"], answer: "It's so good to see you."}
+
+      - key: pe1-hw-gap
+        type: gap
+        instructions: "Допишите диалог."
+        data:
+          items:
+            - {text: "A: Hello, reception. B: Hi, this is room 21. The lamp ___ work.", answers: ["doesn't|does not"]}
+            - {text: "A: Oh, I'm sorry. ___ send someone up.", answers: ["I'll|I will"]}
+            - {text: "B: Thanks. And there ___ any towels.", answers: ["aren't|are not"]}
+            - {text: "A: Really? I'll ___ you some right away.", answers: ["bring|get|send"]}
+
+  - title: WRITING
+    steps:
+      - key: pe1-hw-write
+        type: write
+        data:
+          prompt: "Вы уехали из съёмной квартиры, где были проблемы. Напишите хозяину короткое вежливое сообщение: поблагодарите, опишите две проблемы и предложите, что можно исправить."
+          min_words: 50
+          checklist:
+            - "вежливое начало и конец (Hi… / Thanks again, …)"
+            - "…didn't work / There weren't any…"
+            - "одно предложение с I'll"

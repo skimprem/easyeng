@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Unit {{ unit.number }}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'course:home' %}">Курс</a> › {{ level.title }}</nav>
+<div class="page-head">
+  <h1>Unit {{ unit.number }}{% if unit.title %}: {{ unit.title }}{% endif %}</h1>
+  <span class="muted">выполнено {{ progress }}%</span>
+</div>
+{% if unit.description %}<p>{{ unit.description }}</p>{% endif %}
+
+<ul class="lesson-cards">
+  {% for c in lessons %}
+  {% with l=c.lesson %}
+  <li class="card lesson-card">
+    <a class="lesson-card-title" href="{% url 'course:lesson' level.slug unit.number l.slug %}">
+      <span class="lesson-code">{{ l.code }}</span> {{ l.title }}
+    </a>
+    <div class="topics">
+      {% if l.grammar %}<span class="gvp gvp-grammar">G</span> {{ l.grammar }}<br>{% endif %}
+      {% if l.vocabulary %}<span class="gvp gvp-vocabulary">V</span> {{ l.vocabulary }}<br>{% endif %}
+      {% if l.pronunciation %}<span class="gvp gvp-pronunciation">P</span> {{ l.pronunciation }}{% endif %}
+    </div>
+    <div class="lesson-parts">
+      <a href="{% url 'course:lesson' level.slug unit.number l.slug %}">В классе
+        <span class="progress"><span style="width: {{ c.class_progress }}%"></span></span></a>
+      <a href="{% url 'course:lesson' level.slug unit.number l.slug %}?part=homework">Домашнее задание
+        <span class="progress"><span style="width: {{ c.homework_progress }}%"></span></span></a>
+    </div>
+  </li>
+  {% endwith %}
+  {% endfor %}
+</ul>
+{% endblock %}

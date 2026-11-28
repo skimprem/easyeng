@@ -1,0 +1,460 @@
+slug: 1b
+code: 1B
+title: "Friends wanted"
+grammar: present simple
+vocabulary: "describing people: appearance and personality"
+pronunciation: final -s and -es
+goals:
+  - рассказывать о привычках и регулярных действиях (Present Simple)
+  - ставить наречия частотности на правильное место
+  - описывать внешность и характер человека
+  - различать окончания -s /s/, /z/ и -es /ɪz/
+can_do:
+  - describe what someone looks like and what they are like
+  - talk about habits and routines using adverbs of frequency
+  - pronounce -s and -es endings correctly
+teacher_tips: |
+  Типичные ошибки: потерянное -s в третьем лице («She work»), «He always is late»,
+  двойное отрицание с never («I don't never…»). Вопросы What does she look like? / What is she like?
+  ученики часто путают — разведите их на парах «описание внешности / описание характера».
+  Окончание -es /ɪz/ отрабатывайте на глаголах, которые ученики действительно используют: watches, uses, finishes.
+
+scripts:
+  neighbours:
+    title: "Three neighbours"
+    voices: {Anya: f, Tom: m, Rosa: f}
+    lines:
+      - [Anya, "My neighbour Mr Patel is quite short and a bit overweight. He's bald, but he has a long grey beard. He's very kind — he always helps me with my shopping bags."]
+      - [Tom, "The woman next door is tall and very slim. She has short curly red hair and glasses. She's a bit shy, but she's really friendly when you get to know her."]
+      - [Rosa, "The guy upstairs is medium height, with long straight dark hair. He usually wears it in a ponytail. He's talkative — sometimes too talkative! — and very funny."]
+  podcast:
+    title: "The friendship experiment"
+    voices: {Host: f, Josh: m}
+    lines:
+      - [Host, "Welcome back to City Life. Today Josh tells us about his month on a friendship app. Josh, why a friendship app?"]
+      - [Josh, "Well, I moved to Leeds in January for a new job, and I didn't know anybody. Dating apps are everywhere, but I didn't want a girlfriend. I wanted friends!"]
+      - [Host, "So how does it work?"]
+      - [Josh, "You write a short profile about your interests, and the app suggests people with similar hobbies. If you both like each other's profile, you can chat and meet."]
+      - [Host, "And who did you meet first?"]
+      - [Josh, "Leo. He's a nurse, he's into rock climbing, like me. He's very tall and very calm. We went climbing on a Saturday morning and had a great time. But he works nights, so it's hard to meet."]
+      - [Host, "And the second person?"]
+      - [Josh, "Priya. She's a teacher. She's small, with long dark hair, and she never stops talking! She took me to a quiz night at her local pub. Her team needed a sixth person."]
+      - [Host, "Did you win?"]
+      - [Josh, "No, we came last! But I go every Tuesday now, and the team are my friends."]
+      - [Host, "So, does the app work?"]
+      - [Josh, "Yes, but you need to be brave. Say yes to invitations, even when you're tired."]
+  endings:
+    title: "Final -s and -es"
+    voices: {Narrator: m}
+    lines:
+      - [Narrator, "S: She works in a shop. He likes cats. It costs ten pounds."]
+      - [Narrator, "Z: He plays the guitar. She lives in Rome. My dad cleans the car on Sundays."]
+      - [Narrator, "I Z: She watches a lot of films. He uses my laptop. The class finishes at six."]
+
+sections:
+  - title: VOCABULARY & LISTENING
+    subtitle: describing people
+    steps:
+      - key: 1b-appearance
+        type: words
+        category: vocabulary
+        instructions: "Внешность — What does he / she look like? Прослушайте и добавьте в словарик."
+        data:
+          words:
+            - {en: "tall", ru: "высокий", ipa: "tɔːl"}
+            - {en: "short", ru: "невысокий; короткий"}
+            - {en: "medium height", ru: "среднего роста", ipa: "ˈmiːdiəm haɪt"}
+            - {en: "slim", ru: "стройный", example: "She's tall and slim."}
+            - {en: "overweight", ru: "полный (вежливо)", ipa: "ˌəʊvəˈweɪt"}
+            - {en: "curly", ru: "кудрявый (о волосах)", ipa: "ˈkɜːli"}
+            - {en: "straight", ru: "прямой (о волосах)", ipa: "streɪt"}
+            - {en: "wavy", ru: "волнистый"}
+            - {en: "blonde", ru: "светлый (о волосах)"}
+            - {en: "bald", ru: "лысый", ipa: "bɔːld"}
+            - {en: "beard", ru: "борода", ipa: "bɪəd"}
+            - {en: "moustache", ru: "усы", ipa: "məˈstɑːʃ"}
+            - {en: "ponytail", ru: "хвост (причёска)"}
+            - {en: "good-looking", ru: "привлекательный (о мужчинах и женщинах)"}
+
+      - key: 1b-personality
+        type: words
+        category: vocabulary
+        instructions: "Характер — What is he / she like?"
+        data:
+          words:
+            - {en: "friendly", ru: "дружелюбный", ipa: "ˈfrendli"}
+            - {en: "talkative", ru: "разговорчивый", ipa: "ˈtɔːkətɪv"}
+            - {en: "quiet", ru: "тихий, спокойный", ipa: "ˈkwaɪət"}
+            - {en: "generous", ru: "щедрый", ipa: "ˈdʒenərəs"}
+            - {en: "mean", ru: "жадный", ipa: "miːn"}
+            - {en: "kind", ru: "добрый", ipa: "kaɪnd"}
+            - {en: "lazy", ru: "ленивый", ipa: "ˈleɪzi"}
+            - {en: "hard-working", ru: "трудолюбивый"}
+            - {en: "shy", ru: "застенчивый", ipa: "ʃaɪ"}
+            - {en: "outgoing", ru: "общительный"}
+            - {en: "funny", ru: "смешной, с чувством юмора"}
+            - {en: "serious", ru: "серьёзный", ipa: "ˈsɪəriəs"}
+            - {en: "clever", ru: "умный", ipa: "ˈklevə"}
+            - {en: "calm", ru: "спокойный, невозмутимый", ipa: "kɑːm"}
+
+      - key: 1b-tip-adjectives
+        type: rule
+        title: "Describing people"
+        category: vocabulary
+        data:
+          body: |
+            - Порядок прилагательных: **размер → форма → цвет** + существительное: *long straight dark hair, big blue eyes.*
+            - *slim* — «стройный» (комплимент), *thin* — просто «худой». *Fat* звучит грубо — говорите *a bit overweight*.
+            - *What does she **look like**?* — о внешности. *What **is** she **like**?* — о характере.
+
+      - key: 1b-neighbours
+        type: choice
+        audio: neighbours
+        category: listening
+        instructions: "Три человека описывают соседей. Выберите правильный ответ."
+        data:
+          items:
+            - {text: "Anya's neighbour has…", options: ["curly hair", "a beard", "a ponytail"], answer: 1}
+            - {text: "Anya's neighbour is…", options: ["kind", "shy", "lazy"], answer: 0}
+            - {text: "Tom's neighbour has…", options: ["long dark hair", "short red hair", "blonde hair"], answer: 1}
+            - {text: "When you get to know Tom's neighbour, she's…", options: ["funny", "serious", "friendly"], answer: 2}
+            - {text: "Rosa's neighbour is…", options: ["tall", "medium height", "short"], answer: 1}
+            - {text: "Rosa's neighbour is…", options: ["quiet", "talkative", "mean"], answer: 1}
+
+      - key: 1b-personality-match
+        type: match
+        category: vocabulary
+        instructions: "Подберите прилагательное к описанию."
+        data:
+          left_title: Описание
+          right_title: Какой он / она?
+          pairs:
+            - ["He always pays for everyone's coffee.", "generous"]
+            - ["She tells jokes and we laugh all the time.", "funny"]
+            - ["He never helps at home and sleeps until noon.", "lazy"]
+            - ["She goes red when strangers talk to her.", "shy"]
+            - ["He can talk for hours about anything.", "talkative"]
+            - ["She works late every day and never complains.", "hard-working"]
+            - ["He never shares his sweets with anyone.", "mean"]
+            - ["She loves parties and meeting new people.", "outgoing"]
+
+      - key: 1b-look-like
+        type: choice
+        category: vocabulary
+        instructions: "Какой вопрос подходит к ответу?"
+        data:
+          items:
+            - {text: "— She's tall with long dark hair.", options: ["What does she look like?", "What is she like?"], answer: 0}
+            - {text: "— He's really kind and a bit shy.", options: ["What does he look like?", "What is he like?"], answer: 1}
+            - {text: "— He's bald and has a grey beard.", options: ["What does he look like?", "What is he like?"], answer: 0}
+            - {text: "— She's generous and very calm.", options: ["What does she look like?", "What is she like?"], answer: 1}
+
+  - title: READING
+    steps:
+      - key: 1b-article
+        type: text
+        title: "Making friends at 72"
+        data:
+          body: |
+            When Margaret Hill retired from her job as a school secretary, she was happy. No more early mornings!
+            But after two years, she felt lonely. "My husband died in 2019, and my children live in Canada and Australia.
+            I talk to them on video, but it isn't the same," she says.
+
+            Then her granddaughter found an advert for a walking club for people over sixty. "I'm not very sporty,
+            and I'm quite shy, so I didn't want to go," Margaret laughs. "But Sophie said, 'Gran, just try it once.'"
+
+            The club meets every Wednesday and Saturday. They walk for about two hours and then have lunch together
+            in a café. "We don't walk very fast — we talk too much!" says Margaret.
+
+            Now Margaret has a group of close friends. There's Dennis, a retired taxi driver, who is very **chatty**
+            and knows every street in the city. There's June, a former nurse, who is calm and always has plasters
+            in her bag. And there's Frank, who is ninety and still walks faster than everyone.
+
+            "I never feel lonely now," says Margaret. "On Sundays I usually have dinner with June, and Dennis
+            sometimes takes us to the seaside in his car. I'm busier now than when I worked!"
+
+            Her advice for other people who feel lonely? "Don't wait for friends to find you. Go out and find them.
+            And be **patient** — real friendships take time."
+          glossary:
+            - {w: "retire", d: "выйти на пенсию"}
+            - {w: "lonely", d: "одинокий"}
+            - {w: "plaster", d: "пластырь"}
+
+      - key: 1b-article-q
+        type: choice
+        instructions: "Прочитайте статью и выберите правильный ответ."
+        data:
+          items:
+            - {text: "Why did Margaret feel lonely?", options: ["She didn't like her job.", "Her family is far away and her husband died.", "She moved to a new city."], answer: 1}
+            - {text: "Who found the walking club?", options: ["her granddaughter", "her daughter", "a friend"], answer: 0}
+            - {text: "Why didn't Margaret want to go at first?", options: ["She was ill.", "She's shy and not very sporty.", "It was expensive."], answer: 1}
+            - {text: "Why don't they walk very fast?", options: ["They talk a lot.", "Frank is slow.", "The paths are difficult."], answer: 0}
+            - {text: "Which friend is the fastest walker?", options: ["Dennis", "June", "Frank"], answer: 2}
+            - {text: "What is Margaret's life like now?", options: ["quiet and lonely", "busier than before", "the same as before"], answer: 1}
+
+      - key: 1b-article-words
+        type: choice
+        instructions: "Посмотрите на выделенные слова в статье. Какое слово значит…?"
+        data:
+          items:
+            - {text: "…who likes talking a lot", options: ["chatty", "patient"], answer: 0}
+            - {text: "…who can wait calmly for something", options: ["chatty", "patient"], answer: 1}
+
+      - key: 1b-article-discuss
+        type: speak
+        category: speaking
+        instructions: "Ответьте вслух."
+        data:
+          prompts:
+            - "Do you think a club is a good way to make friends? Why (not)?"
+            - "Which of Margaret's friends would you like to meet? Why?"
+            - "Where do people in your town meet new friends?"
+
+  - title: GRAMMAR
+    subtitle: present simple
+    steps:
+      - key: 1b-chart
+        type: gap
+        instructions: "Заполните таблицу: предложения о Маргарет и её друзьях."
+        data:
+          table: true
+          items:
+            - {text: "[+] They walk every Wednesday. → She ___ every Wednesday.", answers: ["walks"]}
+            - {text: "[+] We have lunch in a café. → Dennis ___ lunch in a café.", answers: ["has"]}
+            - {text: "[−] I don't feel lonely. → She ___ lonely.", answers: ["doesn't feel|does not feel"]}
+            - {text: "[?] Do your children live abroad? → ___ her son live abroad?", answers: ["Does"]}
+            - {text: "[?] Where do they meet? → Where ___ the club meet?", answers: ["does"]}
+
+      - key: 1b-tick
+        type: choice
+        instructions: "Какое предложение правильное?"
+        data:
+          items:
+            - {options: ["Dennis is always late.", "Dennis always is late."], answer: 0}
+            - {options: ["She never feels lonely now.", "She doesn't never feel lonely now."], answer: 0}
+            - {options: ["They walk usually for two hours.", "They usually walk for two hours."], answer: 1}
+            - {options: ["We meet twice a week.", "We twice a week meet."], answer: 0}
+
+      - key: 1b-rule
+        type: rule
+        title: "Present Simple и наречия частотности"
+        category: grammar
+        data:
+          body: |
+            Present Simple — то, что происходит **регулярно** или **всегда верно**:
+            *I work from home. · The museum opens at ten.*
+
+            | | I / you / we / they | he / she / it |
+            |---|---|---|
+            | + | I **cook** dinner. | She **cooks** dinner. |
+            | − | I **don't** cook. | She **doesn't** cook. |
+            | ? | **Do** you cook? | **Does** she cook? |
+
+            В 3-м лице ед. ч. **-s** есть только в утверждении. В отрицании и вопросе его «забирает» *does*:
+            *She doesn't **cook**.* (❌ doesn't cooks)
+
+            Правописание: *watch → watch**es***, *study → stud**ies***, *play → play**s***, *go → go**es***, *have → **has***.
+
+            **Наречия частотности:** always, usually, often, sometimes, hardly ever, never.
+            - перед смысловым глаголом: *We **often** eat out.*
+            - **после** be: *He's **always** late.* (❌ He always is late)
+            - *never* — уже отрицание: *I **never** drink coffee.* (❌ I don't never)
+
+            Выражения *every day, twice a week, once a month* — обычно в конце предложения.
+
+      - key: 1b-3rd-gap
+        type: gap
+        instructions: "Поставьте глагол в правильную форму Present Simple."
+        data:
+          items:
+            - {text: "My cousin ___ medicine in Moscow.", hint: "study", answers: ["studies"]}
+            - {text: "Dad ___ the news every evening.", hint: "watch", answers: ["watches"]}
+            - {text: "She ___ spicy food.", hint: "not like", answers: ["doesn't like|does not like"]}
+            - {text: "___ your brother ___ at weekends?", hint: "work", answers: ["Does", "work"]}
+            - {text: "The pharmacy ___ at nine.", hint: "close", answers: ["closes"]}
+            - {text: "My parents ___ in the suburbs.", hint: "live", answers: ["live"]}
+            - {text: "Our teacher ___ to Spain every summer.", hint: "fly", answers: ["flies"]}
+            - {text: "It ___ much here in July.", hint: "not rain", answers: ["doesn't rain|does not rain"]}
+            - {text: "How often ___ you ___ your grandparents?", hint: "visit", answers: ["do", "visit"]}
+            - {text: "My boss ___ three children.", hint: "have", answers: ["has"]}
+
+      - key: 1b-freq-order
+        type: order
+        instructions: "Соберите предложение — следите за местом наречия."
+        data:
+          items:
+            - {words: ["late", "always", "Ivan", "is"], answer: "Ivan is always late."}
+            - {words: ["drink", "evening", "I", "the", "coffee", "never", "in"], answer: "I never drink coffee in the evening."}
+            - {words: ["breakfast", "usually", "together", "have", "we"], answer: "We usually have breakfast together."}
+            - {words: ["pool", "how", "go", "does", "she", "the", "to", "often"], answer: "How often does she go to the pool?"}
+            - {words: ["ever", "angry", "they", "hardly", "are"], answer: "They are hardly ever angry."}
+            - {words: ["a", "dancing", "week", "go", "once", "I"], answer: "I go dancing once a week."}
+
+  - title: PRONUNCIATION
+    subtitle: final -s and -es
+    steps:
+      - key: 1b-tip-s
+        type: rule
+        title: "Pronunciation of final -s and -es"
+        category: pronunciation
+        data:
+          body: |
+            - После глухих звуков (/p/, /t/, /k/, /f/) окончание звучит **/s/**: *works, likes, costs*.
+            - После звонких и гласных — **/z/**: *plays, lives, cleans, goes*.
+            - После *c, ch, g, s, sh, x, z* (шипящих и свистящих) — отдельный слог **/ɪz/**: *watches, uses, finishes, changes*.
+            Те же правила — для множественного числа существительных: *cats /s/, dogs /z/, buses /ɪz/*.
+
+      - key: 1b-endings-listen
+        type: listen
+        audio: endings
+        instructions: "Послушайте и повторите предложения, следите за окончаниями."
+
+      - key: 1b-s-sound
+        type: choice
+        instructions: "Как читается окончание? Нажмите 🔊, чтобы услышать слово."
+        data:
+          inline: true
+          items:
+            - {text: "helps", say: "helps", options: ["/s/", "/z/", "/ɪz/"], answer: 0}
+            - {text: "plays", say: "plays", options: ["/s/", "/z/", "/ɪz/"], answer: 1}
+            - {text: "washes", say: "washes", options: ["/s/", "/z/", "/ɪz/"], answer: 2}
+            - {text: "writes", say: "writes", options: ["/s/", "/z/", "/ɪz/"], answer: 0}
+            - {text: "goes", say: "goes", options: ["/s/", "/z/", "/ɪz/"], answer: 1}
+            - {text: "dances", say: "dances", options: ["/s/", "/z/", "/ɪz/"], answer: 2}
+            - {text: "shops", say: "shops", options: ["/s/", "/z/", "/ɪz/"], answer: 0}
+            - {text: "friends", say: "friends", options: ["/s/", "/z/", "/ɪz/"], answer: 1}
+            - {text: "boxes", say: "boxes", options: ["/s/", "/z/", "/ɪz/"], answer: 2}
+            - {text: "languages", say: "languages", options: ["/s/", "/z/", "/ɪz/"], answer: 2}
+
+  - title: LISTENING
+    steps:
+      - key: 1b-podcast-q
+        type: choice
+        audio: podcast
+        instructions: "Джош рассказывает о месяце в приложении для поиска друзей. Выберите правильный ответ."
+        data:
+          items:
+            - {text: "Why did Josh need new friends?", options: ["He moved to a new city.", "He left his job.", "His friends moved away."], answer: 0}
+            - {text: "How does the app choose people?", options: ["by age", "by hobbies", "by where they live"], answer: 1}
+            - {text: "Why is it hard to meet Leo?", options: ["He lives far away.", "He works at night.", "He doesn't like climbing."], answer: 1}
+            - {text: "Why did Priya invite Josh to the quiz?", options: ["Her team needed another person.", "It was her birthday.", "She wanted a date."], answer: 0}
+            - {text: "What is Josh's advice?", options: ["Use many apps.", "Say yes to invitations.", "Meet only at weekends."], answer: 1}
+
+      - key: 1b-podcast-who
+        type: choice
+        instructions: "Послушайте ещё раз. О ком это — о Лео или о Прие?"
+        data:
+          inline: true
+          items:
+            - {text: "is a nurse", options: ["Leo", "Priya"], answer: 0}
+            - {text: "is a teacher", options: ["Leo", "Priya"], answer: 1}
+            - {text: "is very tall and calm", options: ["Leo", "Priya"], answer: 0}
+            - {text: "never stops talking", options: ["Leo", "Priya"], answer: 1}
+            - {text: "took Josh climbing", options: ["Leo", "Priya"], answer: 0}
+            - {text: "took Josh to a quiz night", options: ["Leo", "Priya"], answer: 1}
+
+      - key: 1b-podcast-discuss
+        type: speak
+        category: speaking
+        instructions: "Ответьте вслух."
+        data:
+          prompts:
+            - "Would you use a friendship app? Why (not)?"
+            - "Where did you meet your best friend?"
+            - "Do you prefer friends who are similar to you or different?"
+
+  - title: SPEAKING & WRITING
+    steps:
+      - key: 1b-describe
+        type: speak
+        instructions: "Выберите друга или родственника и расскажите о нём минуту. Запишите себя."
+        data:
+          prompts:
+            - "Who is he / she? How old? What does he / she do?"
+            - "What does he / she look like?"
+            - "What is he / she like? Give an example."
+            - "What does he / she usually do at weekends? What does he / she never do?"
+          phrases: ["He's quite tall…", "She has short curly hair.", "He's a bit shy, but…", "She's always…", "He hardly ever…"]
+
+      - key: 1b-profile
+        type: write
+        instructions: "Напишите профиль для приложения, где ищут друзей по интересам."
+        data:
+          prompt: "Расскажите о себе: внешность (коротко), характер, работа или учёба, хобби, как часто вы ими занимаетесь, каких друзей ищете."
+          min_words: 60
+          checklist:
+            - "не меньше трёх прилагательных о характере"
+            - "наречия частотности: always, usually, never…"
+            - "Present Simple"
+          model: |
+            Hi! I'm Kirill, I'm 29 and I'm a software developer. I'm tall and I have short dark hair and glasses.
+            People say I'm quiet at first, but I'm very friendly and quite funny when I know you.
+            I go running three times a week and I usually play board games on Friday evenings.
+            I never watch football, sorry! I'm looking for people to go hiking with at weekends.
+
+homework:
+  - title: VOCABULARY
+    steps:
+      - key: 1b-hw-opposites
+        type: match
+        instructions: "Подберите противоположность."
+        data:
+          pairs:
+            - ["generous", "mean"]
+            - ["hard-working", "lazy"]
+            - ["talkative", "quiet"]
+            - ["shy", "outgoing"]
+            - ["friendly", "unfriendly"]
+            - ["funny", "serious"]
+            - ["tall", "short"]
+            - ["curly", "straight"]
+
+  - title: GRAMMAR
+    steps:
+      - key: 1b-hw-gap
+        type: gap
+        instructions: "Вставьте do / does / don't / doesn't."
+        data:
+          items:
+            - {text: "My sister ___ eat meat — she's a vegetarian.", answers: ["doesn't|does not"]}
+            - {text: "___ your friends live near you?", answers: ["Do"]}
+            - {text: "We ___ have a car, so we cycle everywhere.", answers: ["don't|do not"]}
+            - {text: "What time ___ your lessons start?", answers: ["do"]}
+            - {text: "___ this tram go to the centre?", answers: ["Does"]}
+            - {text: "Anna ___ like horror films.", answers: ["doesn't|does not"]}
+            - {text: "How ___ you spell your surname?", answers: ["do"]}
+            - {text: "It ___ matter.", answers: ["doesn't|does not"]}
+
+      - key: 1b-hw-freq
+        type: gap
+        instructions: "Перепишите, добавив наречие в правильное место (впишите всё предложение)."
+        data:
+          items:
+            - {text: "She is tired after work. (often) → ___", answers: ["She is often tired after work.|She's often tired after work."]}
+            - {text: "I eat breakfast. (never) → ___", answers: ["I never eat breakfast."]}
+            - {text: "We go to the cinema. (once a month) → ___", answers: ["We go to the cinema once a month."]}
+            - {text: "He is late. (hardly ever) → ___", answers: ["He is hardly ever late.|He's hardly ever late."]}
+
+  - title: PRONUNCIATION
+    steps:
+      - key: 1b-hw-odd
+        type: choice
+        instructions: "У какого слова окончание звучит иначе, чем у двух других?"
+        data:
+          items:
+            - {options: ["likes", "stops", "lives"], answer: 2}
+            - {options: ["watches", "plays", "goes"], answer: 0}
+            - {options: ["buses", "cats", "boxes"], answer: 1}
+            - {options: ["reads", "uses", "dances"], answer: 0}
+
+  - title: WRITING
+    steps:
+      - key: 1b-hw-write
+        type: write
+        data:
+          prompt: "Опишите своего соседа, коллегу или одногруппника: внешность, характер, что он обычно делает и чего никогда не делает."
+          min_words: 60
+          checklist:
+            - "What does he/she look like? и What is he/she like? — оба вопроса раскрыты"
+            - "-s в третьем лице"
+            - "минимум три наречия частотности"
