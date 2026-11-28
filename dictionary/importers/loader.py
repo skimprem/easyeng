@@ -11,6 +11,7 @@ from ..models import Dictionary, DictionaryEntry
 from ..sanitize import clean_html
 from ..text import normalize_key
 from . import stardict, tsv
+from django.utils.translation import gettext as _
 
 BATCH = 2000
 WIKILINK_RE = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")  # [[зуб|зу́бьев]] -> зу́бьев
@@ -40,7 +41,7 @@ def _unpack(src: Path, dest: Path):
                     continue
                 total += info.file_size
                 if total > MAX_UNPACKED:
-                    raise ImportError_("Архив слишком большой")
+                    raise ImportError_(_("Архив слишком большой"))
                 with zf.open(info) as fin, open(dest / name, "wb") as fout:
                     shutil.copyfileobj(fin, fout)
     else:
@@ -51,7 +52,7 @@ def _unpack(src: Path, dest: Path):
                     continue
                 total += member.size
                 if total > MAX_UNPACKED:
-                    raise ImportError_("Архив слишком большой")
+                    raise ImportError_(_("Архив слишком большой"))
                 with tf.extractfile(member) as fin, open(dest / name, "wb") as fout:
                     shutil.copyfileobj(fin, fout)
 
@@ -61,7 +62,7 @@ def detect_format(directory: Path):
         return stardict
     if tsv.find_tsv(directory):
         return tsv
-    raise ImportError_("Не удалось определить формат словаря (нужен StarDict или TSV)")
+    raise ImportError_(_("Не удалось определить формат словаря (нужен StarDict или TSV)"))
 
 
 def import_dictionary(path, source_lang, target_lang, owner=None, name=None, files=None):
@@ -77,7 +78,7 @@ def import_dictionary(path, source_lang, target_lang, owner=None, name=None, fil
                 try:
                     _unpack(p, tmp)
                 except (tarfile.TarError, zipfile.BadZipFile, EOFError) as e:
-                    raise ImportError_(f"Не удалось распаковать архив: {e}") from e
+                    raise ImportError_(_("Не удалось распаковать архив: %(error)s") % {"error": e}) from e
             else:
                 shutil.copy(p, tmp / _safe_name(p.name))
         parser = detect_format(tmp)
@@ -109,9 +110,9 @@ def import_dictionary(path, source_lang, target_lang, owner=None, name=None, fil
                 DictionaryEntry.objects.bulk_create(batch)
                 count += len(batch)
                 if count == 0:
-                    raise ImportError_("В словаре не найдено ни одной статьи")
+                    raise ImportError_(_("В словаре не найдено ни одной статьи"))
                 dictionary.entry_count = count
                 dictionary.save(update_fields=["entry_count"])
         except (ValueError, UnicodeError, IndexError) as e:
-            raise ImportError_(f"Ошибка разбора словаря: {e}") from e
+            raise ImportError_(_("Ошибка разбора словаря: %(error)s") % {"error": e}) from e
     return dictionary

@@ -8,6 +8,7 @@ from django.core.cache import cache
 
 from .importers import import_dictionary
 from .languages import ISO3_TO_ISO1
+from django.utils.translation import gettext as _
 
 CATALOG_URL = "https://freedict.org/freedict-database.json"
 
@@ -46,7 +47,7 @@ def catalog():
 def install(name, owner=None):
     item = next((e for e in catalog() if e["name"] == name), None)
     if item is None:
-        raise ValueError(f"Словарь {name} не найден в каталоге FreeDict")
+        raise ValueError(_("Словарь %(name)s не найден в каталоге FreeDict") % {"name": name})
     with tempfile.TemporaryDirectory(prefix="easyeng-freedict-") as tmp:
         archive = Path(tmp) / Path(item["url"]).name
         with requests.get(item["url"], stream=True, timeout=60) as resp:

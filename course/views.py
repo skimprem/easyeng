@@ -16,9 +16,7 @@ from .models import Activity, Lesson, Level, Result, Section, Unit
 def _ctx(request, **extra):
     """Общий контекст страниц курса: язык, надписи интерфейса, ссылка на переключение."""
     lang = get_lang(request)
-    query = request.GET.copy()
-    query["lang"] = "en" if lang == "ru" else "ru"
-    return {"lang": lang, "ui": UI[lang], "switch_url": "?" + query.urlencode(), **extra}
+    return {"lang": lang, "ui": UI[lang], **extra}
 
 
 def _results(user, activities):
@@ -33,15 +31,18 @@ def _progress(activities, results):
     return round(sum(results[a.pk].percent if a.pk in results else 0 for a in activities) / len(activities))
 
 
-def _lesson_cards(user, lessons):
+def _lesson_cards(user, lessons, lang="ru"):
     lessons = list(lessons)
     activities = list(Activity.objects.filter(lesson__in=lessons).select_related("section"))
     results = _results(user, activities)
     cards = []
     for lesson in lessons:
         own = [a for a in activities if a.lesson_id == lesson.pk]
+        goals = pick(lesson.goals, lesson.goals_en, lang)
         cards.append({
             "lesson": lesson,
+            "is_bank": lesson.kind in Lesson.BANKS,
+            "summary": goals[0] if goals else "",
             "class_progress": _progress([a for a in own if a.part == Section.CLASS], results),
             "homework_progress": _progress([a for a in own if a.part == Section.HOMEWORK], results),
         })
@@ -55,8 +56,10 @@ def home(request):
     for level in Level.objects.prefetch_related("units"):
         units = []
         for unit in level.units.all():
-            cards, progress = _lesson_cards(request.user, unit.lessons.all())
-            units.append({"unit": unit, "lessons": cards, "progress": progress,
+            cards, progress = _lesson_cards(request.user, unit.lessons.all(), ctx["lang"])
+            units.append({"unit": unit, "progress": progress,
+                          "lessons": [c for c in cards if not c["is_bank"]],
+                          "banks": [c for c in cards if c["is_bank"]],
                           "description": pick(unit.description, unit.description_en, ctx["lang"])})
         levels.append({"level": level, "units": units,
                        "description": pick(level.description, level.description_en, ctx["lang"])})
@@ -71,9 +74,12 @@ def _unit(level_slug, number):
 def unit_detail(request, level, unit):
     unit = _unit(level, unit)
     ctx = _ctx(request)
-    cards, progress = _lesson_cards(request.user, unit.lessons.all())
+    cards, progress = _lesson_cards(request.user, unit.lessons.all(), ctx["lang"])
     return render(request, "course/unit.html", {
-        **ctx, "unit": unit, "level": unit.level, "lessons": cards, "progress": progress,
+        **ctx, "unit": unit, "level": unit.level, "progress": progress,
+        "lessons": [c for c in cards if not c["is_bank"]],
+        "banks": [c for c in cards if c["is_bank"]],
+        "reference_title": UI[ctx["lang"]]["unit_reference"].format(n=unit.number),
         "parts": PARTS[ctx["lang"]], "description": pick(unit.description, unit.description_en, ctx["lang"]),
     })
 
@@ -113,6 +119,7 @@ def lesson_detail(request, level, unit, lesson):
     results = _results(request.user, all_activities)
     sections = []
     shown_media = set()  # запись показывается плеером один раз — дальше шаги ссылаются на неё
+    backlinks = _bank_backlinks(lesson) if lesson.kind in Lesson.BANKS else {}
     for section in lesson.sections.filter(part=part):
         steps = []
         for a in (x for x in all_activities if x.section_id == section.pk):
@@ -122,7 +129,7 @@ def lesson_detail(request, level, unit, lesson):
                 shown_media.add(a.media)
             steps.append(step)
         section.image_alt = pick(section.image_alt, section.image_alt_en, lang)
-        sections.append({"s": section, "steps": steps})
+        sections.append({"s": section, "steps": steps, "back": backlinks.get(section.number, [])})
 
     siblings = list(unit.lessons.all())
     idx = next(i for i, l in enumerate(siblings) if l.pk == lesson.pk)
@@ -134,12 +141,24 @@ def lesson_detail(request, level, unit, lesson):
         "lesson": lesson,
         "part": part,
         "parts": list(PARTS[lang].items()),
+        "has_homework": lesson.sections.filter(part=Section.HOMEWORK).exists(),
         "sections": sections,
         "prev": siblings[idx - 1] if idx > 0 else None,
         "next": siblings[idx + 1] if idx + 1 < len(siblings) else None,
         "class_progress": _progress([a for a in all_activities if a.part == Section.CLASS], results),
         "homework_progress": _progress([a for a in all_activities if a.part == Section.HOMEWORK], results),
     })
+
+
+def _bank_backlinks(bank):
+    """Номер раздела банка → шаги-ссылки уроков, которые ведут на этот раздел (куда возвращаться)."""
+    refs = (Activity.objects.filter(lesson__unit=bank.unit, type="ref")
+            .select_related("lesson", "section").order_by("lesson__order", "order"))
+    back = {}
+    for ref in refs:
+        if ref.data.get("lesson") == bank.slug:
+            back.setdefault(ref.data.get("section"), []).append(ref)
+    return back
 
 
 def _in_vocab_count(user, activity):

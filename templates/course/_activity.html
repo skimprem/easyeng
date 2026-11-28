@@ -1,5 +1,9 @@
 {% with a=it.a d=it.data r=it.result %}
-{% if a.type == "rule" %}
+{% if a.type == "ref" %}
+<a class="bank-ref cat-{{ a.category }}" id="a-{{ a.key }}" href="{% url 'course:lesson' level.slug unit.number d.lesson %}#s{{ d.section }}">
+  <span class="bank-ref-label">{{ ui.bank }}</span> {{ d.text }} →
+</a>
+{% elif a.type == "rule" %}
 <aside class="tip-box cat-{{ a.category }}" id="a-{{ a.key }}">
   {% if a.title %}<div class="tip-title">🔎 {{ a.title }}</div>{% endif %}
   <div class="rule">{{ d.html|safe }}</div>
@@ -98,11 +102,18 @@
     </table>
 
   {% elif a.type == "words" %}
+    <div class="self-test" role="group">
+      <span class="muted small">{{ ui.self_test }}</span>
+      <button type="button" class="cat-chip active" data-hide="">{{ ui.show_all }}</button>
+      <button type="button" class="cat-chip" data-hide="en">{{ ui.hide_en }}</button>
+      <button type="button" class="cat-chip" data-hide="ru">{{ ui.hide_ru }}</button>
+      <span class="muted small self-test-hint" hidden>{{ ui.self_test_hint }}</span>
+    </div>
     <table class="words">
       {% for w in d.words %}
-      <tr>
-        <td><b>{{ w.en }}</b>{% if w.ipa %} <span class="ipa muted">/{{ w.ipa }}/</span>{% endif %}</td>
-        <td>{{ w.ru }}{% if w.example %}<div class="muted small"><i>{{ w.example }}</i></div>{% endif %}</td>
+      <tr class="word-row">
+        <td class="w-en"><b>{{ w.en }}</b>{% if w.ipa %} <span class="ipa muted">/{{ w.ipa }}/</span>{% endif %}</td>
+        <td class="w-ru">{{ w.ru }}{% if w.example %}<div class="muted small"><i>{{ w.example }}</i></div>{% endif %}</td>
       </tr>
       {% endfor %}
     </table>

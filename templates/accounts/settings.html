@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
-{% block title %}Настройки{% endblock %}
+{% block title %}{% translate "Настройки" %}{% endblock %}
 {% block main_class %}page narrow{% endblock %}
 {% block content %}
-<h1>Настройки</h1>
+<h1>{% translate "Настройки" %}</h1>
 <form method="post" class="settings">{% csrf_token %}
   {% if form.non_field_errors %}<div class="msg msg-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
 
   <section class="card">
-    <h2>Языки</h2>
+    <h2>{% translate "Языки" %}</h2>
     <div class="row-2">
       {% for field in form %}{% if field.name == "source_lang" or field.name == "target_lang" %}
       <div class="field{% if field.errors %} has-error{% endif %}">
@@ -20,19 +21,19 @@
   </section>
 
   <section class="card">
-    <h2>Словари</h2>
-    <p class="help">{{ form.providers.help_text }} Выключенные не опрашиваются. Свои словари загружаются в разделе <a href="{% url 'dictionary:list' %}">«Словари»</a>.</p>
+    <h2>{% translate "Словари" %}</h2>
+    <p class="help">{{ form.providers.help_text }} {% translate "Выключенные не опрашиваются." %} {% url 'dictionary:list' as dict_url %}{% blocktranslate %}Свои словари загружаются в разделе <a href="{{ dict_url }}">«Словари»</a>.{% endblocktranslate %}</p>
     <ol class="sortable" id="providers">
       {% for key, name, description, online, checked in form.provider_items %}
       <li class="sort-item" draggable="true">
         <span class="handle" aria-hidden="true">⋮⋮</span>
         <label class="sort-label">
           <input type="checkbox" name="providers" value="{{ key }}"{% if checked %} checked{% endif %}>
-          <span><b>{{ name }}</b> {% if online %}<span class="tag-online">онлайн</span>{% endif %}<br><small class="muted">{{ description }}</small></span>
+          <span><b>{{ name }}</b> {% if online %}<span class="tag-online">{% translate "онлайн" %}</span>{% endif %}<br><small class="muted">{{ description }}</small></span>
         </label>
         <span class="sort-buttons">
-          <button type="button" class="icon-btn" data-move="-1" title="Выше" aria-label="Выше {{ name }}">↑</button>
-          <button type="button" class="icon-btn" data-move="1" title="Ниже" aria-label="Ниже {{ name }}">↓</button>
+          <button type="button" class="icon-btn" data-move="-1" title="{% translate "Выше" %}" aria-label="{% translate "Выше" %} {{ name }}">↑</button>
+          <button type="button" class="icon-btn" data-move="1" title="{% translate "Ниже" %}" aria-label="{% translate "Ниже" %} {{ name }}">↓</button>
         </span>
       </li>
       {% endfor %}
@@ -40,7 +41,7 @@
   </section>
 
   <section class="card">
-    <h2>Словарик и повторение</h2>
+    <h2>{% translate "Словарик и повторение" %}</h2>
     {% for field in form %}{% if field.name == "auto_add_pinned" %}
       <label class="check">{{ field }} <span>{{ field.label }}<br><small class="muted">{{ field.help_text }}</small></span></label>
     {% elif field.name == "session_size" %}
@@ -51,7 +52,7 @@
     {% endif %}{% endfor %}
   </section>
 
-  <button class="btn btn-primary">Сохранить</button>
+  <button class="btn btn-primary">{% translate "Сохранить" %}</button>
 </form>
 {% endblock %}
 {% block scripts %}<script src="{% static 'js/settings.js' %}"></script>{% endblock %}

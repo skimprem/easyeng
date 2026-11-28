@@ -5,7 +5,6 @@ goals_en, checklist_en…). В английском режиме берётся 
 Интерфейс: надписи кнопок и подсказок — в словаре UI ниже (и для JS — через json_script).
 """
 LANGS = ("ru", "en")
-SESSION_KEY = "course_lang"
 
 UI = {
     "ru": {
@@ -59,8 +58,16 @@ UI = {
         "vocab_add": "☆ в словарик",
         "vocab_in": "✓ в словарике",
         "no_dict": "Нет связи со словарём.",
-        "lang_switch": "English",
-        "lang_switch_title": "Все задания и подсказки — на английском",
+        "self_test": "Проверь себя:",
+        "show_all": "всё видно",
+        "hide_en": "скрыть английский",
+        "hide_ru": "скрыть перевод",
+        "self_test_hint": "Нажмите на строку, чтобы открыть скрытое.",
+        "bank": "Тренировка",
+        "back_to": "Вернуться к",
+        "lessons": "Уроки",
+        "unit_reference": "Справочник юнита {n}",
+        "unit_reference_hint": "Все правила и вся лексика юнита — для закрепления и повторения.",
     },
     "en": {
         "course": "Course",
@@ -113,32 +120,18 @@ UI = {
         "vocab_add": "☆ add to my words",
         "vocab_in": "✓ in my words",
         "no_dict": "No connection to the dictionary.",
-        "lang_switch": "Русский",
-        "lang_switch_title": "Задания и подсказки — на русском",
+        "self_test": "Test yourself:",
+        "show_all": "show all",
+        "hide_en": "hide English",
+        "hide_ru": "hide translation",
+        "self_test_hint": "Tap a row to reveal what's hidden.",
+        "bank": "Practice",
+        "back_to": "Back to",
+        "lessons": "Lessons",
+        "unit_reference": "Unit {n} reference",
+        "unit_reference_hint": "All the grammar and vocabulary of the unit — for practice and review.",
     },
 }
-
-# Верхнее меню сайта — переключается той же кнопкой RU / EN
-NAV = {
-    "ru": {
-        "course": "Курс", "library": "Библиотека", "add": "Добавить", "upload": "Загрузить файл",
-        "gutenberg": "Из Project Gutenberg", "create": "Написать / вставить текст", "vocab": "Словарик",
-        "due": "Пора повторить", "inbox": "Входящие", "dictionaries": "Словари", "settings": "Настройки",
-        "theme": "Тема оформления", "admin": "Администрирование", "logout": "Выйти",
-    },
-    "en": {
-        "course": "Course", "library": "Library", "add": "Add", "upload": "Upload a file",
-        "gutenberg": "From Project Gutenberg", "create": "Write / paste a text", "vocab": "My words",
-        "due": "Time to review", "inbox": "Inbox", "dictionaries": "Dictionaries", "settings": "Settings",
-        "theme": "Theme", "admin": "Administration", "logout": "Log out",
-    },
-}
-
-
-def session_lang(request):
-    lang = getattr(request, "session", {}).get(SESSION_KEY) if hasattr(request, "session") else None
-    return lang if lang in LANGS else "ru"
-
 
 PARTS = {
     "ru": {"class": "Урок", "homework": "Домашнее задание"},
@@ -146,13 +139,11 @@ PARTS = {
 }
 
 
-def get_lang(request):
-    """?lang=en|ru переключает язык и запоминает выбор в сессии."""
-    lang = request.GET.get("lang")
-    if lang in LANGS:
-        request.session[SESSION_KEY] = lang
-        return lang
-    lang = request.session.get(SESSION_KEY)
+def get_lang(request=None):
+    """Язык курса = язык интерфейса сайта (кнопка RU / EN в шапке)."""
+    from django.utils.translation import get_language
+
+    lang = (get_language() or "ru")[:2]
     return lang if lang in LANGS else "ru"
 
 

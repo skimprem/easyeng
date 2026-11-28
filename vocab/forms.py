@@ -1,13 +1,14 @@
 from django import forms
 
 from .models import Card
+from django.utils.translation import gettext_lazy as _
 
 
 class CardForm(forms.ModelForm):
     class Meta:
         model = Card
         fields = ["word", "translation", "context", "src_lang", "tgt_lang"]
-        labels = {"src_lang": "Язык слова", "tgt_lang": "Язык перевода"}
+        labels = {"src_lang": _("Язык слова"), "tgt_lang": _("Язык перевода")}
         widgets = {"context": forms.Textarea(attrs={"rows": 3})}
 
     def __init__(self, *args, user=None, **kwargs):
@@ -24,5 +25,5 @@ class CardForm(forms.ModelForm):
                 key=normalize_key(data["word"]),
             ).exclude(pk=self.instance.pk)
             if dup.exists():
-                self.add_error("word", "Это слово уже есть в словарике")
+                self.add_error("word", _("Это слово уже есть в словарике"))
         return data

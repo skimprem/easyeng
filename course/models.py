@@ -39,7 +39,15 @@ class Unit(models.Model):
 
 class Lesson(models.Model):
     LESSON, PRACTICAL, REVIEW = "lesson", "practical", "review"
-    KIND_CHOICES = [(LESSON, "Урок"), (PRACTICAL, "Practical English"), (REVIEW, "Повторение")]
+    GRAMMAR_BANK, VOCAB_BANK = "grammar_bank", "vocab_bank"
+    KIND_CHOICES = [
+        (LESSON, "Урок"),
+        (PRACTICAL, "Practical English"),
+        (REVIEW, "Повторение"),
+        (GRAMMAR_BANK, "Grammar Bank"),
+        (VOCAB_BANK, "Vocabulary Bank"),
+    ]
+    BANKS = {GRAMMAR_BANK, VOCAB_BANK}
 
     unit = models.ForeignKey(Unit, on_delete=models.CASCADE, related_name="lessons")
     slug = models.SlugField()
@@ -118,6 +126,7 @@ class Activity(models.Model):
         ("text", "Текст для чтения"),
         ("dialogue", "Диалог для чтения"),
         ("watch", "Посмотреть / послушать запись"),
+        ("ref", "Ссылка на Grammar / Vocabulary Bank"),
         ("speak", "Говорение"),
         ("write", "Письмо"),
         ("rule", "Правило / подсказка"),
@@ -158,7 +167,7 @@ class Activity(models.Model):
     @property
     def counts_for_progress(self):
         # Рамки-подсказки — справочные, на прогресс не влияют
-        return self.type != "rule"
+        return self.type not in ("rule", "ref")
 
 
 class Result(models.Model):

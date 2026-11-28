@@ -15,6 +15,7 @@ from library.models import Text
 from .forms import CardForm
 from .models import MAX_BOX, Card
 from .services import build_session, stats
+from django.utils.translation import gettext as _
 
 FILTERS = {
     "learning": Q(box=0),
@@ -48,7 +49,7 @@ def card_create(request):
         card = form.save(commit=False)
         card.user = request.user
         card.save()
-        messages.success(request, f"«{card.word}» добавлено в словарик")
+        messages.success(request, _("«%(word)s» добавлено в словарик") % {"word": card.word})
     else:
         messages.error(request, " ".join(e for errs in form.errors.values() for e in errs))
     return redirect("vocab:list")
@@ -93,7 +94,7 @@ def card_edit(request, pk):
     form = CardForm(request.POST or None, instance=card, user=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, "Карточка сохранена")
+        messages.success(request, _("Карточка сохранена"))
         return redirect("vocab:list")
     return render(request, "vocab/edit.html", {"form": form, "card": card})
 
@@ -103,7 +104,7 @@ def card_edit(request, pk):
 def card_delete(request, pk):
     card = get_object_or_404(Card, pk=pk, user=request.user)
     card.delete()
-    messages.success(request, f"«{card.word}» удалено из словарика")
+    messages.success(request, _("«%(word)s» удалено из словарика") % {"word": card.word})
     return redirect(request.POST.get("next") or "vocab:list")
 
 

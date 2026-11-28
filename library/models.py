@@ -4,21 +4,22 @@ from django.db import models
 from dictionary.languages import LANGUAGES
 
 from .markdown import render_markdown
+from django.utils.translation import gettext_lazy as _
 
 
 class Text(models.Model):
     SOURCE_CHOICES = [
-        ("manual", "Создан вручную"),
-        ("upload", "Загружен из файла"),
+        ("manual", _("Создан вручную")),
+        ("upload", _("Загружен из файла")),
         ("gutenberg", "Project Gutenberg"),
-        ("shared", "Получен от пользователя"),
+        ("shared", _("Получен от пользователя")),
     ]
 
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="texts")
-    title = models.CharField("Название", max_length=300)
-    author = models.CharField("Автор", max_length=300, blank=True)
-    language = models.CharField("Язык", max_length=8, choices=LANGUAGES, default="en")
-    content = models.TextField("Текст (Markdown)", blank=True)
+    title = models.CharField(_("Название"), max_length=300)
+    author = models.CharField(_("Автор"), max_length=300, blank=True)
+    language = models.CharField(_("Язык"), max_length=8, choices=LANGUAGES, default="en")
+    content = models.TextField(_("Текст (Markdown)"), blank=True)
     content_html = models.TextField(editable=False, blank=True)
     source = models.CharField(max_length=20, choices=SOURCE_CHOICES, default="manual")
     source_url = models.URLField(blank=True, max_length=500)
@@ -59,12 +60,12 @@ class Text(models.Model):
 
 class Share(models.Model):
     PENDING, ACCEPTED, DECLINED = "pending", "accepted", "declined"
-    STATUS_CHOICES = [(PENDING, "Ожидает"), (ACCEPTED, "Принят"), (DECLINED, "Отклонён")]
+    STATUS_CHOICES = [(PENDING, _("Ожидает")), (ACCEPTED, _("Принят")), (DECLINED, _("Отклонён"))]
 
     text = models.ForeignKey(Text, on_delete=models.CASCADE, related_name="shares")
     sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="sent_shares")
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="received_shares")
-    message = models.CharField("Сообщение", max_length=500, blank=True)
+    message = models.CharField(_("Сообщение"), max_length=500, blank=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=PENDING)
     created = models.DateTimeField(auto_now_add=True)
 

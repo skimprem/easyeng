@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Вход{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Вход" %}{% endblock %}
 {% block main_class %}page narrow{% endblock %}
 {% block content %}
 <div class="card auth">
-  <h1>Вход</h1>
-  <p class="muted">Читайте на иностранном языке — перевод по двойному клику.</p>
+  <h1>{% translate "Вход" %}</h1>
+  <p class="muted">{% translate "Читайте на иностранном языке — перевод по двойному клику." %}</p>
   <form method="post">{% csrf_token %}
     {% include "_form.html" %}
     <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn btn-primary wide">Войти</button>
+    <button class="btn btn-primary wide">{% translate "Войти" %}</button>
   </form>
-  <p class="muted center">Нет аккаунта? <a href="{% url 'accounts:signup' %}">Зарегистрируйтесь</a></p>
+  <p class="muted center">{% translate "Нет аккаунта?" %} <a href="{% url 'accounts:signup' %}">{% translate "Зарегистрируйтесь" %}</a></p>
 </div>
 {% endblock %}

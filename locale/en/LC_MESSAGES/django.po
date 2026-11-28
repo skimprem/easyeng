@@ -1,0 +1,1030 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 23:50+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/apps.py:8
+msgid "Аккаунты"
+msgstr "Accounts"
+
+#: accounts/forms.py:19 accounts/models.py:19 dictionary/apps.py:8
+#: templates/accounts/settings.html:24 templates/base.html:39
+#: templates/dictionary/list.html:3 templates/dictionary/list.html:7
+msgid "Словари"
+msgstr "Dictionaries"
+
+#: accounts/forms.py:22
+msgid "Опрашиваются сверху вниз — перетащите, чтобы изменить порядок."
+msgstr "Checked from top to bottom — drag to change the order."
+
+#: accounts/forms.py:49
+msgid "Языки должны различаться"
+msgstr "The languages must be different"
+
+#: accounts/models.py:16
+msgid "Язык текстов"
+msgstr "Language of texts"
+
+#: accounts/models.py:17 vocab/forms.py:11
+msgid "Язык перевода"
+msgstr "Translation language"
+
+#: accounts/models.py:21
+msgid "Добавлять закреплённые слова в словарик"
+msgstr "Add pinned words to My words"
+
+#: accounts/models.py:22
+msgid ""
+"Закрепили перевод над словом — значит, слово незнакомое: оно сразу попадёт "
+"на карточки."
+msgstr ""
+"If you pin a translation above a word, the word is new to you, so it goes "
+"straight onto your cards."
+
+#: accounts/models.py:25
+msgid "Карточек за одно повторение"
+msgstr "Cards per review session"
+
+#: accounts/views.py:17
+msgid "Добро пожаловать! Добавьте первый текст для чтения."
+msgstr "Welcome! Add your first text to read."
+
+#: accounts/views.py:27
+msgid "Настройки сохранены"
+msgstr "Settings saved"
+
+#: dictionary/forms.py:10
+msgid "Файл словаря"
+msgstr "Dictionary file"
+
+#: dictionary/forms.py:11
+msgid ""
+"StarDict (архив .zip/.tar.* с .ifo/.idx/.dict) или TSV: слово<TAB>перевод1; "
+"перевод2"
+msgstr ""
+"StarDict (a .zip/.tar.* archive with .ifo/.idx/.dict) or TSV: "
+"word<TAB>translation1; translation2"
+
+#: dictionary/forms.py:13 dictionary/models.py:15 library/forms.py:22
+#: library/models.py:19 templates/library/edit.html:10
+msgid "Название"
+msgstr "Title"
+
+#: dictionary/forms.py:14 dictionary/models.py:16
+#: templates/library/read.html:12
+msgid "С языка"
+msgstr "From"
+
+#: dictionary/forms.py:15 dictionary/models.py:17
+#: templates/library/read.html:14
+msgid "На язык"
+msgstr "To"
+
+#: dictionary/forms.py:20 library/forms.py:30
+msgid "Файл слишком большой"
+msgstr "The file is too large"
+
+#: dictionary/freedict.py:50
+#, python-format
+msgid "Словарь %(name)s не найден в каталоге FreeDict"
+msgstr "Dictionary %(name)s was not found in the FreeDict catalogue"
+
+#: dictionary/importers/loader.py:44 dictionary/importers/loader.py:55
+msgid "Архив слишком большой"
+msgstr "The archive is too large"
+
+#: dictionary/importers/loader.py:65
+msgid "Не удалось определить формат словаря (нужен StarDict или TSV)"
+msgstr "Couldn't detect the dictionary format (StarDict or TSV is needed)"
+
+#: dictionary/importers/loader.py:81
+#, python-format
+msgid "Не удалось распаковать архив: %(error)s"
+msgstr "Couldn't unpack the archive: %(error)s"
+
+#: dictionary/importers/loader.py:113
+msgid "В словаре не найдено ни одной статьи"
+msgstr "No entries were found in the dictionary"
+
+#: dictionary/importers/loader.py:117
+#, python-format
+msgid "Ошибка разбора словаря: %(error)s"
+msgstr "Error reading the dictionary: %(error)s"
+
+#: dictionary/importers/stardict.py:86
+msgid "Не найден .ifo файл StarDict"
+msgstr "No StarDict .ifo file found"
+
+#: dictionary/importers/stardict.py:91
+msgid "Не найдены .idx или .dict файлы StarDict"
+msgstr "No StarDict .idx or .dict files found"
+
+#: dictionary/importers/tsv.py:14
+msgid "Не найден .tsv файл"
+msgstr "No .tsv file found"
+
+#: dictionary/models.py:24
+msgid "Включён"
+msgstr "Enabled"
+
+#: dictionary/providers/libretranslate.py:17
+msgid "Открытый self-hosted машинный перевод (нужен свой сервер)."
+msgstr "Open, self-hosted machine translation (needs your own server)."
+
+#: dictionary/providers/local.py:25
+msgid "Локальные словари"
+msgstr "Local dictionaries"
+
+#: dictionary/providers/local.py:26
+msgid ""
+"Словари, загруженные из файлов (StarDict, FreeDict, TSV). Работают без "
+"интернета."
+msgstr ""
+"Dictionaries loaded from files (StarDict, FreeDict, TSV). They work offline."
+
+#: dictionary/providers/mymemory.py:20
+msgid "Бесплатный онлайн-перевод, без регистрации. Любые пары языков."
+msgstr "Free online translation, no sign-up. Any language pair."
+
+#: dictionary/providers/wiktionary.py:18
+msgid "Толковый словарь (определения на языке оригинала)."
+msgstr "Monolingual dictionary (definitions in the original language)."
+
+#: dictionary/views.py:30
+msgid "Выделите слово"
+msgstr "Select a word"
+
+#: dictionary/views.py:32
+msgid "Неизвестный язык"
+msgstr "Unknown language"
+
+#: dictionary/views.py:69
+#, python-format
+msgid "Словарь «%(name)s» загружен: %(count)s статей"
+msgstr "Dictionary “%(name)s” uploaded: %(count)s entries"
+
+#: dictionary/views.py:95
+#, python-format
+msgid "Словарь «%(name)s» удалён"
+msgstr "Dictionary “%(name)s” deleted"
+
+#: dictionary/views.py:106
+#, python-format
+msgid "Не удалось установить %(name)s: %(error)s"
+msgstr "Couldn't install %(name)s: %(error)s"
+
+#: dictionary/views.py:108
+#, python-format
+msgid "Установлен «%(name)s»: %(count)s статей"
+msgstr "Installed “%(name)s”: %(count)s entries"
+
+#: dictionary/views.py:114
+#, python-format
+msgid "Каталог FreeDict недоступен: %(error)s"
+msgstr "The FreeDict catalogue is unavailable: %(error)s"
+
+#: library/apps.py:8 templates/base.html:28 templates/library/list.html:3
+msgid "Библиотека"
+msgstr "Library"
+
+#: library/forms.py:21
+msgid "Файл"
+msgstr "File"
+
+#: library/forms.py:21
+msgid ".txt или .md, в кодировке UTF-8"
+msgstr ".txt or .md, UTF-8 encoded"
+
+#: library/forms.py:22
+msgid "по умолчанию — имя файла"
+msgstr "the file name by default"
+
+#: library/forms.py:23 library/models.py:21 templates/library/edit.html:12
+msgid "Язык"
+msgstr "Language"
+
+#: library/forms.py:28
+msgid "Поддерживаются файлы .txt и .md"
+msgstr "Only .txt and .md files are supported"
+
+#: library/forms.py:42
+msgid "Имя пользователя получателя"
+msgstr "Recipient's username"
+
+#: library/forms.py:43 library/models.py:68
+msgid "Сообщение"
+msgstr "Message"
+
+#: library/forms.py:53
+msgid "Такого пользователя нет"
+msgstr "There is no such user"
+
+#: library/forms.py:55
+msgid "Нельзя отправить текст самому себе"
+msgstr "You can't send a text to yourself"
+
+#: library/models.py:12
+msgid "Создан вручную"
+msgstr "Created manually"
+
+#: library/models.py:13
+msgid "Загружен из файла"
+msgstr "Uploaded from a file"
+
+#: library/models.py:15
+msgid "Получен от пользователя"
+msgstr "Received from a user"
+
+#: library/models.py:20 templates/library/edit.html:11
+msgid "Автор"
+msgstr "Author"
+
+#: library/models.py:22
+msgid "Текст (Markdown)"
+msgstr "Text (Markdown)"
+
+#: library/models.py:63
+msgid "Ожидает"
+msgstr "Pending"
+
+#: library/models.py:63
+msgid "Принят"
+msgstr "Accepted"
+
+#: library/models.py:63
+msgid "Отклонён"
+msgstr "Declined"
+
+#: library/sources/gutenberg.py:67
+#, python-format
+msgid "Книга №%(id)s не найдена или у неё нет текстовой версии"
+msgstr "Book #%(id)s was not found or has no plain-text version"
+
+#: library/views.py:117
+msgid "Сохранено"
+msgstr "Saved"
+
+#: library/views.py:133
+#, python-format
+msgid "«%(title)s» удалён"
+msgstr "“%(title)s” deleted"
+
+#: library/views.py:166
+#, python-format
+msgid "Project Gutenberg недоступен: %(error)s"
+msgstr "Project Gutenberg is unavailable: %(error)s"
+
+#: library/views.py:179
+msgid ""
+"Укажите номер книги или ссылку вида https://www.gutenberg.org/ebooks/1661"
+msgstr ""
+"Enter a book number or a link like https://www.gutenberg.org/ebooks/1661"
+
+#: library/views.py:184
+#, python-format
+msgid "Не удалось загрузить книгу: %(error)s"
+msgstr "Couldn't download the book: %(error)s"
+
+#: library/views.py:187
+#, python-format
+msgid "«%(title)s» добавлена в библиотеку"
+msgstr "“%(title)s” added to your library"
+
+#: library/views.py:198
+#, python-format
+msgid "«%(title)s» отправлен пользователю %(user)s"
+msgstr "“%(title)s” sent to %(user)s"
+
+#: library/views.py:218
+#, python-format
+msgid "«%(title)s» добавлен в вашу библиотеку"
+msgstr "“%(title)s” added to your library"
+
+#: templates/accounts/settings.html:4 templates/accounts/settings.html:7
+#: templates/base.html:43
+msgid "Настройки"
+msgstr "Settings"
+
+#: templates/accounts/settings.html:12
+msgid "Языки"
+msgstr "Languages"
+
+#: templates/accounts/settings.html:25
+msgid "Выключенные не опрашиваются."
+msgstr "Disabled ones are skipped."
+
+#: templates/accounts/settings.html:25
+#, python-format
+msgid "Свои словари загружаются в разделе <a href=\"%(dict_url)s\">«Словари»</a>."
+msgstr ""
+"You can upload your own dictionaries in <a "
+"href=\"%(dict_url)s\">Dictionaries</a>."
+
+#: templates/accounts/settings.html:32
+msgid "онлайн"
+msgstr "online"
+
+#: templates/accounts/settings.html:35
+msgid "Выше"
+msgstr "Up"
+
+#: templates/accounts/settings.html:36
+msgid "Ниже"
+msgstr "Down"
+
+#: templates/accounts/settings.html:44
+msgid "Словарик и повторение"
+msgstr "My words and reviews"
+
+#: templates/accounts/settings.html:55 templates/library/edit.html:33
+#: templates/vocab/edit.html:10
+msgid "Сохранить"
+msgstr "Save"
+
+#: templates/base.html:27
+msgid "Курс"
+msgstr "Course"
+
+#: templates/base.html:30 templates/library/gutenberg.html:17
+#: templates/vocab/list.html:74
+msgid "Добавить"
+msgstr "Add"
+
+#: templates/base.html:32
+msgid "Загрузить файл"
+msgstr "Upload a file"
+
+#: templates/base.html:33
+msgid "Из Project Gutenberg"
+msgstr "From Project Gutenberg"
+
+#: templates/base.html:34
+msgid "Написать / вставить текст"
+msgstr "Write / paste a text"
+
+#: templates/base.html:37 templates/vocab/list.html:3 vocab/apps.py:8
+msgid "Словарик"
+msgstr "My words"
+
+#: templates/base.html:37
+msgid "Пора повторить"
+msgstr "Time to review"
+
+#: templates/base.html:38 templates/library/inbox.html:3
+#: templates/library/inbox.html:6
+msgid "Входящие"
+msgstr "Inbox"
+
+#: templates/base.html:44
+msgid "Тема оформления"
+msgstr "Theme"
+
+#: templates/base.html:45
+msgid "Администрирование"
+msgstr "Administration"
+
+#: templates/base.html:46
+msgid "Выйти"
+msgstr "Log out"
+
+#: templates/dictionary/freedict.html:6 templates/dictionary/list.html:8
+msgid "Каталог FreeDict"
+msgstr "FreeDict catalogue"
+
+#: templates/dictionary/freedict.html:7
+msgid ""
+"Открытые двуязычные словари (GPL / CC BY-SA). Устанавливаются как общие — "
+"для всех пользователей. Установка крупного словаря занимает до минуты."
+msgstr ""
+"Open bilingual dictionaries (GPL / CC BY-SA). They are installed as shared "
+"dictionaries for all users. A large dictionary can take up to a minute to "
+"install."
+
+#: templates/dictionary/freedict.html:11
+#, python-format
+msgid "%(n)s слов"
+msgstr "%(n)s words"
+
+#: templates/dictionary/freedict.html:12
+msgid "установлен"
+msgstr "installed"
+
+#: templates/dictionary/freedict.html:13
+msgid "Устанавливаю…"
+msgstr "Installing…"
+
+#: templates/dictionary/freedict.html:13
+msgid "Установить"
+msgstr "Install"
+
+#: templates/dictionary/list.html:10
+#, python-format
+msgid ""
+"Онлайн-словари (MyMemory, Wiktionary) включаются в <a "
+"href=\"%(settings_url)s\">настройках</a>. Локальные словари работают без "
+"интернета и проверяются первыми."
+msgstr ""
+"Online dictionaries (MyMemory, Wiktionary) are turned on in <a "
+"href=\"%(settings_url)s\">Settings</a>. Local dictionaries work offline and "
+"are checked first."
+
+#: templates/dictionary/list.html:17
+#, python-format
+msgid "%(n)s статей"
+msgstr "%(n)s entries"
+
+#: templates/dictionary/list.html:17
+msgid "общий"
+msgstr "shared"
+
+#: templates/dictionary/list.html:17
+msgid "личный"
+msgstr "personal"
+
+#: templates/dictionary/list.html:17
+msgid "выключен"
+msgstr "disabled"
+
+#: templates/dictionary/list.html:21
+msgid "Выключить"
+msgstr "Disable"
+
+#: templates/dictionary/list.html:21
+msgid "Включить"
+msgstr "Enable"
+
+#: templates/dictionary/list.html:22
+#, python-format
+msgid "Удалить словарь «%(name)s»?"
+msgstr "Delete the dictionary “%(name)s”?"
+
+#: templates/dictionary/list.html:22 templates/library/list.html:29
+#: templates/vocab/list.html:48
+msgid "Удалить"
+msgstr "Delete"
+
+#: templates/dictionary/list.html:27
+msgid "Локальных словарей пока нет."
+msgstr "There are no local dictionaries yet."
+
+#: templates/dictionary/list.html:27
+#, python-format
+msgid ""
+"Установите открытый словарь из <a href=\"%(freedict_url)s\">каталога "
+"FreeDict</a>."
+msgstr ""
+"Install an open dictionary from the <a href=\"%(freedict_url)s\">FreeDict "
+"catalogue</a>."
+
+#: templates/dictionary/list.html:31
+msgid "Загрузить свой словарь"
+msgstr "Upload your own dictionary"
+
+#: templates/dictionary/list.html:33
+msgid "Импортирую словарь…"
+msgstr "Importing the dictionary…"
+
+#: templates/dictionary/list.html:35 templates/library/upload.html:10
+msgid "Загрузить"
+msgstr "Upload"
+
+#: templates/library/edit.html:4
+msgid "Новый текст"
+msgstr "New text"
+
+#: templates/library/edit.html:15
+msgid "Текст"
+msgstr "Text"
+
+#: templates/library/edit.html:16
+msgid "Предпросмотр"
+msgstr "Preview"
+
+#: templates/library/edit.html:19
+msgid "Заголовок"
+msgstr "Heading"
+
+#: templates/library/edit.html:20
+msgid "Жирный (Ctrl+B)"
+msgstr "Bold (Ctrl+B)"
+
+#: templates/library/edit.html:21
+msgid "Курсив (Ctrl+I)"
+msgstr "Italic (Ctrl+I)"
+
+#: templates/library/edit.html:22
+msgid "Цитата"
+msgstr "Quote"
+
+#: templates/library/edit.html:23
+msgid "Список"
+msgstr "List"
+
+#: templates/library/edit.html:24
+msgid "Ссылка"
+msgstr "Link"
+
+#: templates/library/edit.html:25
+msgid "Разделитель"
+msgstr "Divider"
+
+#: templates/library/edit.html:26
+msgid "Справка по Markdown"
+msgstr "Markdown help"
+
+#: templates/library/edit.html:34
+msgid "Ctrl+S — сохранить"
+msgstr "Ctrl+S — save"
+
+#: templates/library/edit.html:35 templates/library/read.html:69
+#: templates/vocab/edit.html:11
+msgid "Отмена"
+msgstr "Cancel"
+
+#: templates/library/gutenberg.html:6
+msgid "Более 70 000 книг в общественном достоянии — бесплатно и легально."
+msgstr "More than 70,000 public-domain books — free and legal."
+
+#: templates/library/gutenberg.html:8
+msgid "Название или автор, например: Sherlock Holmes"
+msgstr "Title or author, e.g. Sherlock Holmes"
+
+#: templates/library/gutenberg.html:10
+msgid "Найти"
+msgstr "Search"
+
+#: templates/library/gutenberg.html:14
+msgid "Уже знаете номер книги или ссылку?"
+msgstr "Already know the book number or link?"
+
+#: templates/library/gutenberg.html:15 templates/library/gutenberg.html:30
+msgid "Загружаю…"
+msgstr "Downloading…"
+
+#: templates/library/gutenberg.html:16
+msgid "1661 или https://www.gutenberg.org/ebooks/1661"
+msgstr "1661 or https://www.gutenberg.org/ebooks/1661"
+
+#: templates/library/gutenberg.html:21
+msgid "Найдено:"
+msgstr "Found:"
+
+#: templates/library/gutenberg.html:27
+msgid "Автор неизвестен"
+msgstr "Unknown author"
+
+#: templates/library/gutenberg.html:28
+#, python-format
+msgid "%(n)s скачиваний"
+msgstr "%(n)s downloads"
+
+#: templates/library/gutenberg.html:28
+msgid "на сайте"
+msgstr "on the website"
+
+#: templates/library/gutenberg.html:32 templates/library/read.html:9
+msgid "В библиотеку"
+msgstr "To my library"
+
+#: templates/library/gutenberg.html:35 templates/library/list.html:36
+#: templates/vocab/list.html:52
+msgid "Ничего не найдено."
+msgstr "Nothing found."
+
+#: templates/library/gutenberg.html:38 templates/vocab/list.html:57
+msgid "Назад"
+msgstr "Back"
+
+#: templates/library/gutenberg.html:39 templates/vocab/list.html:59
+msgid "Дальше"
+msgstr "Next"
+
+#: templates/library/inbox.html:12
+#, python-format
+msgid "от <b>%(sender)s</b> · %(ago)s назад"
+msgstr "from <b>%(sender)s</b> · %(ago)s ago"
+
+#: templates/library/inbox.html:17
+msgid "Добавить себе"
+msgstr "Add to my library"
+
+#: templates/library/inbox.html:18
+msgid "Отклонить"
+msgstr "Decline"
+
+#: templates/library/inbox.html:22
+msgid "Пока никто ничего не прислал."
+msgstr "Nobody has sent you anything yet."
+
+#: templates/library/inbox.html:25
+msgid "Отправленные"
+msgstr "Sent"
+
+#: templates/library/list.html:6
+msgid "Моя библиотека"
+msgstr "My library"
+
+#: templates/library/list.html:7
+msgid "Поиск по названию или автору"
+msgstr "Search by title or author"
+
+#: templates/library/list.html:20
+#, python-format
+msgid "читали %(ago)s назад"
+msgstr "read %(ago)s ago"
+
+#: templates/library/list.html:22
+msgid "Прочитано"
+msgstr "Read"
+
+#: templates/library/list.html:25 templates/vocab/list.html:44
+msgid "Действия"
+msgstr "Actions"
+
+#: templates/library/list.html:27 templates/library/read.html:24
+#: templates/vocab/list.html:46
+msgid "Редактировать"
+msgstr "Edit"
+
+#: templates/library/list.html:28
+msgid "Отправить другу"
+msgstr "Send to a friend"
+
+#: templates/library/list.html:29
+#, python-format
+msgid "Удалить «%(title)s»?"
+msgstr "Delete “%(title)s”?"
+
+#: templates/library/list.html:39
+msgid "Здесь пока пусто"
+msgstr "Nothing here yet"
+
+#: templates/library/list.html:40
+msgid ""
+"Добавьте первый текст — и читайте, переводя незнакомые слова двойным кликом."
+msgstr ""
+"Add your first text and read it — double-click any word you don't know to "
+"translate it."
+
+#: templates/library/list.html:42
+msgid "Найти книгу в Project Gutenberg"
+msgstr "Find a book on Project Gutenberg"
+
+#: templates/library/list.html:43
+msgid "Загрузить .txt / .md"
+msgstr "Upload .txt / .md"
+
+#: templates/library/list.html:44
+msgid "Вставить текст"
+msgstr "Paste a text"
+
+#: templates/library/read.html:11
+msgid "Направление перевода"
+msgstr "Translation direction"
+
+#: templates/library/read.html:17
+msgid "Сбросить закреплённые переводы"
+msgstr "Clear pinned translations"
+
+#: templates/library/read.html:18
+msgid "Режим выделения фразы"
+msgstr "Phrase selection mode"
+
+#: templates/library/read.html:19
+msgid "Шрифт, тема, правка"
+msgstr "Font, theme, edit"
+
+#: templates/library/read.html:21
+msgid "Меньше шрифт"
+msgstr "Smaller text"
+
+#: templates/library/read.html:22
+msgid "Больше шрифт"
+msgstr "Larger text"
+
+#: templates/library/read.html:23
+msgid "Тема: светлая / сепия / тёмная"
+msgstr "Theme: light / sepia / dark"
+
+#: templates/library/read.html:41
+msgid "Текст пуст."
+msgstr "The text is empty."
+
+#: templates/library/read.html:41
+msgid "Добавить содержимое"
+msgstr "Add content"
+
+#: templates/library/read.html:42
+msgid "Источник"
+msgstr "Source"
+
+#: templates/library/read.html:46
+msgid ""
+"Двойной клик по слову — перевод. Выделите фразу — появится кнопка "
+"«Перевести»."
+msgstr ""
+"Double-click a word to translate it. Select a phrase and a Translate button "
+"will appear."
+
+#: templates/library/read.html:47
+msgid "Коснитесь слова — перевод. Фраза: кнопка ⇔ вверху, затем выделите её."
+msgstr ""
+"Tap a word to translate it. For a phrase, tap ⇔ at the top, then select it."
+
+#: templates/library/read.html:54
+msgid "В словарик (S)"
+msgstr "Add to My words (S)"
+
+#: templates/library/read.html:55
+msgid "Закрепить перевод над словом"
+msgstr "Pin the translation above the word"
+
+#: templates/library/read.html:56
+msgid "Закрыть (Esc)"
+msgstr "Close (Esc)"
+
+#: templates/library/read.html:60
+msgid "Подробнее"
+msgstr "More"
+
+#: templates/library/read.html:62
+msgid "Перевести"
+msgstr "Translate"
+
+#: templates/library/read.html:66
+msgid "Сбросить переводы?"
+msgstr "Clear translations?"
+
+#: templates/library/read.html:67
+msgid ""
+"Все закреплённые над словами переводы в этом тексте (<b "
+"class=\"count\"></b>) будут удалены. Отменить это действие нельзя."
+msgstr ""
+"All the translations pinned above words in this text (<b "
+"class=\"count\"></b>) will be removed. This can't be undone."
+
+#: templates/library/read.html:70
+msgid "Сбросить"
+msgstr "Clear"
+
+#: templates/library/share.html:3
+msgid "Отправить текст"
+msgstr "Send a text"
+
+#: templates/library/share.html:6
+#, python-format
+msgid "Отправить «%(title)s»"
+msgstr "Send “%(title)s”"
+
+#: templates/library/share.html:10
+msgid "Отправить"
+msgstr "Send"
+
+#: templates/library/share.html:13
+msgid "Получатель увидит текст во «Входящих» и сможет добавить себе копию."
+msgstr ""
+"The recipient will see the text in their Inbox and can add a copy to their "
+"library."
+
+#: templates/library/upload.html:3 templates/library/upload.html:6
+msgid "Загрузить текст"
+msgstr "Upload a text"
+
+#: templates/library/upload.html:13
+msgid ""
+"Простой текст будет аккуратно преобразован в Markdown: абзацы сохранятся, "
+"заголовки глав («CHAPTER I») станут заголовками."
+msgstr ""
+"Plain text is converted to Markdown carefully: paragraphs are kept and "
+"chapter titles (“CHAPTER I”) become headings."
+
+#: templates/registration/logged_out.html:3
+msgid "Вы вышли."
+msgstr "You have logged out."
+
+#: templates/registration/logged_out.html:3
+msgid "Войти снова"
+msgstr "Log in again"
+
+#: templates/registration/login.html:3 templates/registration/login.html:7
+msgid "Вход"
+msgstr "Log in"
+
+#: templates/registration/login.html:8
+msgid "Читайте на иностранном языке — перевод по двойному клику."
+msgstr "Read in a foreign language — double-click a word to translate it."
+
+#: templates/registration/login.html:12 templates/registration/signup.html:12
+msgid "Войти"
+msgstr "Log in"
+
+#: templates/registration/login.html:14
+msgid "Нет аккаунта?"
+msgstr "No account?"
+
+#: templates/registration/login.html:14
+msgid "Зарегистрируйтесь"
+msgstr "Sign up"
+
+#: templates/registration/signup.html:3 templates/registration/signup.html:7
+msgid "Регистрация"
+msgstr "Sign up"
+
+#: templates/registration/signup.html:10
+msgid "Создать аккаунт"
+msgstr "Create an account"
+
+#: templates/registration/signup.html:12
+msgid "Уже есть аккаунт?"
+msgstr "Already have an account?"
+
+#: templates/vocab/edit.html:14
+#, python-format
+msgid ""
+"Уровень %(box)s · повторений %(reviews)s · следующее повторение %(due)s"
+msgstr "Level %(box)s · %(reviews)s reviews · next review %(due)s"
+
+#: templates/vocab/list.html:6
+msgid "Мой словарик"
+msgstr "My words"
+
+#: templates/vocab/list.html:9
+msgid "Повторить"
+msgstr "Review"
+
+#: templates/vocab/list.html:11
+msgid "Проверить себя"
+msgstr "Test yourself"
+
+#: templates/vocab/list.html:18
+msgid "всего"
+msgstr "total"
+
+#: templates/vocab/list.html:19
+msgid "учу"
+msgstr "learning"
+
+#: templates/vocab/list.html:20
+msgid "повторяю"
+msgstr "reviewing"
+
+#: templates/vocab/list.html:21
+msgid "выучено"
+msgstr "learnt"
+
+#: templates/vocab/list.html:23
+#, python-format
+msgid "Всё повторено. Следующее повторение — %(next)s."
+msgstr "All reviewed. Next review: %(next)s."
+
+#: templates/vocab/list.html:27
+msgid "Поиск по слову или переводу"
+msgstr "Search by word or translation"
+
+#: templates/vocab/list.html:37
+#, python-format
+msgid "Уровень %(box)s из %(max_box)s"
+msgstr "Level %(box)s of %(max_box)s"
+
+#: templates/vocab/list.html:40
+#, python-format
+msgid "забывал %(n)s раз"
+msgstr "forgotten %(n)s times"
+
+#: templates/vocab/list.html:47
+msgid "Вернуть на заучивание"
+msgstr "Back to learning"
+
+#: templates/vocab/list.html:48
+#, python-format
+msgid "Удалить «%(word)s» из словарика?"
+msgstr "Remove “%(word)s” from My words?"
+
+#: templates/vocab/list.html:64
+msgid "Словарик пуст"
+msgstr "My words is empty"
+
+#: templates/vocab/list.html:65
+msgid ""
+"Во время чтения нажмите ☆ во всплывающем переводе или просто закрепите "
+"перевод над словом — слово попадёт сюда, вместе с предложением из текста."
+msgstr ""
+"While reading, press ☆ in the translation pop-up or just pin a translation "
+"above a word — the word comes here with its sentence from the text."
+
+#: templates/vocab/list.html:70
+msgid "Добавить слово вручную"
+msgstr "Add a word manually"
+
+#: templates/vocab/review.html:4
+msgid "Повторение"
+msgstr "Review"
+
+#: templates/vocab/review.html:13
+msgid "Закончить"
+msgstr "Finish"
+
+#: templates/vocab/review.html:16
+msgid "Направление"
+msgstr "Direction"
+
+#: templates/vocab/review.html:17
+msgid "Слово → перевод"
+msgstr "Word → translation"
+
+#: templates/vocab/review.html:18
+msgid "Перевод → слово"
+msgstr "Translation → word"
+
+#: templates/vocab/review.html:19
+msgid "Вперемешку"
+msgstr "Mixed"
+
+#: templates/vocab/review.html:25 templates/vocab/review.html:35
+msgid "Не знаю"
+msgstr "Don't know"
+
+#: templates/vocab/review.html:26 templates/vocab/review.html:37
+msgid "Знаю"
+msgstr "Know it"
+
+#: templates/vocab/review.html:30
+msgid "Нажмите, чтобы проверить себя · пробел"
+msgstr "Tap to check yourself · space"
+
+#: templates/vocab/review.html:36
+msgid "Произнести"
+msgstr "Pronounce"
+
+#: templates/vocab/review.html:45
+msgid "Ещё раз — случайные слова"
+msgstr "Again — random words"
+
+#: templates/vocab/review.html:46
+msgid "К словарику"
+msgstr "Back to My words"
+
+#: vocab/forms.py:11
+msgid "Язык слова"
+msgstr "Word language"
+
+#: vocab/forms.py:28
+msgid "Это слово уже есть в словарике"
+msgstr "This word is already in My words"
+
+#: vocab/models.py:19
+msgid "Учу"
+msgstr "Learning"
+
+#: vocab/models.py:19
+msgid "Повторяю"
+msgstr "Reviewing"
+
+#: vocab/models.py:19
+msgid "Выучено"
+msgstr "Learnt"
+
+#: vocab/models.py:22
+msgid "Слово"
+msgstr "Word"
+
+#: vocab/models.py:24
+msgid "Перевод"
+msgstr "Translation"
+
+#: vocab/models.py:25
+msgid "Как встретилось"
+msgstr "Form in the text"
+
+#: vocab/models.py:26
+msgid "Контекст"
+msgstr "Context"
+
+#: vocab/views.py:52
+#, python-format
+msgid "«%(word)s» добавлено в словарик"
+msgstr "“%(word)s” added to My words"
+
+#: vocab/views.py:97
+msgid "Карточка сохранена"
+msgstr "Card saved"
+
+#: vocab/views.py:107
+#, python-format
+msgid "«%(word)s» удалено из словарика"
+msgstr "“%(word)s” removed from My words"

@@ -16,6 +16,7 @@ from .languages import LANGUAGE_CODES
 from .models import Dictionary
 from .service import lookup
 from .text import clean_word, normalize_key
+from django.utils.translation import gettext as _
 
 
 @login_required
@@ -26,9 +27,9 @@ def lookup_view(request):
     src = request.GET.get("src") or profile.source_lang
     tgt = request.GET.get("tgt") or profile.target_lang
     if not word:
-        return JsonResponse({"error": "Выделите слово"}, status=400)
+        return JsonResponse({"error": _("Выделите слово")}, status=400)
     if src not in LANGUAGE_CODES or tgt not in LANGUAGE_CODES:
-        return JsonResponse({"error": "Неизвестный язык"}, status=400)
+        return JsonResponse({"error": _("Неизвестный язык")}, status=400)
     result = lookup(word, src, tgt, user=request.user)
     result["vocab"] = _vocab_card(request.user, src, tgt, result)
     return JsonResponse(result)
@@ -65,7 +66,7 @@ def dictionary_list(request):
             except ImportError_ as e:
                 messages.error(request, str(e))
             else:
-                messages.success(request, f"Словарь «{d.name}» загружен: {d.entry_count} статей")
+                messages.success(request, _("Словарь «%(name)s» загружен: %(count)s статей") % {"name": d.name, "count": d.entry_count})
                 return redirect("dictionary:list")
     return render(request, "dictionary/list.html", {"dictionaries": dictionaries, "form": form})
 
@@ -91,7 +92,7 @@ def dictionary_toggle(request, pk):
 def dictionary_delete(request, pk):
     d = _own_or_staff(request, pk)
     d.delete()
-    messages.success(request, f"Словарь «{d.name}» удалён")
+    messages.success(request, _("Словарь «%(name)s» удалён") % {"name": d.name})
     return redirect("dictionary:list")
 
 
@@ -102,15 +103,15 @@ def freedict_catalog(request):
         try:
             d = freedict.install(name)
         except Exception as e:
-            messages.error(request, f"Не удалось установить {name}: {e}")
+            messages.error(request, _("Не удалось установить %(name)s: %(error)s") % {"name": name, "error": e})
         else:
-            messages.success(request, f"Установлен «{d.name}»: {d.entry_count} статей")
+            messages.success(request, _("Установлен «%(name)s»: %(count)s статей") % {"name": d.name, "count": d.entry_count})
         return redirect("dictionary:freedict")
     try:
         items = freedict.catalog()
     except Exception as e:
         items = []
-        messages.error(request, f"Каталог FreeDict недоступен: {e}")
+        messages.error(request, _("Каталог FreeDict недоступен: %(error)s") % {"error": e})
     installed = set(Dictionary.objects.filter(owner__isnull=True).values_list("name", flat=True))
     for item in items:
         item["installed"] = f"FreeDict {item['name']} {item['version']}" in installed

@@ -15,6 +15,7 @@ from .forms import ShareForm, TextForm, UploadForm
 from .markdown import plain_text_to_markdown, render_markdown
 from .models import Share, Text
 from .sources import gutenberg
+from django.utils.translation import gettext as _
 
 
 def _own_text(request, pk):
@@ -113,7 +114,7 @@ def text_edit(request, pk):
     form = TextForm(request.POST or None, instance=text)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, "Сохранено")
+        messages.success(request, _("Сохранено"))
         return redirect("library:read", pk=text.pk)
     return render(request, "library/edit.html", {"form": form, "text": text})
 
@@ -129,7 +130,7 @@ def markdown_preview(request):
 def text_delete(request, pk):
     text = _own_text(request, pk)
     text.delete()
-    messages.success(request, f"«{text.title}» удалён")
+    messages.success(request, _("«%(title)s» удалён") % {"title": text.title})
     return redirect("library:list")
 
 
@@ -162,7 +163,7 @@ def gutenberg_search(request):
         try:
             result = gutenberg.search(q, language=lang or None, page=page)
         except Exception as e:
-            error = f"Project Gutenberg недоступен: {e}"
+            error = _("Project Gutenberg недоступен: %(error)s") % {"error": e}
     return render(
         request,
         "library/gutenberg.html",
@@ -175,15 +176,15 @@ def gutenberg_search(request):
 def gutenberg_import(request):
     book_id = gutenberg.parse_book_id(request.POST.get("book_id", ""))
     if book_id is None:
-        messages.error(request, "Укажите номер книги или ссылку вида https://www.gutenberg.org/ebooks/1661")
+        messages.error(request, _("Укажите номер книги или ссылку вида https://www.gutenberg.org/ebooks/1661"))
         return redirect("library:gutenberg")
     try:
         data = gutenberg.fetch(book_id)
     except Exception as e:
-        messages.error(request, f"Не удалось загрузить книгу: {e}")
+        messages.error(request, _("Не удалось загрузить книгу: %(error)s") % {"error": e})
         return redirect("library:gutenberg")
     text = Text.objects.create(owner=request.user, source="gutenberg", **data)
-    messages.success(request, f"«{text.title}» добавлена в библиотеку")
+    messages.success(request, _("«%(title)s» добавлена в библиотеку") % {"title": text.title})
     return redirect("library:read", pk=text.pk)
 
 
@@ -194,7 +195,7 @@ def text_share(request, pk):
     if request.method == "POST" and form.is_valid():
         recipient = form.cleaned_data["recipient"]
         Share.objects.create(text=text, sender=request.user, recipient=recipient, message=form.cleaned_data["message"])
-        messages.success(request, f"«{text.title}» отправлен пользователю {recipient.username}")
+        messages.success(request, _("«%(title)s» отправлен пользователю %(user)s") % {"title": text.title, "user": recipient.username})
         return redirect("library:list")
     return render(request, "library/share.html", {"form": form, "text": text})
 
@@ -214,7 +215,7 @@ def share_respond(request, pk):
         copy = share.text.copy_for(request.user)
         share.status = Share.ACCEPTED
         share.save(update_fields=["status"])
-        messages.success(request, f"«{copy.title}» добавлен в вашу библиотеку")
+        messages.success(request, _("«%(title)s» добавлен в вашу библиотеку") % {"title": copy.title})
         return redirect("library:read", pk=copy.pk)
     share.status = Share.DECLINED
     share.save(update_fields=["status"])

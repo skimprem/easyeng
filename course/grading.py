@@ -17,6 +17,8 @@ watch   {} — посмотреть / послушать запись Activity.m
 speak   {"prompts": ["..."], "phrases": ["..."]?, "roles": {"A": "...", "B": "..."}?}
 write   {"prompt": "...", "min_words": 50, "checklist": ["..."], "model": "образец"?}
 rule    {"body": "Markdown"} — рамка-подсказка, на прогресс не влияет
+ref     {"lesson": "grammar-bank", "section": 1, "text": "…", "text_en": "…"} — ссылка на блок
+        Grammar / Vocabulary Bank этого юнита, на прогресс не влияет
 
 Ответы ученика приходят словарём {номер_пункта: ответ}; правильные ответы
 в шаблон не попадают — их сервер возвращает только после проверки.
@@ -121,7 +123,7 @@ def grade(activity, answers):
         words = len(text.split())
         need = int(data.get("min_words", 0))
         return {"items": [], "score": 0, "total": 0, "completed": words >= need, "words": words, "min_words": need}
-    else:  # words, text, dialogue, watch, speak, rule — отмечаются учеником как выполненные
+    else:  # words, text, dialogue, watch, speak, rule, ref — отмечаются учеником как выполненные
         return {"items": [], "score": 0, "total": 0, "completed": True}
 
     return {"items": items, "score": score, "total": total, "completed": total > 0 and score == total}

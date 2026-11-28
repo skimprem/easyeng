@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 
 from .languages import LANGUAGES
+from django.utils.translation import gettext_lazy as _
 
 
 class Dictionary(models.Model):
@@ -11,16 +12,16 @@ class Dictionary(models.Model):
     (ставит администратор, например из каталога FreeDict).
     """
 
-    name = models.CharField("Название", max_length=200)
-    source_lang = models.CharField("С языка", max_length=8, choices=LANGUAGES)
-    target_lang = models.CharField("На язык", max_length=8, choices=LANGUAGES)
+    name = models.CharField(_("Название"), max_length=200)
+    source_lang = models.CharField(_("С языка"), max_length=8, choices=LANGUAGES)
+    target_lang = models.CharField(_("На язык"), max_length=8, choices=LANGUAGES)
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE, related_name="dictionaries"
     )
     format = models.CharField(max_length=20)
     description = models.TextField(blank=True)
     entry_count = models.PositiveIntegerField(default=0)
-    enabled = models.BooleanField("Включён", default=True)
+    enabled = models.BooleanField(_("Включён"), default=True)
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Регистрация{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Регистрация" %}{% endblock %}
 {% block main_class %}page narrow{% endblock %}
 {% block content %}
 <div class="card auth">
-  <h1>Регистрация</h1>
+  <h1>{% translate "Регистрация" %}</h1>
   <form method="post">{% csrf_token %}
     {% include "_form.html" %}
-    <button class="btn btn-primary wide">Создать аккаунт</button>
+    <button class="btn btn-primary wide">{% translate "Создать аккаунт" %}</button>
   </form>
-  <p class="muted center">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+  <p class="muted center">{% translate "Уже есть аккаунт?" %} <a href="{% url 'login' %}">{% translate "Войти" %}</a></p>
 </div>
 {% endblock %}

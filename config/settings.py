@@ -41,6 +41,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "config.middleware.SiteLanguageMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -62,7 +63,6 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "library.context_processors.inbox",
                 "vocab.context_processors.due",
-                "course.context_processors.site_lang",
             ],
         },
     },
@@ -111,6 +111,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "ru"
+# Язык интерфейса переключается кнопкой RU / EN в шапке (cookie), см. config/middleware.py
+LANGUAGES = [("ru", "Русский"), ("en", "English")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365 * 2
 TIME_ZONE = "Europe/Moscow"
 USE_I18N = True
 USE_TZ = True

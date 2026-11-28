@@ -34,7 +34,7 @@
     const params = new URLSearchParams({ w: word, src: srcSel.value, tgt: tgtSel.value });
     const resp = await fetch(lookupUrl + "?" + params, { headers: { Accept: "application/json" } });
     const data = await resp.json();
-    if (!resp.ok) throw new Error(data.error || "Ошибка " + resp.status);
+    if (!resp.ok) throw new Error(data.error || interpolate(gettext("Ошибка %(status)s"), { status: resp.status }, true));
     return data;
   }
 
@@ -58,11 +58,11 @@
         (first.headword.toLowerCase() !== data.word.toLowerCase() ? " · " + escapeHtml(first.headword) : "") + "</span>";
     } else if (data.results.length) {
       current.translation = null;
-      main.innerHTML = '<span class="none">Перевода нет, но есть толкование ниже</span>';
+      main.innerHTML = '<span class="none">' + gettext("Перевода нет, но есть толкование ниже") + "</span>";
     } else {
       current.translation = null;
-      const err = data.errors.length ? " (онлайн-словари недоступны)" : "";
-      main.innerHTML = '<span class="none">Не найдено' + err + "</span>";
+      const err = data.errors.length ? " " + gettext("(онлайн-словари недоступны)") : "";
+      main.innerHTML = '<span class="none">' + gettext("Не найдено") + err + "</span>";
     }
 
     // Подробные статьи: HTML уже санитизирован на сервере (nh3)
@@ -89,7 +89,7 @@
 
   function numberOptions() {
     pop.querySelectorAll(".tr-opt").forEach((b, i) => {
-      b.title = i < 9 ? "Закрепить этот вариант (клавиша " + (i + 1) + ")" : "Закрепить этот вариант";
+      b.title = i < 9 ? interpolate(gettext("Закрепить этот вариант (клавиша %(key)s)"), { key: i + 1 }, true) : gettext("Закрепить этот вариант");
     });
   }
 
@@ -152,7 +152,7 @@
   function makeGloss(translation) {
     const ruby = document.createElement("ruby");
     ruby.className = "gloss";
-    ruby.title = "Клик — убрать перевод";
+    ruby.title = gettext("Клик — убрать перевод");
     ruby.dataset.t = translation;
     return ruby;
   }
@@ -285,7 +285,7 @@
     clearTimeout(saveTimer);
     if (!savePending) return;
     savePending = false;
-    setStatus("Сохраняю…");
+    setStatus(gettext("Сохраняю…"));
     try {
       const resp = await fetch(reader.dataset.glossesUrl, {
         method: "POST",
@@ -295,10 +295,10 @@
       });
       if (!resp.ok) throw new Error(resp.status);
       if (!savePending) ee.store.remove(pendingKey); // за время запроса новых изменений не было
-      setStatus("✓ Сохранено", "ok");
+      setStatus(gettext("✓ Сохранено"), "ok");
     } catch (e) {
       savePending = true; // попробуем снова при следующем изменении или уходе со страницы
-      setStatus("Не сохранено", "error");
+      setStatus(gettext("Не сохранено"), "error");
     }
   }
 
@@ -353,7 +353,7 @@
   function setStar(card) {
     star.classList.toggle("on", !!card);
     star.textContent = card ? "★" : "☆";
-    star.title = card ? "В словарике: " + card.translation : "В словарик (S)";
+    star.title = card ? interpolate(gettext("В словарике: %(tr)s"), { tr: card.translation }, true) : gettext("В словарик (S)");
   }
 
   // Предложение вокруг слова — пригодится на карточке как контекст
@@ -403,9 +403,9 @@
       if (!resp.ok) throw new Error(resp.status);
       const card = await resp.json();
       if (current) setStar(card);
-      setStatus(card.created ? "★ «" + card.word + "» в словарике" : "★ уже в словарике", "ok");
+      setStatus(card.created ? interpolate(gettext("★ «%(word)s» в словарике"), { word: card.word }, true) : gettext("★ уже в словарике"), "ok");
     } catch (e) {
-      setStatus("Не удалось добавить в словарик", "error");
+      setStatus(gettext("Не удалось добавить в словарик"), "error");
     }
   }
 
@@ -500,7 +500,7 @@
     phraseBtn.setAttribute("aria-pressed", on ? "true" : "false");
     phraseBtn.classList.toggle("active", on);
     if (!on) { window.getSelection().removeAllRanges(); hideChip(); }
-    setStatus(on ? "Выделите фразу" : "", on ? "" : "ok");
+    setStatus(on ? gettext("Выделите фразу") : "", on ? "" : "ok");
   }
   phraseBtn.addEventListener("click", () => setPhraseMode(!reader.classList.contains("select-mode")));
 

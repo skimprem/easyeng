@@ -1,5 +1,5 @@
-{% load static %}<!doctype html>
-<html lang="{{ site_lang|default:'ru' }}">
+{% load i18n %}{% load static %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,28 +17,33 @@
 <body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
     <a class="brand" href="{% url 'library:list' %}">Easy<span>Eng</span></a>
+    <form class="lang-form" method="post" action="{% url 'set_language' %}">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% if LANGUAGE_CODE == "en" %}<button class="lang-switch" name="language" value="ru" title="Интерфейс и задания — на русском">RU</button>
+      {% else %}<button class="lang-switch" name="language" value="en" title="Interface and tasks in English">EN</button>{% endif %}
+    </form>
     {% if user.is_authenticated %}
     <nav class="nav">
-      <a href="{% url 'course:home' %}">{{ nav.course }}</a>
-      <a href="{% url 'library:list' %}">{{ nav.library }}</a>
+      <a href="{% url 'course:home' %}">{% translate "Курс" %}</a>
+      <a href="{% url 'library:list' %}">{% translate "Библиотека" %}</a>
       <details class="menu">
-        <summary>{{ nav.add }}</summary>
+        <summary>{% translate "Добавить" %}</summary>
         <div class="menu-body">
-          <a href="{% url 'library:upload' %}">{{ nav.upload }}</a>
-          <a href="{% url 'library:gutenberg' %}">{{ nav.gutenberg }}</a>
-          <a href="{% url 'library:create' %}">{{ nav.create }}</a>
+          <a href="{% url 'library:upload' %}">{% translate "Загрузить файл" %}</a>
+          <a href="{% url 'library:gutenberg' %}">{% translate "Из Project Gutenberg" %}</a>
+          <a href="{% url 'library:create' %}">{% translate "Написать / вставить текст" %}</a>
         </div>
       </details>
-      <a href="{% url 'vocab:list' %}">{{ nav.vocab }}{% if vocab_due %} <span class="badge" title="{{ nav.due }}">{{ vocab_due }}</span>{% endif %}</a>
-      <a href="{% url 'library:inbox' %}">{{ nav.inbox }}{% if inbox_count %} <span class="badge">{{ inbox_count }}</span>{% endif %}</a>
-      <a href="{% url 'dictionary:list' %}">{{ nav.dictionaries }}</a>
+      <a href="{% url 'vocab:list' %}">{% translate "Словарик" %}{% if vocab_due %} <span class="badge" title="{% translate "Пора повторить" %}">{{ vocab_due }}</span>{% endif %}</a>
+      <a href="{% url 'library:inbox' %}">{% translate "Входящие" %}{% if inbox_count %} <span class="badge">{{ inbox_count }}</span>{% endif %}</a>
+      <a href="{% url 'dictionary:list' %}">{% translate "Словари" %}</a>
       <details class="menu menu-right">
         <summary>{{ user.username }}</summary>
         <div class="menu-body">
-          <a href="{% url 'accounts:settings' %}">{{ nav.settings }}</a>
-          <button type="button" class="linklike" data-theme-cycle>{{ nav.theme }}</button>
-          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{{ nav.admin }}</a>{% endif %}
-          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linklike">{{ nav.logout }}</button></form>
+          <a href="{% url 'accounts:settings' %}">{% translate "Настройки" %}</a>
+          <button type="button" class="linklike" data-theme-cycle>{% translate "Тема оформления" %}</button>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Администрирование" %}</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linklike">{% translate "Выйти" %}</button></form>
         </div>
       </details>
     </nav>
@@ -55,6 +60,7 @@
     {% block content %}{% endblock %}
   </main>
 
+  <script src="{% url 'javascript-catalog' %}"></script>
   <script src="{% static 'js/common.js' %}"></script>
   {% block scripts %}{% endblock %}
 </body>

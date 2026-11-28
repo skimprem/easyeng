@@ -2,6 +2,7 @@ import requests
 from django.conf import settings
 
 from .base import LookupResult, OnlineProvider
+from django.utils.translation import gettext_lazy as _
 
 
 class LibreTranslateProvider(OnlineProvider):
@@ -13,7 +14,7 @@ class LibreTranslateProvider(OnlineProvider):
 
     key = "libretranslate"
     name = "LibreTranslate"
-    description = "Открытый self-hosted машинный перевод (нужен свой сервер)."
+    description = _("Открытый self-hosted машинный перевод (нужен свой сервер).")
 
     def is_available(self):
         return bool(settings.EASYENG_LIBRETRANSLATE_URL)

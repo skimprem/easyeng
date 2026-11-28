@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ card.word }}{% endblock %}
 {% block main_class %}page narrow{% endblock %}
 {% block content %}
@@ -6,9 +7,9 @@
 <div class="card">
   <form method="post">{% csrf_token %}
     {% include "_form.html" %}
-    <button class="btn btn-primary">Сохранить</button>
-    <a class="btn btn-ghost" href="{% url 'vocab:list' %}">Отмена</a>
+    <button class="btn btn-primary">{% translate "Сохранить" %}</button>
+    <a class="btn btn-ghost" href="{% url 'vocab:list' %}">{% translate "Отмена" %}</a>
   </form>
 </div>
-<p class="muted">Уровень {{ card.box }} · повторений {{ card.reviews }} · следующее повторение {{ card.due|date:"j E Y, H:i" }}</p>
+<p class="muted">{% blocktranslate with box=card.box reviews=card.reviews due=card.due|date:"j E Y, H:i" %}Уровень {{ box }} · повторений {{ reviews }} · следующее повторение {{ due }}{% endblocktranslate %}</p>
 {% endblock %}

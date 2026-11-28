@@ -5,6 +5,7 @@ from django.db import models
 from django.utils import timezone
 
 from dictionary.languages import LANGUAGES
+from django.utils.translation import gettext_lazy as _
 
 # Интервалы повторения по коробкам Лейтнера (в днях).
 # Коробка 0 — «учу»: слово показывается, пока не ответишь правильно.
@@ -15,14 +16,14 @@ MAX_BOX = len(INTERVALS) - 1
 
 class Card(models.Model):
     LEARNING, REVIEWING, MASTERED = "learning", "reviewing", "mastered"
-    STATUS_NAMES = {LEARNING: "Учу", REVIEWING: "Повторяю", MASTERED: "Выучено"}
+    STATUS_NAMES = {LEARNING: _("Учу"), REVIEWING: _("Повторяю"), MASTERED: _("Выучено")}
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="cards")
-    word = models.CharField("Слово", max_length=200)  # словарная форма — лицевая сторона
+    word = models.CharField(_("Слово"), max_length=200)  # словарная форма — лицевая сторона
     key = models.CharField(max_length=200, editable=False)
-    translation = models.CharField("Перевод", max_length=500)
-    form = models.CharField("Как встретилось", max_length=200, blank=True)  # went для go
-    context = models.TextField("Контекст", blank=True)  # предложение из текста
+    translation = models.CharField(_("Перевод"), max_length=500)
+    form = models.CharField(_("Как встретилось"), max_length=200, blank=True)  # went для go
+    context = models.TextField(_("Контекст"), blank=True)  # предложение из текста
     src_lang = models.CharField(max_length=8, choices=LANGUAGES, default="en")
     tgt_lang = models.CharField(max_length=8, choices=LANGUAGES, default="ru")
     text = models.ForeignKey("library.Text", null=True, blank=True, on_delete=models.SET_NULL, related_name="cards")

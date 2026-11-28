@@ -2,6 +2,7 @@ import gzip
 import struct
 from html import escape
 from pathlib import Path
+from django.utils.translation import gettext as _
 
 TEXT_TYPES = {"m", "l", "t", "y", "k", "w", "r"}
 MARKUP_TYPES = {"h", "g", "x"}
@@ -82,12 +83,12 @@ def _parse_fields(data: bytes, sametypesequence: str):
 def parse(directory: Path):
     ifo = find_ifo(directory)
     if ifo is None:
-        raise ValueError("Не найден .ifo файл StarDict")
+        raise ValueError(_("Не найден .ifo файл StarDict"))
     meta = _read_ifo(ifo)
     idx_path = _companion(ifo, ".idx", ".idx.gz")
     dict_path = _companion(ifo, ".dict", ".dict.dz")
     if not idx_path or not dict_path:
-        raise ValueError("Не найдены .idx или .dict файлы StarDict")
+        raise ValueError(_("Не найдены .idx или .dict файлы StarDict"))
     offset_fmt = ">QI" if meta.get("idxoffsetbits") == "64" else ">II"
     rec = struct.calcsize(offset_fmt)
     idx = _read_maybe_gz(idx_path)

@@ -1,0 +1,428 @@
+# Grammar Bank юнита 1 — собственные упражнения на закрепление.
+# Создан скриптом из правил уроков; дальше правится вручную.
+
+slug: grammar-bank
+code: GB1
+kind: grammar_bank
+title: Grammar Bank
+goals:
+- повторить правила юнита 1 и закрепить их на новых примерах
+goals_en:
+- review the grammar of Unit 1 and practise it with new examples
+sections:
+- title: 1A
+  subtitle: word order in questions
+  category: grammar
+  steps:
+  - key: gb-1a-rule
+    type: rule
+    title: Порядок слов в вопросе
+    title_en: Word order in questions
+    data:
+      body: |
+        **Be и can** — подлежащее и глагол меняются местами:
+        *Your sister is a doctor.* → **Is your sister** a doctor? · *They can swim.* → **Can they** swim?
+
+        **Остальные глаголы** — нужен вспомогательный *do / does / did*:
+
+        | Question word | Auxiliary | Subject | Verb |
+        |---|---|---|---|
+        |  | **Do** | you | eat meat? |
+        | How often | **does** | Ivan | call you? |
+        | Where | **did** | you | park the car? |
+
+        После *does / did* глагол — в начальной форме: *Where does he **work**?* (❌ works), *Did she **call**?* (❌ called).
+
+        Предлог обычно в конце: *Who are you waiting **for**? · What is the film **about**?*
+
+        ⚠️ По-русски вопрос можно задать интонацией («Ты работаешь здесь?»), по-английски нужен вспомогательный глагол:
+        ❌ *You work here?* → ✅ **Do you work here?**
+      body_en: |
+        **Be and can** — put the verb before the subject:
+        *Your sister is a doctor.* → **Is your sister** a doctor? · *They can swim.* → **Can they** swim?
+
+        **Other verbs** — use the auxiliary *do / does / did*:
+
+        | Question word | Auxiliary | Subject | Verb |
+        |---|---|---|---|
+        |  | **Do** | you | eat meat? |
+        | How often | **does** | Ivan | call you? |
+        | Where | **did** | you | park the car? |
+
+        After *does / did* use the base form of the verb: *Where does he **work**?* (❌ works), *Did she **call**?* (❌ called).
+
+        A preposition usually goes at the end: *Who are you waiting **for**? · What is the film **about**?*
+
+        ⚠️ Intonation alone doesn't make a question in English — you need the auxiliary:
+        ❌ *You work here?* → ✅ **Do you work here?**
+  - key: gb-1a-order-check
+    type: choice
+    instructions: Какой вопрос правильный?
+    instructions_en: Which question is correct?
+    data:
+      items:
+      - text: ''
+        options:
+        - What time does the film start?
+        - What time the film starts?
+        answer: 0
+      - text: ''
+        options:
+        - Where you bought those shoes?
+        - Where did you buy those shoes?
+        answer: 1
+      - text: ''
+        options:
+        - Can I sit here?
+        - Do I can sit here?
+        answer: 0
+      - text: ''
+        options:
+        - What means this word?
+        - What does this word mean?
+        answer: 1
+      - text: ''
+        options:
+        - Who do you usually go on holiday with?
+        - With who you usually go on holiday?
+        answer: 0
+      - text: ''
+        options:
+        - Is your flat near the station?
+        - Does your flat near the station?
+        answer: 0
+      - text: ''
+        options:
+        - How often you see your cousins?
+        - How often do you see your cousins?
+        answer: 1
+  - key: gb-1a-qwords
+    type: gap
+    instructions: Вставьте вопросительное слово и вспомогательный глагол.
+    instructions_en: Complete with a question word and an auxiliary verb.
+    data:
+      items:
+      - text: ___ ___ you live? — In a small town near Omsk.
+        answers:
+        - Where
+        - do
+      - text: ___ ___ your sister get up? — At about seven.
+        answers:
+        - What time|When
+        - does
+      - text: ___ ___ you start learning English? — Three years ago.
+        answers:
+        - When
+        - did
+      - text: ___ ___ they going on holiday? — To Turkey.
+        answers:
+        - Where
+        - are
+      - text: ___ ___ you speak? — Russian, English and a bit of Spanish.
+        answers:
+        - What languages|Which languages
+        - do
+      - text: ___ ___ your parents meet? — At university.
+        answers:
+        - Where
+        - did
+  - key: gb-1a-prepositions
+    type: order
+    instructions: Соберите вопрос. Предлог — в конце.
+    instructions_en: Make the question. The preposition goes at the end.
+    data:
+      items:
+      - words:
+        - listening
+        - what
+        - you
+        - are
+        - to
+        answer: What are you listening to?
+      - words:
+        - from
+        - is
+        - where
+        - teacher
+        - your
+        answer: Where is your teacher from?|Where's your teacher from?
+      - words:
+        - for
+        - waiting
+        - who
+        - they
+        - are
+        answer: Who are they waiting for?
+      - words:
+        - about
+        - the
+        - what
+        - was
+        - film
+        answer: What was the film about?
+- title: 1B
+  subtitle: present simple, adverbs of frequency
+  category: grammar
+  steps:
+  - key: gb-1b-rule
+    type: rule
+    title: Present Simple и наречия частотности
+    title_en: Present simple and adverbs of frequency
+    data:
+      body: |
+        Present Simple — то, что происходит **регулярно** или **всегда верно**:
+        *I work from home. · The museum opens at ten.*
+
+        | | I / you / we / they | he / she / it |
+        |---|---|---|
+        | + | I **cook** dinner. | She **cooks** dinner. |
+        | − | I **don't** cook. | She **doesn't** cook. |
+        | ? | **Do** you cook? | **Does** she cook? |
+
+        В 3-м лице ед. ч. **-s** есть только в утверждении. В отрицании и вопросе его «забирает» *does*:
+        *She doesn't **cook**.* (❌ doesn't cooks)
+
+        Правописание: *watch → watch**es***, *study → stud**ies***, *play → play**s***, *go → go**es***, *have → **has***.
+
+        **Наречия частотности:** always, usually, often, sometimes, hardly ever, never.
+        - перед смысловым глаголом: *We **often** eat out.*
+        - **после** be: *He's **always** late.* (❌ He always is late)
+        - *never* — уже отрицание: *I **never** drink coffee.* (❌ I don't never)
+
+        Выражения *every day, twice a week, once a month* — обычно в конце предложения.
+      body_en: |
+        We use the present simple for things that happen **regularly** or are **always true**:
+        *I work from home. · The museum opens at ten.*
+
+        | | I / you / we / they | he / she / it |
+        |---|---|---|
+        | + | I **cook** dinner. | She **cooks** dinner. |
+        | − | I **don't** cook. | She **doesn't** cook. |
+        | ? | **Do** you cook? | **Does** she cook? |
+
+        The third person **-s** appears only in positive sentences. In negatives and questions *does* takes it:
+        *She doesn't **cook**.* (❌ doesn't cooks)
+
+        Spelling: *watch → watch**es***, *study → stud**ies***, *play → play**s***, *go → go**es***, *have → **has***.
+
+        **Adverbs of frequency:** always, usually, often, sometimes, hardly ever, never.
+        - before the main verb: *We **often** eat out.*
+        - **after** be: *He's **always** late.* (❌ He always is late)
+        - *never* is already negative: *I **never** drink coffee.* (❌ I don't never)
+
+        Expressions like *every day, twice a week, once a month* usually go at the end of the sentence.
+  - key: gb-1b-spelling
+    type: gap
+    instructions: Напишите форму he / she / it.
+    instructions_en: Write the he / she / it form.
+    data:
+      items:
+      - text: try → she ___
+        answers:
+        - tries
+      - text: wash → she ___
+        answers:
+        - washes
+      - text: do → she ___
+        answers:
+        - does
+      - text: stay → she ___
+        answers:
+        - stays
+      - text: have → she ___
+        answers:
+        - has
+      - text: carry → she ___
+        answers:
+        - carries
+      - text: miss → she ___
+        answers:
+        - misses
+      - text: enjoy → she ___
+        answers:
+        - enjoys
+  - key: gb-1b-adverbs
+    type: choice
+    instructions: Какое предложение правильное?
+    instructions_en: Which sentence is correct?
+    data:
+      items:
+      - text: ''
+        options:
+        - I usually walk to work.
+        - I walk usually to work.
+        answer: 0
+      - text: ''
+        options:
+        - We never are bored.
+        - We are never bored.
+        answer: 1
+      - text: ''
+        options:
+        - She eats hardly ever meat.
+        - She hardly ever eats meat.
+        answer: 1
+      - text: ''
+        options:
+        - They go to the gym three times a week.
+        - They three times a week go to the gym.
+        answer: 0
+      - text: ''
+        options:
+        - He doesn't call me often.
+        - He doesn't call often me.
+        answer: 0
+      - text: ''
+        options:
+        - My dad is always busy on Mondays.
+        - My dad always is busy on Mondays.
+        answer: 0
+  - key: gb-1b-neg-q
+    type: gap
+    instructions: Сделайте предложение отрицательным (−) или вопросом (?).
+    instructions_en: Make the sentence negative (−) or a question (?).
+    data:
+      items:
+      - text: My brother plays chess. (−) My brother ___ chess.
+        answers:
+        - doesn't play|does not play
+      - text: They live near the sea. (?) ___ they ___ near the sea?
+        answers:
+        - Do
+        - live
+      - text: Olga speaks Italian. (?) ___ Olga ___ Italian?
+        answers:
+        - Does
+        - speak
+      - text: I like horror films. (−) I ___ horror films.
+        answers:
+        - don't like|do not like
+      - text: The shop opens on Sundays. (−) The shop ___ on Sundays.
+        answers:
+        - doesn't open|does not open
+- title: 1C
+  subtitle: present continuous or present simple
+  category: grammar
+  steps:
+  - key: gb-1c-rule
+    type: rule
+    title: Present Continuous и Present Simple
+    title_en: Present continuous and present simple
+    data:
+      body: |
+        **Present Continuous** = *am / is / are* + глагол-**ing**:
+        - действие прямо сейчас: *Sorry, I**'m driving**. I'll call you back.*
+        - временная ситуация «в эти дни»: *She**'s learning** to drive this month.*
+        - что происходит на картинке: *In the picture a man **is standing** near the counter.*
+
+        **Present Simple** — привычки и постоянные факты: *He **works** in a bank.*
+        Сравните: *What **do** you **do**?* (профессия) — *What **are** you **doing**?* (сейчас).
+
+        Глаголы **состояния** обычно без -ing: *like, love, hate, want, need, know, understand, remember, believe.*
+        *I **like** this song.* (❌ I'm liking)
+
+        Правописание -ing: *make → making* (убираем -e), *run → running, sit → sitting* (удваиваем согласную),
+        *lie → lying*, *study → studying*.
+      body_en: |
+        **Present continuous** = *am / is / are* + verb-**ing**:
+        - an action happening right now: *Sorry, I**'m driving**. I'll call you back.*
+        - a temporary situation around now: *She**'s learning** to drive this month.*
+        - what is happening in a picture: *In the picture a man **is standing** near the counter.*
+
+        **Present simple** — habits and permanent facts: *He **works** in a bank.*
+        Compare: *What **do** you **do**?* (your job) — *What **are** you **doing**?* (now).
+
+        **State verbs** don't usually take -ing: *like, love, hate, want, need, know, understand, remember, believe.*
+        *I **like** this song.* (❌ I'm liking)
+
+        -ing spelling: *make → making* (drop the -e), *run → running, sit → sitting* (double the consonant),
+        *lie → lying*, *study → studying*.
+  - key: gb-1c-forms
+    type: gap
+    instructions: 'Поставьте глагол в Present Continuous: утверждение (+), отрицание (−) или вопрос (?).'
+    instructions_en: 'Put the verb in the present continuous: positive (+), negative (−) or question (?).'
+    data:
+      items:
+      - text: (−) I ___ today — it's my day off.
+        answers:
+        - '''m not working|am not working'
+        hint: not work
+      - text: (?) ___ you ___ to me?
+        answers:
+        - Are
+        - listening
+        hint: listen
+      - text: (+) My neighbours ___ a party again!
+        answers:
+        - are having|'re having
+        hint: have
+      - text: (?) What ___ she ___ in the kitchen?
+        answers:
+        - is
+        - doing
+        hint: do
+      - text: (−) The children ___. I can hear them.
+        answers:
+        - aren't sleeping|are not sleeping|'re not sleeping
+        hint: not sleep
+  - key: gb-1c-state
+    type: choice
+    instructions: Выберите правильную форму. Помните про глаголы состояния.
+    instructions_en: Choose the correct form. Remember the state verbs.
+    data:
+      items:
+      - text: This soup ___ great.
+        options:
+        - tastes
+        - is tasting
+        answer: 0
+      - text: I ___ your phone number.
+        options:
+        - don't remember
+        - '''m not remembering'
+        answer: 0
+      - text: She ___ a new car. Hers is very old.
+        options:
+        - needs
+        - is needing
+        answer: 0
+      - text: Look! They ___ in the rain!
+        options:
+        - dance
+        - are dancing
+        answer: 1
+      - text: We ___ this hotel. It's lovely.
+        options:
+        - love
+        - are loving
+        answer: 0
+      - text: Why ___ that coat? It's hot today!
+        options:
+        - do you wear
+        - are you wearing
+        answer: 1
+  - key: gb-1c-mixed
+    type: gap
+    instructions: Present Simple или Present Continuous?
+    instructions_en: Present simple or present continuous?
+    data:
+      items:
+      - text: Usually I ___ in an office, but this week I ___ from home.
+        answers:
+        - work
+        - '''m working|am working'
+        hint: work
+      - text: My sister ___ coffee, so she ___ tea now.
+        answers:
+        - doesn't drink|does not drink
+        - '''s having|is having'
+        hint: not drink / have
+      - text: ___ you ___ this exercise?
+        answers:
+        - Do
+        - understand
+        hint: understand
+      - text: Ivan can't come to the phone. He ___ a shower.
+        answers:
+        - '''s having|is having'
+        hint: have

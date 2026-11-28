@@ -3,6 +3,7 @@ import re
 from django.conf import settings
 
 from .base import LookupResult, OnlineProvider
+from django.utils.translation import gettext_lazy as _
 
 JUNK_RE = re.compile(r"[\\%{}<>@#=]|\d")
 
@@ -16,7 +17,7 @@ class MyMemoryProvider(OnlineProvider):
 
     key = "mymemory"
     name = "MyMemory"
-    description = "Бесплатный онлайн-перевод, без регистрации. Любые пары языков."
+    description = _("Бесплатный онлайн-перевод, без регистрации. Любые пары языков.")
 
     def lookup(self, word, src, tgt, user=None):
         params = {"q": word, "langpair": f"{src}|{tgt}"}

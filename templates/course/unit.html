@@ -3,7 +3,7 @@
 {% block content %}
 <div class="crumbs-row">
   <nav class="crumbs"><a href="{% url 'course:home' %}">{{ ui.course }}</a> › {{ level.title }}</nav>
-  <a class="lang-switch" href="{{ switch_url }}" title="{{ ui.lang_switch_title }}">{% if lang == "ru" %}EN{% else %}RU{% endif %} · {{ ui.lang_switch }}</a>
+
 </div>
 <div class="page-head">
   <h1>Unit {{ unit.number }}{% if unit.title %}: {{ unit.title }}{% endif %}</h1>
@@ -11,10 +11,11 @@
 </div>
 {% if description %}<p>{{ description }}</p>{% endif %}
 
+<h2 class="group-title">{{ ui.lessons }}</h2>
 <ul class="lesson-cards">
   {% for c in lessons %}
   {% with l=c.lesson %}
-  <li class="card lesson-card">
+  <li class="card lesson-card kind-{{ l.kind }}">
     <a class="lesson-card-title" href="{% url 'course:lesson' level.slug unit.number l.slug %}">
       <span class="lesson-code">{{ l.code }}</span> {{ l.title }}
     </a>
@@ -33,4 +34,27 @@
   {% endwith %}
   {% endfor %}
 </ul>
+
+{% if banks %}
+<section class="unit-reference">
+  <h2 class="group-title">{{ reference_title }}</h2>
+  <p class="muted small">{{ ui.unit_reference_hint }}</p>
+  <ul class="bank-cards">
+    {% for c in banks %}
+    {% with l=c.lesson %}
+    <li>
+      <a class="card bank-card kind-{{ l.kind }}" href="{% url 'course:lesson' level.slug unit.number l.slug %}">
+        <span class="bank-card-icon">{% if l.kind == "grammar_bank" %}G{% else %}V{% endif %}</span>
+        <span class="bank-card-body">
+          <b>{{ l.title }}</b>
+          <span class="muted small">{{ c.summary }}</span>
+          <span class="progress"><span style="width: {{ c.class_progress }}%"></span></span>
+        </span>
+      </a>
+    </li>
+    {% endwith %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endblock %}

@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ ui.course }}{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ ui.course_title }}</h1>
-  <a class="lang-switch" href="{{ switch_url }}" title="{{ ui.lang_switch_title }}">{% if lang == "ru" %}EN{% else %}RU{% endif %} · {{ ui.lang_switch }}</a></div>
+<div class="page-head"><h1>{{ ui.course_title }}</h1></div>
 
 {% for l in levels %}
 <section class="level">
@@ -24,6 +23,11 @@
           <span class="muted small">{{ c.class_progress }}% · {{ ui.hw_short }} {{ c.homework_progress }}%</span></li>
         {% endfor %}
       </ol>
+      {% if u.banks %}
+      <div class="unit-card-banks">
+        {% for c in u.banks %}<a href="{% url 'course:lesson' l.level.slug u.unit.number c.lesson.slug %}">{{ c.lesson.title }}</a>{% endfor %}
+      </div>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>

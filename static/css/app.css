@@ -133,7 +133,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb
 .book-author { color: var(--muted); font-style: italic; font-family: var(--read); }
 .book-meta { color: var(--muted); font-size: .82rem; margin-top: auto; padding-top: .5rem; }
 .lang { font-size: .72rem; font-weight: 600; letter-spacing: .04em; border: 1px solid var(--line); border-radius: 4px; padding: 0 .3em; margin-right: .3em; }
-.progress { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: .5rem; }
+.progress { display: block; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: .5rem; }
 .progress span { display: block; height: 100%; background: var(--accent); }
 .book-actions { position: absolute; top: .6rem; right: .6rem; }
 .book-actions > summary { padding: 0 .4rem; border-radius: 6px; font-size: 1.2rem; line-height: 1.2; }
@@ -624,8 +624,47 @@ input.blank.bad { border-color: var(--bad); background: color-mix(in srgb, var(-
 .media-player .transcript { margin-top: .5rem; max-height: 22rem; overflow-y: auto; }
 .media-again { margin: .3rem 0 .6rem; }
 
-/* Переключатель языка курса */
+/* Переключатель языка сайта (в шапке) */
+.lang-form { margin: 0 0 0 .2rem; order: 3; }
+.topbar .nav { margin-left: auto; }
+.topbar > .lang-form:last-child { margin-left: auto; }  /* без меню (страница входа) — кнопка справа */
+.topbar .lang-switch { font-size: .78rem; padding: .15rem .55rem; cursor: pointer; }
 .crumbs-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .lang-switch { font: 500 .85rem var(--ui); border: 1px solid var(--line); border-radius: 99px; padding: .25rem .75rem;
   color: var(--text); background: var(--surface); white-space: nowrap; }
 .lang-switch:hover { border-color: var(--accent); text-decoration: none; }
+
+/* Grammar / Vocabulary Bank */
+.bank-ref { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.1rem; padding: .5rem .9rem;
+  border: 1px dashed var(--c, var(--accent)); border-radius: var(--radius); color: var(--text); background: var(--surface); }
+.bank-ref:hover { border-style: solid; text-decoration: none; }
+.bank-ref-label { font: 700 .72rem var(--ui); text-transform: uppercase; letter-spacing: .06em; color: var(--c, var(--accent)); }
+.part-tabs-spacer { height: 1rem; }
+.self-test { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .6rem; }
+.words[data-hide="en"] .word-row:not(.revealed) .w-en > *,
+.words[data-hide="ru"] .word-row:not(.revealed) .w-ru { color: transparent; text-shadow: 0 0 .5em color-mix(in srgb, var(--text) 45%, transparent); }
+.words[data-hide="ru"] .word-row:not(.revealed) .w-ru * { color: transparent; }
+.words[data-hide] .word-row { cursor: pointer; }
+
+/* Страница юнита: уроки и справочник юнита */
+.group-title { font: 700 .85rem var(--ui); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1.6rem 0 .6rem; }
+
+.unit-reference { margin-top: 1rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+.unit-reference > p { margin: -.2rem 0 .8rem; }
+.bank-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
+.bank-card { display: flex; gap: .9rem; align-items: center; color: var(--text); padding: 1rem 1.2rem; }
+.bank-card:hover { border-color: var(--accent); text-decoration: none; }
+.bank-card-icon { flex: 0 0 2.6rem; height: 2.6rem; border-radius: 10px; display: grid; place-items: center;
+  font: 700 1.2rem var(--ui); color: #fff; background: var(--c-grammar); }
+.bank-card.kind-vocab_bank .bank-card-icon { background: var(--c-vocabulary); }
+:root[data-theme="dark"] .bank-card-icon { color: #111; }
+.bank-card-body { display: flex; flex-direction: column; gap: .2rem; flex: 1; min-width: 0; }
+.bank-card-body b { font: 600 1.05rem var(--read); }
+.unit-card-banks { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed var(--line); font-size: .9rem; }
+
+.bank-back { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 0; }
+.bank-back a { font: 500 .9rem var(--ui); padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 99px;
+  background: var(--surface); color: var(--text); }
+.bank-back a:hover { border-color: var(--accent); text-decoration: none; }
+/* Место, куда вернулись из банка, — подсвечиваем */
+.bank-ref:target, .activity:target { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 4px; }

@@ -133,6 +133,14 @@ sections:
             - {en: "earrings", ru: "серьги"}
             - {en: "glasses", ru: "очки"}
 
+      - key: 1c-vb-ref
+        type: ref
+        data:
+          lesson: vocabulary-bank
+          section: 4
+          text: "Vocabulary Bank: одежда"
+          text_en: "Vocabulary Bank: clothes"
+
       - key: 1c-wearing
         type: choice
         instructions: "Посмотрите на картинку. Кто во что одет?"
@@ -288,40 +296,13 @@ sections:
             - {text: "He ___ his coat. He's still wearing it!", hint: "not take off", answers: ["isn't taking off|is not taking off|'s not taking off"]}
             - {text: "The dog ___ under the table.", hint: "sleep", answers: ["'s sleeping|is sleeping"]}
 
-      - key: 1c-rule
-        type: rule
-        title: "Present Continuous и Present Simple"
-        title_en: "Present continuous and present simple"
-        category: grammar
+      - key: 1c-gb-ref
+        type: ref
         data:
-          body: |
-            **Present Continuous** = *am / is / are* + глагол-**ing**:
-            - действие прямо сейчас: *Sorry, I**'m driving**. I'll call you back.*
-            - временная ситуация «в эти дни»: *She**'s learning** to drive this month.*
-            - что происходит на картинке: *In the picture a man **is standing** near the counter.*
-
-            **Present Simple** — привычки и постоянные факты: *He **works** in a bank.*
-            Сравните: *What **do** you **do**?* (профессия) — *What **are** you **doing**?* (сейчас).
-
-            Глаголы **состояния** обычно без -ing: *like, love, hate, want, need, know, understand, remember, believe.*
-            *I **like** this song.* (❌ I'm liking)
-
-            Правописание -ing: *make → making* (убираем -e), *run → running, sit → sitting* (удваиваем согласную),
-            *lie → lying*, *study → studying*.
-          body_en: |
-            **Present continuous** = *am / is / are* + verb-**ing**:
-            - an action happening right now: *Sorry, I**'m driving**. I'll call you back.*
-            - a temporary situation around now: *She**'s learning** to drive this month.*
-            - what is happening in a picture: *In the picture a man **is standing** near the counter.*
-
-            **Present simple** — habits and permanent facts: *He **works** in a bank.*
-            Compare: *What **do** you **do**?* (your job) — *What **are** you **doing**?* (now).
-
-            **State verbs** don't usually take -ing: *like, love, hate, want, need, know, understand, remember, believe.*
-            *I **like** this song.* (❌ I'm liking)
-
-            -ing spelling: *make → making* (drop the -e), *run → running, sit → sitting* (double the consonant),
-            *lie → lying*, *study → studying*.
+          lesson: grammar-bank
+          section: 3
+          text: "Grammar Bank 1C: правило и упражнения на закрепление"
+          text_en: "Grammar Bank 1C: rules and practice"
 
       - key: 1c-simple-cont
         type: choice
@@ -420,6 +401,14 @@ sections:
 
   - title: SPEAKING
     steps:
+      - key: 1c-vb-prep-ref
+        type: ref
+        data:
+          lesson: vocabulary-bank
+          section: 5
+          text: "Vocabulary Bank: предлоги места"
+          text_en: "Vocabulary Bank: prepositions of place"
+
       - key: 1c-tip-describe
         type: rule
         title: "Describing a picture"

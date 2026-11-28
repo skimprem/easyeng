@@ -145,6 +145,14 @@ sections:
             - {en: "go on holiday", ru: "ехать в отпуск", example: "Where did you go on holiday?"}
             - {en: "go out", ru: "выходить куда-нибудь (развлечься)", example: "We go out on Friday nights."}
 
+      - key: 1a-vb-ref
+        type: ref
+        data:
+          lesson: vocabulary-bank
+          section: 1
+          text: "Vocabulary Bank: глагольные сочетания"
+          text_en: "Vocabulary Bank: common verb phrases"
+
       - key: 1a-club-gap
         type: gap
         instructions: "Это анкета для новых участников разговорного клуба. Вставьте глагол из списка."
@@ -216,48 +224,13 @@ sections:
             - {options: ["Who do you share a flat with?", "With who you share a flat?"], answer: 0}
             - {options: ["Can you to drive?", "Can you drive?"], answer: 1}
 
-      - key: 1a-rule
-        type: rule
-        title: "Порядок слов в вопросе"
-        title_en: "Word order in questions"
-        category: grammar
+      - key: 1a-gb-ref
+        type: ref
         data:
-          body: |
-            **Be и can** — подлежащее и глагол меняются местами:
-            *Your sister is a doctor.* → **Is your sister** a doctor? · *They can swim.* → **Can they** swim?
-
-            **Остальные глаголы** — нужен вспомогательный *do / does / did*:
-
-            | Question word | Auxiliary | Subject | Verb |
-            |---|---|---|---|
-            |  | **Do** | you | eat meat? |
-            | How often | **does** | Ivan | call you? |
-            | Where | **did** | you | park the car? |
-
-            После *does / did* глагол — в начальной форме: *Where does he **work**?* (❌ works), *Did she **call**?* (❌ called).
-
-            Предлог обычно в конце: *Who are you waiting **for**? · What is the film **about**?*
-
-            ⚠️ По-русски вопрос можно задать интонацией («Ты работаешь здесь?»), по-английски нужен вспомогательный глагол:
-            ❌ *You work here?* → ✅ **Do you work here?**
-          body_en: |
-            **Be and can** — put the verb before the subject:
-            *Your sister is a doctor.* → **Is your sister** a doctor? · *They can swim.* → **Can they** swim?
-
-            **Other verbs** — use the auxiliary *do / does / did*:
-
-            | Question word | Auxiliary | Subject | Verb |
-            |---|---|---|---|
-            |  | **Do** | you | eat meat? |
-            | How often | **does** | Ivan | call you? |
-            | Where | **did** | you | park the car? |
-
-            After *does / did* use the base form of the verb: *Where does he **work**?* (❌ works), *Did she **call**?* (❌ called).
-
-            A preposition usually goes at the end: *Who are you waiting **for**? · What is the film **about**?*
-
-            ⚠️ Intonation alone doesn't make a question in English — you need the auxiliary:
-            ❌ *You work here?* → ✅ **Do you work here?**
+          lesson: grammar-bank
+          section: 1
+          text: "Grammar Bank 1A: правило и упражнения на закрепление"
+          text_en: "Grammar Bank 1A: rules and practice"
 
       - key: 1a-aux-gap
         type: gap

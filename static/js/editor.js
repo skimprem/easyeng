@@ -52,12 +52,12 @@
     ta.setRangeText(block.split("\n").map((l) => prefix + l).join("\n"), start, e, "end");
   }
   const actions = {
-    bold: () => wrap("**", "**", "текст"),
-    italic: () => wrap("_", "_", "текст"),
+    bold: () => wrap("**", "**", gettext("текст")),
+    italic: () => wrap("_", "_", gettext("текст")),
     heading: () => prefixLines("## "),
     quote: () => prefixLines("> "),
     list: () => prefixLines("- "),
-    link: () => wrap("[", "](https://)", "ссылка"),
+    link: () => wrap("[", "](https://)", gettext("ссылка")),
     hr: () => wrap("\n\n---\n\n", "", ""),
   };
   form.querySelectorAll("[data-md]").forEach((b) => b.addEventListener("click", () => {

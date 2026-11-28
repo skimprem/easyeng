@@ -6,6 +6,7 @@ from django.db.models import Q
 from ..models import Dictionary, DictionaryEntry
 from ..text import normalize_key
 from .base import LookupResult, Provider
+from django.utils.translation import gettext_lazy as _
 
 MAX_TRANSLATIONS = 6
 LEAF_DIV_RE = re.compile(r"<div>([^<>]{1,80})</div>")
@@ -21,8 +22,8 @@ POS_WORDS = {
 
 class LocalProvider(Provider):
     key = "local"
-    name = "Локальные словари"
-    description = "Словари, загруженные из файлов (StarDict, FreeDict, TSV). Работают без интернета."
+    name = _("Локальные словари")
+    description = _("Словари, загруженные из файлов (StarDict, FreeDict, TSV). Работают без интернета.")
 
     def lookup(self, word, src, tgt, user=None):
         owner_q = Q(owner__isnull=True)

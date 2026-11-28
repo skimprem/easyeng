@@ -148,6 +148,14 @@ sections:
             - {text: "I'll come ___ in twenty minutes and look at it.", answers: ["round|around"]}
             - {text: "I'll ___ some with me.", answers: ["bring"]}
 
+      - key: pe1-vb-ref
+        type: ref
+        data:
+          lesson: vocabulary-bank
+          section: 6
+          text: "Vocabulary Bank: полезные фразы"
+          text_en: "Vocabulary Bank: useful phrases"
+
       - key: pe1-tip-ill
         type: rule
         title: "I'll"

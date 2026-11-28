@@ -85,6 +85,10 @@ def _check_activity(where, spec, scripts, media):
         for item in data["items"]:
             if not 0 <= item["answer"] < len(item["options"]):
                 raise ImproperManifest(f"{where}: answer вне options: {item}")
+    if spec["type"] == "ref":
+        for field in ("lesson", "section"):
+            if not data.get(field):
+                raise ImproperManifest(f"{where}: у ссылки нет поля {field}")
     if spec["type"] == "match":
         rights = [r for _l, r in data["pairs"]]
         if len(set(rights)) != len(rights):
@@ -101,6 +105,16 @@ def _category(section_spec, step):
     if first in dict(Activity.CATEGORY_CHOICES):
         return first
     raise ImproperManifest(f"раздел {section_spec['title']}: укажите category")
+
+
+def _check_refs(unit, report):
+    """Ссылки на Grammar / Vocabulary Bank должны вести на существующий урок и раздел юнита."""
+    sections = {(s.lesson.slug, s.number) for s in Section.objects.filter(lesson__unit=unit, part=Section.CLASS)
+                .select_related("lesson")}
+    for a in Activity.objects.filter(lesson__unit=unit, type="ref"):
+        target = (a.data.get("lesson"), a.data.get("section"))
+        if target not in sections:
+            raise ImproperManifest(f"{a.lesson.code}/{a.key}: нет раздела {target[1]} в уроке {target[0]}")
 
 
 @transaction.atomic
@@ -165,7 +179,7 @@ def import_course(manifest_path):
                             lesson=lesson, key=step["key"],
                             defaults={
                                 "section": section,
-                                "letter": "" if step["type"] == "rule" else next(letters),
+                                "letter": "" if step["type"] in ("rule", "ref") else next(letters),
                                 "category": _category(sp, step), "type": step["type"],
                                 "title": step.get("title", ""), "instructions": step.get("instructions", ""),
                                 "title_en": step.get("title_en", ""), "instructions_en": step.get("instructions_en", ""),
@@ -178,4 +192,5 @@ def import_course(manifest_path):
             lesson.activities.exclude(pk__in=seen_activities).delete()
             Section.objects.filter(pk__in=old_sections).delete()
         unit.lessons.exclude(pk__in=seen_lessons).delete()
+        _check_refs(unit, report)
     return level, report

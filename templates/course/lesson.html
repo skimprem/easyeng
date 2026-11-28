@@ -7,7 +7,7 @@
     <a href="{% url 'course:home' %}">{{ ui.course }}</a> ›
     <a href="{% url 'course:unit' level.slug unit.number %}">{{ level.title }} · Unit {{ unit.number }}</a>
   </nav>
-  <a class="lang-switch" href="{{ switch_url }}" title="{{ ui.lang_switch_title }}">{% if lang == "ru" %}EN{% else %}RU{% endif %} · {{ ui.lang_switch }}</a>
+
 </div>
 
 <header class="lesson-head kind-{{ lesson.kind }}">
@@ -17,12 +17,12 @@
     {% if lesson.vocabulary %}<span><span class="gvp gvp-vocabulary">V</span> {{ lesson.vocabulary }}</span>{% endif %}
     {% if lesson.pronunciation %}<span><span class="gvp gvp-pronunciation">P</span> {{ lesson.pronunciation }}</span>{% endif %}
   </div>
-  <nav class="part-tabs">
+  {% if has_homework %}<nav class="part-tabs">
     {% for code, name in parts %}
     <a href="?part={{ code }}" class="{% if code == part %}active{% endif %}">{{ name }}
       {% if code == "class" %}<span class="muted small">{{ class_progress }}%</span>{% elif code == "homework" %}<span class="muted small">{{ homework_progress }}%</span>{% endif %}</a>
     {% endfor %}
-  </nav>
+  </nav>{% else %}<div class="part-tabs-spacer"></div>{% endif %}
 </header>
 
 {% if part == "class" and goals %}
@@ -42,6 +42,13 @@
   {% for it in sec.steps %}
     {% include "course/_activity.html" %}
   {% endfor %}
+  {% if sec.back %}
+  <nav class="bank-back">
+    {% for ref in sec.back %}
+    <a href="{% url 'course:lesson' level.slug unit.number ref.lesson.slug %}?part={{ ref.section.part }}#a-{{ ref.key }}">← {{ ui.back_to }} {{ ref.lesson.code }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
 </section>
 {% empty %}
 <div class="empty card"><p class="muted">{% if part == "homework" %}{{ ui.no_homework }}{% else %}{{ ui.no_steps }}{% endif %}</p></div>
@@ -58,7 +65,7 @@
 
 <nav class="lesson-nav">
   {% if prev %}<a class="btn" href="{% url 'course:lesson' level.slug unit.number prev.slug %}">← {{ prev.code }}</a>{% else %}<span></span>{% endif %}
-  {% if part == "class" %}<a class="btn btn-primary" href="?part=homework">{{ ui.to_homework }}</a>
+  {% if part == "class" and has_homework %}<a class="btn btn-primary" href="?part=homework">{{ ui.to_homework }}</a>
   {% elif next %}<a class="btn btn-primary" href="{% url 'course:lesson' level.slug unit.number next.slug %}">{{ next.code }} →</a>{% endif %}
 </nav>
 

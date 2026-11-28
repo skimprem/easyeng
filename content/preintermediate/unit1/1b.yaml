@@ -153,6 +153,22 @@ sections:
             - {en: "clever", ru: "умный", ipa: "ˈklevə"}
             - {en: "calm", ru: "спокойный, невозмутимый", ipa: "kɑːm"}
 
+      - key: 1b-vb-ref
+        type: ref
+        data:
+          lesson: vocabulary-bank
+          section: 2
+          text: "Vocabulary Bank: внешность"
+          text_en: "Vocabulary Bank: appearance"
+
+      - key: 1b-vb-personality-ref
+        type: ref
+        data:
+          lesson: vocabulary-bank
+          section: 3
+          text: "Vocabulary Bank: характер"
+          text_en: "Vocabulary Bank: personality"
+
       - key: 1b-tip-adjectives
         type: rule
         title: "Describing people"
@@ -305,54 +321,13 @@ sections:
             - {options: ["They walk usually for two hours.", "They usually walk for two hours."], answer: 1}
             - {options: ["We meet twice a week.", "We twice a week meet."], answer: 0}
 
-      - key: 1b-rule
-        type: rule
-        title: "Present Simple и наречия частотности"
-        title_en: "Present simple and adverbs of frequency"
-        category: grammar
+      - key: 1b-gb-ref
+        type: ref
         data:
-          body: |
-            Present Simple — то, что происходит **регулярно** или **всегда верно**:
-            *I work from home. · The museum opens at ten.*
-
-            | | I / you / we / they | he / she / it |
-            |---|---|---|
-            | + | I **cook** dinner. | She **cooks** dinner. |
-            | − | I **don't** cook. | She **doesn't** cook. |
-            | ? | **Do** you cook? | **Does** she cook? |
-
-            В 3-м лице ед. ч. **-s** есть только в утверждении. В отрицании и вопросе его «забирает» *does*:
-            *She doesn't **cook**.* (❌ doesn't cooks)
-
-            Правописание: *watch → watch**es***, *study → stud**ies***, *play → play**s***, *go → go**es***, *have → **has***.
-
-            **Наречия частотности:** always, usually, often, sometimes, hardly ever, never.
-            - перед смысловым глаголом: *We **often** eat out.*
-            - **после** be: *He's **always** late.* (❌ He always is late)
-            - *never* — уже отрицание: *I **never** drink coffee.* (❌ I don't never)
-
-            Выражения *every day, twice a week, once a month* — обычно в конце предложения.
-          body_en: |
-            We use the present simple for things that happen **regularly** or are **always true**:
-            *I work from home. · The museum opens at ten.*
-
-            | | I / you / we / they | he / she / it |
-            |---|---|---|
-            | + | I **cook** dinner. | She **cooks** dinner. |
-            | − | I **don't** cook. | She **doesn't** cook. |
-            | ? | **Do** you cook? | **Does** she cook? |
-
-            The third person **-s** appears only in positive sentences. In negatives and questions *does* takes it:
-            *She doesn't **cook**.* (❌ doesn't cooks)
-
-            Spelling: *watch → watch**es***, *study → stud**ies***, *play → play**s***, *go → go**es***, *have → **has***.
-
-            **Adverbs of frequency:** always, usually, often, sometimes, hardly ever, never.
-            - before the main verb: *We **often** eat out.*
-            - **after** be: *He's **always** late.* (❌ He always is late)
-            - *never* is already negative: *I **never** drink coffee.* (❌ I don't never)
-
-            Expressions like *every day, twice a week, once a month* usually go at the end of the sentence.
+          lesson: grammar-bank
+          section: 2
+          text: "Grammar Bank 1B: правило и упражнения на закрепление"
+          text_en: "Grammar Bank 1B: rules and practice"
 
       - key: 1b-3rd-gap
         type: gap

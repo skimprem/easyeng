@@ -12,6 +12,7 @@ import requests
 from django.core.cache import cache
 
 from ..markdown import plain_text_to_markdown
+from django.utils.translation import gettext as _
 
 API = "https://gutendex.com/books/"
 TXT_URL = "https://www.gutenberg.org/cache/epub/{id}/pg{id}.txt"
@@ -63,7 +64,7 @@ def fetch(book_id):
     book_id = int(book_id)
     resp = requests.get(TXT_URL.format(id=book_id), headers=HEADERS, timeout=(5, 60))
     if resp.status_code == 404:
-        raise ValueError(f"Книга №{book_id} не найдена или у неё нет текстовой версии")
+        raise ValueError(_("Книга №%(id)s не найдена или у неё нет текстовой версии") % {"id": book_id})
     resp.raise_for_status()
     resp.encoding = "utf-8"
     raw = resp.text

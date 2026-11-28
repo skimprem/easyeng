@@ -59,9 +59,9 @@
       back.innerHTML = wordHtml(c) + (c.context ? '<p class="context">' + markWord(c.context, c) + "</p>" : "");
     }
     badge.hidden = !(c.early || c.again);
-    badge.textContent = c.again ? "Ещё раз" : "Проверка";
+    badge.textContent = c.again ? gettext("Ещё раз") : gettext("Проверка");
     badge.className = "card-badge " + (c.again ? "again" : "check");
-    hint.textContent = "Нажмите, чтобы проверить себя · пробел";
+    hint.textContent = gettext("Нажмите, чтобы проверить себя · пробел");
     btnRight.disabled = btnWrong.disabled = true;
     updateProgress();
   }
@@ -71,7 +71,7 @@
     flipped = true;
     cardEl.classList.add("flipped");
     back.hidden = false;
-    hint.textContent = "← не знаю  ·  знаю →";
+    hint.textContent = gettext("← не знаю  ·  знаю →");
     btnRight.disabled = btnWrong.disabled = false;
   }
 
@@ -89,7 +89,7 @@
       headers: { "Content-Type": "application/json", "X-CSRFToken": ee.csrf() },
       body: JSON.stringify({ correct, early: !!c.early }),
     }).then((r) => { if (!r.ok) throw new Error(r.status); })
-      .catch(() => { $("count").textContent = "⚠ ответ не сохранён"; });
+      .catch(() => { $("count").textContent = gettext("⚠ ответ не сохранён"); });
   }
 
   function answer(correct) {
@@ -144,17 +144,18 @@
     done.hidden = false;
     if (!total.length) {
       const empty = root.dataset.totalCards === "0";
-      $("done-title").textContent = empty ? "Словарик пока пуст" : "Всё повторено 🎉";
+      $("done-title").textContent = empty ? gettext("Словарик пока пуст") : gettext("Всё повторено 🎉");
       $("done-text").textContent = empty
-        ? "Добавляйте слова во время чтения — кнопкой ☆ или закрепляя перевод над словом."
-        : "Сейчас повторять нечего." + (root.dataset.nextDue ? " Следующее повторение — " + root.dataset.nextDue + "." : "") +
-          " Можно проверить себя на случайных словах.";
+        ? gettext("Добавляйте слова во время чтения — кнопкой ☆ или закрепляя перевод над словом.")
+        : gettext("Сейчас повторять нечего.") +
+          (root.dataset.nextDue ? " " + interpolate(gettext("Следующее повторение — %(when)s."), { when: root.dataset.nextDue }, true) : "") +
+          " " + gettext("Можно проверить себя на случайных словах.");
       if (empty) done.querySelector(".btn-primary").hidden = true;
       return;
     }
-    $("done-title").textContent = "Готово!";
-    $("done-text").textContent = "Знал сразу: " + result.right + " из " + total.length +
-      (result.wrong.size ? ". На заучивание: " + result.wrong.size + "." : ". Отличный результат!");
+    $("done-title").textContent = gettext("Готово!");
+    $("done-text").textContent = interpolate(gettext("Знал сразу: %(right)s из %(total)s."), { right: result.right, total: total.length }, true) + " " +
+      (result.wrong.size ? interpolate(gettext("На заучивание: %(n)s."), { n: result.wrong.size }, true) : gettext("Отличный результат!"));
     $("done-words").innerHTML = [...result.wrong.values()]
       .map((c) => "<li><b>" + esc(c.word) + "</b> — " + esc(c.translation) + "</li>").join("");
   }

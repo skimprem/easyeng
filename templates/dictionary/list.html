@@ -1,37 +1,38 @@
 {% extends "base.html" %}
-{% block title %}Словари{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Словари" %}{% endblock %}
 {% block main_class %}page narrow{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>Словари</h1>
-  {% if user.is_staff %}<a class="btn" href="{% url 'dictionary:freedict' %}">Каталог FreeDict</a>{% endif %}
+  <h1>{% translate "Словари" %}</h1>
+  {% if user.is_staff %}<a class="btn" href="{% url 'dictionary:freedict' %}">{% translate "Каталог FreeDict" %}</a>{% endif %}
 </div>
-<p class="muted">Онлайн-словари (MyMemory, Wiktionary) включаются в <a href="{% url 'accounts:settings' %}">настройках</a>. Локальные словари работают без интернета и проверяются первыми.</p>
+<p class="muted">{% url 'accounts:settings' as settings_url %}{% blocktranslate %}Онлайн-словари (MyMemory, Wiktionary) включаются в <a href="{{ settings_url }}">настройках</a>. Локальные словари работают без интернета и проверяются первыми.{% endblocktranslate %}</p>
 
 <ul class="results">
 {% for d in dictionaries %}
   <li class="result{% if not d.enabled %} disabled{% endif %}">
     <div>
       <div class="book-title">{{ d.name }}</div>
-      <div class="book-meta"><span class="lang">{{ d.source_lang|upper }}→{{ d.target_lang|upper }}</span> {{ d.entry_count }} статей · {{ d.format }} · {% if d.is_shared %}общий{% else %}личный{% endif %}{% if not d.enabled %} · выключен{% endif %}</div>
+      <div class="book-meta"><span class="lang">{{ d.source_lang|upper }}→{{ d.target_lang|upper }}</span> {% blocktranslate with n=d.entry_count %}{{ n }} статей{% endblocktranslate %} · {{ d.format }} · {% if d.is_shared %}{% translate "общий" %}{% else %}{% translate "личный" %}{% endif %}{% if not d.enabled %} · {% translate "выключен" %}{% endif %}</div>
     </div>
     {% if d.owner_id == user.id or d.is_shared and user.is_staff %}
     <div class="actions">
-      <form method="post" action="{% url 'dictionary:toggle' d.pk %}">{% csrf_token %}<button class="btn btn-ghost">{% if d.enabled %}Выключить{% else %}Включить{% endif %}</button></form>
-      <form method="post" action="{% url 'dictionary:delete' d.pk %}" data-confirm="Удалить словарь «{{ d.name }}»?">{% csrf_token %}<button class="btn btn-ghost danger">Удалить</button></form>
+      <form method="post" action="{% url 'dictionary:toggle' d.pk %}">{% csrf_token %}<button class="btn btn-ghost">{% if d.enabled %}{% translate "Выключить" %}{% else %}{% translate "Включить" %}{% endif %}</button></form>
+      <form method="post" action="{% url 'dictionary:delete' d.pk %}" data-confirm="{% blocktranslate with name=d.name %}Удалить словарь «{{ name }}»?{% endblocktranslate %}">{% csrf_token %}<button class="btn btn-ghost danger">{% translate "Удалить" %}</button></form>
     </div>
     {% endif %}
   </li>
 {% empty %}
-  <li class="muted">Локальных словарей пока нет.{% if user.is_staff %} Установите открытый словарь из <a href="{% url 'dictionary:freedict' %}">каталога FreeDict</a>.{% endif %}</li>
+  <li class="muted">{% translate "Локальных словарей пока нет." %}{% if user.is_staff %} {% url 'dictionary:freedict' as freedict_url %}{% blocktranslate %}Установите открытый словарь из <a href="{{ freedict_url }}">каталога FreeDict</a>.{% endblocktranslate %}{% endif %}</li>
 {% endfor %}
 </ul>
 
-<h2>Загрузить свой словарь</h2>
+<h2>{% translate "Загрузить свой словарь" %}</h2>
 <div class="card">
-  <form method="post" enctype="multipart/form-data" data-busy="Импортирую словарь…">{% csrf_token %}
+  <form method="post" enctype="multipart/form-data" data-busy="{% translate "Импортирую словарь…" %}">{% csrf_token %}
     {% include "_form.html" %}
-    <button class="btn btn-primary">Загрузить</button>
+    <button class="btn btn-primary">{% translate "Загрузить" %}</button>
   </form>
 </div>
 {% endblock %}

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Библиотека{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Библиотека" %}{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>Моя библиотека</h1>
-  <form class="search" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Поиск по названию или автору"></form>
+  <h1>{% translate "Моя библиотека" %}</h1>
+  <form class="search" method="get"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Поиск по названию или автору" %}"></form>
 </div>
 
 {% if texts %}
@@ -16,31 +17,31 @@
       <span class="book-meta">
         <span class="lang">{{ t.language|upper }}</span>
         {{ t.get_source_display }}
-        {% if t.last_read %}· читали {{ t.last_read|timesince }} назад{% endif %}
+        {% if t.last_read %}· {% blocktranslate with ago=t.last_read|timesince %}читали {{ ago }} назад{% endblocktranslate %}{% endif %}
       </span>
-      <span class="progress" title="Прочитано {% widthratio t.progress 1 100 %}%"><span style="width: {% widthratio t.progress 1 100 %}%"></span></span>
+      <span class="progress" title="{% translate "Прочитано" %} {% widthratio t.progress 1 100 %}%"><span style="width: {% widthratio t.progress 1 100 %}%"></span></span>
     </a>
     <details class="menu menu-right book-actions">
-      <summary aria-label="Действия">⋯</summary>
+      <summary aria-label="{% translate "Действия" %}">⋯</summary>
       <div class="menu-body">
-        <a href="{% url 'library:edit' t.pk %}">Редактировать</a>
-        <a href="{% url 'library:share' t.pk %}">Отправить другу</a>
-        <form method="post" action="{% url 'library:delete' t.pk %}" data-confirm="Удалить «{{ t.title }}»?">{% csrf_token %}<button class="linklike danger">Удалить</button></form>
+        <a href="{% url 'library:edit' t.pk %}">{% translate "Редактировать" %}</a>
+        <a href="{% url 'library:share' t.pk %}">{% translate "Отправить другу" %}</a>
+        <form method="post" action="{% url 'library:delete' t.pk %}" data-confirm="{% blocktranslate with title=t.title %}Удалить «{{ title }}»?{% endblocktranslate %}">{% csrf_token %}<button class="linklike danger">{% translate "Удалить" %}</button></form>
       </div>
     </details>
   </li>
   {% endfor %}
 </ul>
 {% elif q %}
-<p class="muted">Ничего не найдено.</p>
+<p class="muted">{% translate "Ничего не найдено." %}</p>
 {% else %}
 <div class="empty card">
-  <h2>Здесь пока пусто</h2>
-  <p>Добавьте первый текст — и читайте, переводя незнакомые слова двойным кликом.</p>
+  <h2>{% translate "Здесь пока пусто" %}</h2>
+  <p>{% translate "Добавьте первый текст — и читайте, переводя незнакомые слова двойным кликом." %}</p>
   <div class="actions">
-    <a class="btn btn-primary" href="{% url 'library:gutenberg' %}">Найти книгу в Project Gutenberg</a>
-    <a class="btn" href="{% url 'library:upload' %}">Загрузить .txt / .md</a>
-    <a class="btn" href="{% url 'library:create' %}">Вставить текст</a>
+    <a class="btn btn-primary" href="{% url 'library:gutenberg' %}">{% translate "Найти книгу в Project Gutenberg" %}</a>
+    <a class="btn" href="{% url 'library:upload' %}">{% translate "Загрузить .txt / .md" %}</a>
+    <a class="btn" href="{% url 'library:create' %}">{% translate "Вставить текст" %}</a>
   </div>
 </div>
 {% endif %}

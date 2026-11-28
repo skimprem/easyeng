@@ -219,6 +219,21 @@
     if (t.closest("[data-record]")) return toggleRecord(t.closest("[data-record]"));
     if (t.closest("[data-add-words]")) return addWords(t.closest("[data-add-words]"));
 
+    const hide = t.closest(".self-test [data-hide]");
+    if (hide) {
+      const box = hide.closest(".activity");
+      $$(".self-test [data-hide]", box).forEach((b) => b.classList.toggle("active", b === hide));
+      $(".words", box).dataset.hide = hide.dataset.hide;
+      $$(".word-row", box).forEach((r) => r.classList.remove("revealed"));
+      $(".self-test-hint", box).hidden = !hide.dataset.hide;
+      return;
+    }
+    const row = t.closest(".words[data-hide] .word-row");
+    if (row && row.closest(".words").dataset.hide) {
+      row.classList.toggle("revealed");
+      return;
+    }
+
     const tr = t.closest("[data-transcript]");
     if (tr) {
       const box = tr.closest(".media-player").querySelector(".transcript");

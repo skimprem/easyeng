@@ -1,0 +1,663 @@
+# Vocabulary Bank юнита 1 — собственные упражнения на закрепление.
+# Создан скриптом из правил уроков; дальше правится вручную.
+
+slug: vocabulary-bank
+code: VB1
+kind: vocab_bank
+title: Vocabulary Bank
+goals:
+- выучить и проверить лексику юнита 1 по темам
+goals_en:
+- learn and test the vocabulary of Unit 1, topic by topic
+sections:
+- title: COMMON VERB PHRASES
+  category: vocabulary
+  steps:
+  - key: vb-verbs-words
+    type: words
+    instructions: Сочетания по глаголам. Включите самопроверку и вспомните скрытое.
+    instructions_en: Phrases grouped by verb. Turn on Test yourself and remember what is hidden.
+    data:
+      words:
+      - en: be born
+        ru: родиться
+        example: I was born in 1998.
+      - en: live in a flat / a house
+        ru: жить в квартире / в доме
+      - en: have brothers and sisters
+        ru: иметь братьев и сестёр
+      - en: have a pet
+        ru: держать домашнее животное
+      - en: get up
+        ru: вставать (с постели)
+        example: What time do you get up?
+      - en: have breakfast / lunch / dinner
+        ru: завтракать / обедать / ужинать
+      - en: have a shower
+        ru: принимать душ
+      - en: go to work / school
+        ru: ходить на работу / в школу
+      - en: go to bed
+        ru: ложиться спать
+      - en: do sport / exercise
+        ru: заниматься спортом / делать упражнения
+      - en: do yoga
+        ru: заниматься йогой
+      - en: go out
+        ru: выходить куда-нибудь, развлекаться
+      - en: go to the cinema
+        ru: ходить в кино
+      - en: go shopping / swimming
+        ru: ходить по магазинам / плавать
+      - en: go on holiday
+        ru: ехать в отпуск
+      - en: play the guitar / the piano
+        ru: играть на гитаре / пианино
+      - en: play tennis / football
+        ru: играть в теннис / футбол
+      - en: listen to music / podcasts
+        ru: слушать музыку / подкасты
+      - en: watch TV / a series
+        ru: смотреть телевизор / сериал
+      - en: read books / magazines / the news
+        ru: читать книги / журналы / новости
+      - en: speak other languages
+        ru: говорить на других языках
+      - en: learn English
+        ru: учить английский
+  - key: vb-verbs-choice
+    type: choice
+    instructions: Какой глагол подходит?
+    instructions_en: Which verb goes with it?
+    data:
+      inline: true
+      items:
+      - text: ___ yoga
+        options:
+        - do
+        - go
+        - play
+        answer: 0
+      - text: ___ shopping
+        options:
+        - do
+        - go
+        - have
+        answer: 1
+      - text: ___ the piano
+        options:
+        - play
+        - do
+        - go
+        answer: 0
+      - text: ___ a shower
+        options:
+        - do
+        - have
+        - go
+        answer: 1
+      - text: ___ to a podcast
+        options:
+        - watch
+        - listen
+        - hear
+        answer: 1
+      - text: ___ a football match on TV
+        options:
+        - look
+        - see
+        - watch
+        answer: 2
+      - text: ___ out on Friday night
+        options:
+        - go
+        - do
+        - play
+        answer: 0
+- title: APPEARANCE
+  subtitle: What does he / she look like?
+  category: vocabulary
+  steps:
+  - key: vb-appearance-words
+    type: words
+    instructions: 'Внешность: рост, фигура, волосы, лицо.'
+    instructions_en: 'Appearance: height, build, hair and face.'
+    data:
+      words:
+      - en: tall
+        ru: высокий
+        ipa: tɔːl
+      - en: short
+        ru: невысокий
+      - en: medium height
+        ru: среднего роста
+        ipa: ˈmiːdiəm haɪt
+      - en: thin
+        ru: худой
+      - en: slim
+        ru: стройный
+      - en: a bit overweight
+        ru: немного полноватый (вежливо)
+        ipa: ˌəʊvəˈweɪt
+      - en: long / short hair
+        ru: длинные / короткие волосы
+      - en: curly hair
+        ru: кудрявые волосы
+        ipa: ˈkɜːli
+      - en: straight hair
+        ru: прямые волосы
+        ipa: streɪt
+      - en: wavy hair
+        ru: волнистые волосы
+      - en: dark / fair hair
+        ru: тёмные / светлые волосы
+      - en: blonde hair
+        ru: светлые волосы (блондин)
+      - en: red hair
+        ru: рыжие волосы
+      - en: grey hair
+        ru: седые волосы
+      - en: bald
+        ru: лысый
+        ipa: bɔːld
+      - en: a beard
+        ru: борода
+        ipa: bɪəd
+      - en: a moustache
+        ru: усы
+        ipa: məˈstɑːʃ
+      - en: blue / brown / green eyes
+        ru: голубые / карие / зелёные глаза
+      - en: good-looking
+        ru: привлекательный (о мужчинах и женщинах)
+      - en: handsome
+        ru: красивый (о мужчине)
+      - en: beautiful / pretty
+        ru: красивая / хорошенькая (о женщине)
+      - en: What does he look like?
+        ru: Как он выглядит?
+  - key: vb-appearance-gap
+    type: gap
+    instructions: 'Опишите людей: вставьте слово из списка.'
+    instructions_en: 'Describe the people: complete with a word from the list.'
+    data:
+      bank:
+      - bald
+      - tall
+      - beard
+      - curly
+      - overweight
+      items:
+      - text: My grandfather has no hair. He's ___.
+        answers:
+        - bald
+      - text: Kate is 1.85 m — she's very ___.
+        answers:
+        - tall
+      - text: He doesn't shave, so he has a long ___.
+        answers:
+        - beard
+      - text: Her hair isn't straight, it's ___.
+        answers:
+        - curly|wavy
+      - text: Tom isn't fat, he's a bit ___.
+        answers:
+        - overweight
+- title: PERSONALITY
+  subtitle: What is he / she like?
+  category: vocabulary
+  steps:
+  - key: vb-personality-words
+    type: words
+    instructions: Характер и противоположности.
+    instructions_en: Personality adjectives and their opposites.
+    data:
+      words:
+      - en: friendly / unfriendly
+        ru: дружелюбный / недружелюбный
+      - en: kind / unkind
+        ru: добрый / недобрый
+      - en: generous / mean
+        ru: щедрый / жадный
+        ipa: ˈdʒenərəs / miːn
+      - en: hard-working / lazy
+        ru: трудолюбивый / ленивый
+        ipa: ˌhɑːd ˈwɜːkɪŋ / ˈleɪzi
+      - en: talkative / quiet
+        ru: разговорчивый / тихий
+        ipa: ˈtɔːkətɪv / ˈkwaɪət
+      - en: extrovert / introvert
+        ru: экстраверт / интроверт
+        ipa: ˈekstrəvɜːt / ˈɪntrəvɜːt
+      - en: outgoing / shy
+        ru: общительный / застенчивый
+      - en: funny / serious
+        ru: смешной, с юмором / серьёзный
+        ipa: ˈsɪəriəs
+      - en: fun
+        ru: весёлый, с ним интересно
+        example: My uncle is fun — we always have a great time.
+      - en: clever / stupid
+        ru: умный / глупый
+        ipa: ˈklevə / ˈstjuːpɪd
+      - en: calm / nervous
+        ru: спокойный / нервный
+      - en: patient / impatient
+        ru: терпеливый / нетерпеливый
+      - en: cheerful / grumpy
+        ru: жизнерадостный / ворчливый
+      - en: polite / rude
+        ru: вежливый / грубый
+      - en: honest
+        ru: честный
+        ipa: ˈɒnɪst
+      - en: What is she like?
+        ru: Какая она (по характеру)?
+  - key: vb-personality-choice
+    type: choice
+    instructions: Какое слово описывает человека?
+    instructions_en: Which word describes the person?
+    data:
+      items:
+      - text: She can wait for hours and never gets angry.
+        options:
+        - patient
+        - impatient
+        - nervous
+        answer: 0
+      - text: He always looks unhappy and complains about everything.
+        options:
+        - cheerful
+        - grumpy
+        - calm
+        answer: 1
+      - text: She never gives anyone anything.
+        options:
+        - generous
+        - kind
+        - mean
+        answer: 2
+      - text: He loves parties and talks to everyone.
+        options:
+        - outgoing
+        - shy
+        - quiet
+        answer: 0
+      - text: She works at weekends and never stops.
+        options:
+        - lazy
+        - hard-working
+        - funny
+        answer: 1
+      - text: He gets worried before every exam.
+        options:
+        - calm
+        - nervous
+        - serious
+        answer: 1
+- title: CLOTHES
+  category: vocabulary
+  steps:
+  - key: vb-clothes-words
+    type: words
+    instructions: Одежда.
+    instructions_en: Clothes.
+    data:
+      words:
+      - en: a T-shirt
+        ru: футболка
+      - en: a top
+        ru: топ, кофточка
+      - en: a shirt
+        ru: рубашка
+        ipa: ʃɜːt
+      - en: a blouse
+        ru: блузка
+        ipa: blaʊz
+      - en: a sweater
+        ru: свитер
+        ipa: ˈswetə
+      - en: a cardigan
+        ru: кардиган, кофта на пуговицах
+      - en: a jacket
+        ru: куртка, пиджак
+      - en: a coat
+        ru: пальто
+      - en: a suit
+        ru: костюм
+        ipa: suːt
+      - en: a tracksuit
+        ru: спортивный костюм
+      - en: a dress
+        ru: платье
+      - en: a skirt
+        ru: юбка
+        ipa: skɜːt
+      - en: trousers
+        ru: брюки
+        ipa: ˈtraʊzəz
+      - en: jeans
+        ru: джинсы
+      - en: shorts
+        ru: шорты
+      - en: leggings
+        ru: легинсы
+      - en: tights
+        ru: колготки
+      - en: socks
+        ru: носки
+      - en: pyjamas
+        ru: пижама
+        ipa: pəˈdʒɑːməz
+      - en: underwear
+        ru: нижнее бельё
+      - en: an apron
+        ru: фартук
+        ipa: ˈeɪprən
+  - key: vb-footwear-words
+    type: words
+    instructions: Обувь.
+    instructions_en: Footwear.
+    data:
+      words:
+      - en: shoes
+        ru: туфли, ботинки (общее слово)
+      - en: trainers
+        ru: кроссовки
+        ipa: ˈtreɪnəz
+      - en: boots
+        ru: ботинки, сапоги
+      - en: sandals
+        ru: сандалии
+      - en: flip-flops
+        ru: шлёпанцы, вьетнамки
+  - key: vb-accessories-words
+    type: words
+    instructions: Аксессуары и украшения.
+    instructions_en: Accessories and jewellery.
+    data:
+      words:
+      - en: a scarf
+        ru: шарф
+      - en: a cap
+        ru: кепка
+      - en: a hat
+        ru: шляпа, шапка
+      - en: gloves
+        ru: перчатки
+      - en: a belt
+        ru: ремень
+      - en: a tie
+        ru: галстук
+      - en: glasses / sunglasses
+        ru: очки / солнечные очки
+      - en: a bag
+        ru: сумка
+      - en: a watch
+        ru: наручные часы
+      - en: a ring
+        ru: кольцо
+      - en: earrings
+        ru: серьги
+      - en: a necklace
+        ru: ожерелье, цепочка
+        ipa: ˈnekləs
+      - en: a bracelet
+        ru: браслет
+        ipa: ˈbreɪslət
+  - key: vb-clothes-odd
+    type: choice
+    instructions: Какое слово лишнее?
+    instructions_en: Which word is the odd one out?
+    data:
+      inline: true
+      items:
+      - text: ''
+        options:
+        - trainers
+        - boots
+        - gloves
+        - sandals
+        answer: 2
+      - text: ''
+        options:
+        - jeans
+        - trousers
+        - leggings
+        - scarf
+        answer: 3
+      - text: ''
+        options:
+        - cap
+        - hat
+        - belt
+        answer: 2
+      - text: ''
+        options:
+        - earrings
+        - ring
+        - necklace
+        - socks
+        answer: 3
+      - text: ''
+        options:
+        - sweater
+        - top
+        - cardigan
+        - skirt
+        answer: 3
+      - text: ''
+        options:
+        - suit
+        - tie
+        - flip-flops
+        answer: 2
+  - key: vb-clothes-gap
+    type: gap
+    instructions: Что надеть? Вставьте слово.
+    instructions_en: What should you wear? Complete with a word.
+    data:
+      items:
+      - text: It's freezing! Put on your ___ and your gloves.
+        answers:
+        - coat|scarf|hat|jacket
+      - text: You need ___ for the gym, not those shoes.
+        answers:
+        - trainers
+      - text: He's wearing a suit and a ___ for the job interview.
+        answers:
+        - tie|shirt
+      - text: These trousers are too big. I need a ___.
+        answers:
+        - belt
+      - text: I always wear ___ on the beach — they're cool and easy.
+        answers:
+        - flip-flops|sandals
+      - text: She's wearing gold ___ in her ears.
+        answers:
+        - earrings
+      - text: At night I sleep in ___.
+        answers:
+        - pyjamas
+  subtitle: clothes, footwear, accessories
+- title: PREPOSITIONS OF PLACE
+  category: vocabulary
+  image: course/preintermediate/cafe.svg
+  image_alt: 'Кафе в дождливый день: окно слева, растение в углу, картина над столом, собака под столом, мужчина между столом и стойкой, бариста за стойкой, часы над дверью'
+  image_alt_en: 'A café on a rainy day: a window on the left, a plant in the corner, a picture above the table, a dog under the table, a man between the table and the counter, a barista behind the counter, a clock above the door'
+  steps:
+  - key: vb-prep-words
+    type: words
+    instructions: Предлоги места.
+    instructions_en: Prepositions of place.
+    data:
+      words:
+      - en: in
+        ru: в, внутри
+      - en: 'on'
+        ru: на (поверхности)
+      - en: under
+        ru: под
+      - en: above
+        ru: над
+      - en: next to
+        ru: рядом с
+      - en: between
+        ru: между
+      - en: behind
+        ru: за, позади
+      - en: in front of
+        ru: перед
+      - en: in the corner
+        ru: в углу
+      - en: on the left / right
+        ru: слева / справа
+      - en: in the middle of
+        ru: посередине
+  - key: vb-prep-tf
+    type: choice
+    instructions: Посмотрите на картинку. Верно (True) или неверно (False)?
+    instructions_en: Look at the picture. True or False?
+    data:
+      inline: true
+      items:
+      - text: The plant is in the corner.
+        options:
+        - 'True'
+        - 'False'
+        answer: 0
+      - text: The dog is on the table.
+        options:
+        - 'True'
+        - 'False'
+        answer: 1
+      - text: The clock is above the door.
+        options:
+        - 'True'
+        - 'False'
+        answer: 0
+      - text: The barista is in front of the counter.
+        options:
+        - 'True'
+        - 'False'
+        answer: 1
+      - text: The picture is above the table.
+        options:
+        - 'True'
+        - 'False'
+        answer: 0
+      - text: The window is on the right.
+        options:
+        - 'True'
+        - 'False'
+        answer: 1
+      - text: The man is between the table and the counter.
+        options:
+        - 'True'
+        - 'False'
+        answer: 0
+  - key: vb-prep-gap
+    type: gap
+    instructions: 'Ваша комната или кабинет: вставьте предлог.'
+    instructions_en: 'Your room or office: complete with a preposition.'
+    data:
+      items:
+      - text: My laptop is ___ the desk.
+        answers:
+        - 'on'
+      - text: My bag is ___ the chair, on the floor.
+        answers:
+        - under
+      - text: There's a lamp ___ my bed — I can reach it easily.
+        answers:
+        - next to|by
+      - text: The sofa is ___ the TV, so we can watch it.
+        answers:
+        - in front of
+      - text: There's a big shelf ___ the window and the door.
+        answers:
+        - between
+- title: USEFUL PHRASES
+  subtitle: problems, offers, small talk
+  category: vocabulary
+  steps:
+  - key: vb-phrases-problems
+    type: words
+    instructions: Как сообщить о проблеме (звонок Майи хозяину квартиры).
+    instructions_en: Reporting a problem (Maya's call to the owner of the flat).
+    data:
+      words:
+      - en: I'm sorry to call so late, but…
+        ru: Извините, что звоню так поздно, но…
+      - en: The heating doesn't work.
+        ru: Не работает отопление.
+      - en: It's really cold in here.
+        ru: Здесь очень холодно.
+      - en: There aren't any towels in the bathroom.
+        ru: В ванной нет полотенец.
+      - en: There's one more thing…
+        ru: И ещё одно…
+      - en: Is everything OK?
+        ru: Всё в порядке?
+  - key: vb-phrases-offers
+    type: words
+    instructions: 'Как предложить помощь: I''ll…'
+    instructions_en: 'Offering help: I''ll…'
+    data:
+      words:
+      - en: I'll come round and look at it.
+        ru: Я заеду и посмотрю.
+      - en: I'll bring some with me.
+        ru: Я привезу (принесу) с собой.
+      - en: I'll check.
+        ru: Я проверю.
+      - en: I'll send it to you now.
+        ru: Я сейчас вам отправлю.
+      - en: I'll take very good care of him.
+        ru: Я буду о нём хорошо заботиться.
+      - en: No problem.
+        ru: Без проблем.
+  - key: vb-phrases-social
+    type: words
+    instructions: Встреча и small talk.
+    instructions_en: Meeting people and small talk.
+    data:
+      words:
+      - en: It's so good to see you!
+        ru: Как здорово тебя видеть!
+      - en: You too!
+        ru: Взаимно!
+      - en: How was your flight?
+        ru: Как долетел?
+      - en: Are you hungry? — Starving!
+        ru: Ты голоден? — Умираю с голоду!
+      - en: Shall I order two?
+        ru: Заказать две?
+      - en: Are you free on Saturday?
+        ru: Ты свободен в субботу?
+      - en: Let's meet at two.
+        ru: Давай встретимся в два.
+      - en: How was your weekend?
+        ru: Как прошли выходные?
+      - en: Nice to meet you.
+        ru: Приятно познакомиться.
+      - en: That sounds so fun!
+        ru: Звучит здорово!
+      - en: I'll miss you!
+        ru: Я буду скучать!
+  - key: vb-phrases-match
+    type: match
+    instructions: Подберите ответ.
+    instructions_en: Match each line with a reply.
+    data:
+      pairs:
+      - - It's so good to see you!
+        - You too!
+      - - The heating doesn't work.
+        - I'll come round and look at it.
+      - - Are you hungry?
+        - Starving!
+      - - How was your weekend?
+        - Great, thanks! And yours?
+      - - Can you watch my dog for an hour?
+        - Sure! I'll take very good care of him.

@@ -4,6 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 from dictionary.providers.registry import available_providers
 
 from .models import Profile
+from django.utils.translation import gettext_lazy as _
 
 
 class SignupForm(UserCreationForm):
@@ -15,10 +16,10 @@ class SignupForm(UserCreationForm):
 
 class ProfileForm(forms.ModelForm):
     providers = forms.MultipleChoiceField(
-        label="Словари",
+        label=_("Словари"),
         widget=forms.CheckboxSelectMultiple,
         required=False,
-        help_text="Опрашиваются сверху вниз — перетащите, чтобы изменить порядок.",
+        help_text=_("Опрашиваются сверху вниз — перетащите, чтобы изменить порядок."),
     )
 
     class Meta:
@@ -45,5 +46,5 @@ class ProfileForm(forms.ModelForm):
     def clean(self):
         data = super().clean()
         if data.get("source_lang") and data.get("source_lang") == data.get("target_lang"):
-            self.add_error("target_lang", "Языки должны различаться")
+            self.add_error("target_lang", _("Языки должны различаться"))
         return data

@@ -4,6 +4,12 @@
 
   window.ee = window.ee || {};
 
+  // Каталог переводов Django (/jsi18n/) задаёт gettext / interpolate; без него — строки как есть
+  if (typeof window.gettext !== "function") window.gettext = (s) => s;
+  if (typeof window.interpolate !== "function") {
+    window.interpolate = (fmt, obj) => fmt.replace(/%\((\w+)\)s/g, (m, k) => (k in obj ? obj[k] : m));
+  }
+
   ee.csrf = function () {
     const m = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
     return m ? decodeURIComponent(m[1]) : "";

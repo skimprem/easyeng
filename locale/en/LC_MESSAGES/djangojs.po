@@ -1,0 +1,155 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 23:50+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/editor.js:55 static/js/editor.js:56
+msgid "текст"
+msgstr "text"
+
+#: static/js/editor.js:60
+msgid "ссылка"
+msgstr "link"
+
+#: static/js/reader.js:37
+msgid "Ошибка %(status)s"
+msgstr "Error %(status)s"
+
+#: static/js/reader.js:61
+msgid "Перевода нет, но есть толкование ниже"
+msgstr "No translation, but there is a definition below"
+
+#: static/js/reader.js:64
+msgid "(онлайн-словари недоступны)"
+msgstr "(online dictionaries are unavailable)"
+
+#: static/js/reader.js:65
+msgid "Не найдено"
+msgstr "Not found"
+
+#: static/js/reader.js:92
+msgid "Закрепить этот вариант (клавиша %(key)s)"
+msgstr "Pin this translation (key %(key)s)"
+
+#: static/js/reader.js:92
+msgid "Закрепить этот вариант"
+msgstr "Pin this translation"
+
+#: static/js/reader.js:155
+msgid "Клик — убрать перевод"
+msgstr "Click to remove the translation"
+
+#: static/js/reader.js:288
+msgid "Сохраняю…"
+msgstr "Saving…"
+
+#: static/js/reader.js:298
+msgid "✓ Сохранено"
+msgstr "✓ Saved"
+
+#: static/js/reader.js:301
+msgid "Не сохранено"
+msgstr "Not saved"
+
+#: static/js/reader.js:356
+msgid "В словарике: %(tr)s"
+msgstr "In My words: %(tr)s"
+
+#: static/js/reader.js:356
+msgid "В словарик (S)"
+msgstr "Add to My words (S)"
+
+#: static/js/reader.js:406
+msgid "★ «%(word)s» в словарике"
+msgstr "★ “%(word)s” is in My words"
+
+#: static/js/reader.js:406
+msgid "★ уже в словарике"
+msgstr "★ already in My words"
+
+#: static/js/reader.js:408
+msgid "Не удалось добавить в словарик"
+msgstr "Couldn't add to My words"
+
+#: static/js/reader.js:503
+msgid "Выделите фразу"
+msgstr "Select a phrase"
+
+#: static/js/review.js:62
+msgid "Ещё раз"
+msgstr "Again"
+
+#: static/js/review.js:62
+msgid "Проверка"
+msgstr "Check"
+
+#: static/js/review.js:64
+msgid "Нажмите, чтобы проверить себя · пробел"
+msgstr "Tap to check yourself · space"
+
+#: static/js/review.js:74
+msgid "← не знаю  ·  знаю →"
+msgstr "← don't know  ·  know it →"
+
+#: static/js/review.js:92
+msgid "⚠ ответ не сохранён"
+msgstr "⚠ answer not saved"
+
+#: static/js/review.js:147
+msgid "Словарик пока пуст"
+msgstr "My words is empty"
+
+#: static/js/review.js:147
+msgid "Всё повторено 🎉"
+msgstr "All reviewed 🎉"
+
+#: static/js/review.js:149
+msgid ""
+"Добавляйте слова во время чтения — кнопкой ☆ или закрепляя перевод над "
+"словом."
+msgstr ""
+"Add words while reading — with the ☆ button or by pinning a translation "
+"above a word."
+
+#: static/js/review.js:150
+msgid "Сейчас повторять нечего."
+msgstr "Nothing to review right now."
+
+#: static/js/review.js:151
+msgid "Следующее повторение — %(when)s."
+msgstr "Next review: %(when)s."
+
+#: static/js/review.js:152
+msgid "Можно проверить себя на случайных словах."
+msgstr "You can test yourself on random words."
+
+#: static/js/review.js:156
+msgid "Готово!"
+msgstr "Done!"
+
+#: static/js/review.js:157
+msgid "Знал сразу: %(right)s из %(total)s."
+msgstr "Knew straight away: %(right)s of %(total)s."
+
+#: static/js/review.js:158
+msgid "На заучивание: %(n)s."
+msgstr "To learn: %(n)s."
+
+#: static/js/review.js:158
+msgid "Отличный результат!"
+msgstr "Great result!"

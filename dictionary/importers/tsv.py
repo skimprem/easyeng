@@ -1,6 +1,7 @@
 import re
 from html import escape
 from pathlib import Path
+from django.utils.translation import gettext as _
 
 
 def find_tsv(directory: Path):
@@ -10,7 +11,7 @@ def find_tsv(directory: Path):
 def parse(directory: Path):
     path = find_tsv(directory)
     if path is None:
-        raise ValueError("Не найден .tsv файл")
+        raise ValueError(_("Не найден .tsv файл"))
 
     def entries():
         with path.open(encoding="utf-8-sig", errors="replace") as f:

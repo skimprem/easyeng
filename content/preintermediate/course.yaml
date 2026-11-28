@@ -37,3 +37,5 @@ units:
       - include: unit1/1c.yaml
       - include: unit1/pe1.yaml
       - include: unit1/review.yaml
+      - include: unit1/grammar_bank.yaml
+      - include: unit1/vocab_bank.yaml

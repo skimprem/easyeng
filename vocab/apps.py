@@ -1,7 +1,8 @@
 from django.apps import AppConfig
+from django.utils.translation import gettext_lazy as _
 
 
 class VocabConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "vocab"
-    verbose_name = "Словарик"
+    verbose_name = _("Словарик")

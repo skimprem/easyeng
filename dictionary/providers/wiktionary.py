@@ -4,6 +4,7 @@ import requests
 
 from ..sanitize import clean_html
 from .base import LookupResult, OnlineProvider
+from django.utils.translation import gettext_lazy as _
 
 
 class WiktionaryProvider(OnlineProvider):
@@ -14,7 +15,7 @@ class WiktionaryProvider(OnlineProvider):
 
     key = "wiktionary"
     name = "Wiktionary"
-    description = "Толковый словарь (определения на языке оригинала)."
+    description = _("Толковый словарь (определения на языке оригинала).")
 
     def lookup(self, word, src, tgt, user=None):
         url = f"https://en.wiktionary.org/api/rest_v1/page/definition/{quote(word)}"
