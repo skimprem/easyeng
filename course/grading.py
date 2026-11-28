@@ -3,15 +3,17 @@
 Форматы Activity.data по типам:
 
 gap     {"bank": ["слово", ...]?, "table": true?,
-         "items": [{"text": "Where ___ you born?", "answers": ["were"], "hint": "be"?, "say": "озвучка"?}]}
+         "items": [{"text": "Where ___ you born?", "answers": ["were"], "hint": "be"?}]}
         Каждое ___ — пропуск; answers выровнены по пропускам.
         Допустимые варианты одного пропуска — через «|»: "don't|do not".
-choice  {"items": [{"text": "...", "options": ["a", "b"], "answer": 0, "say": "озвучка"?}], "inline": true?}
+choice  {"items": [{"text": "...", "options": ["a", "b"], "answer": 0}], "inline": true?}
 order   {"items": [{"words": ["do", "what"], "answer": "What do you do?|..."}]}
 match   {"left_title"?, "right_title"?, "pairs": [["left", "right"], ...]}
 words   {"words": [{"en": "kind", "ru": "добрый", "ipa": "kaɪnd", "example": "..."}]}
 text    {"body": "Markdown", "glossary": [{"w": "слово", "d": "толкование"}]?, "lines": true?}
-listen  {} — прослушать сценарий Activity.audio (и, например, проверить себя)
+dialogue {} — прочитать диалог Activity.dialogue (из lesson.scripts)
+watch   {} — посмотреть / послушать запись Activity.media (из lesson.media)
+У любого шага может быть media — тогда над заданием показывается плеер с записью.
 speak   {"prompts": ["..."], "phrases": ["..."]?, "roles": {"A": "...", "B": "..."}?}
 write   {"prompt": "...", "min_words": 50, "checklist": ["..."], "model": "образец"?}
 rule    {"body": "Markdown"} — рамка-подсказка, на прогресс не влияет
@@ -119,7 +121,7 @@ def grade(activity, answers):
         words = len(text.split())
         need = int(data.get("min_words", 0))
         return {"items": [], "score": 0, "total": 0, "completed": words >= need, "words": words, "min_words": need}
-    else:  # words, text, listen, speak, rule — отмечаются учеником как выполненные
+    else:  # words, text, dialogue, watch, speak, rule — отмечаются учеником как выполненные
         return {"items": [], "score": 0, "total": 0, "completed": True}
 
     return {"items": items, "score": score, "total": total, "completed": total > 0 and score == total}
@@ -134,12 +136,12 @@ def public_data(activity, seed=None):
         items = []
         for item in data.get("items", []):
             parts = item.get("text", "").split("___")
-            items.append({"parts": parts, "blanks": len(parts) - 1, "hint": item.get("hint", ""), "say": item.get("say", "")})
+            items.append({"parts": parts, "blanks": len(parts) - 1, "hint": item.get("hint", "")})
         return {"bank": data.get("bank", []), "items": items, "table": data.get("table", False)}
     if kind == "choice":
         return {
             "inline": data.get("inline", False),
-            "items": [{"text": it.get("text", ""), "options": it.get("options", []), "say": it.get("say", "")}
+            "items": [{"text": it.get("text", ""), "options": it.get("options", [])}
                       for it in data.get("items", [])],
         }
     if kind == "order":

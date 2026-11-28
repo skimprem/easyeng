@@ -62,6 +62,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "library.context_processors.inbox",
                 "vocab.context_processors.due",
+                "course.context_processors.site_lang",
             ],
         },
     },

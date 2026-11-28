@@ -17,6 +17,10 @@ level:
     Для тех, кто знает базовую грамматику и хочет заговорить свободнее. В каждом уроке —
     грамматика, лексика и произношение плюс аудирование, чтение, говорение и письмо;
     к каждому уроку есть домашнее задание.
+  description_en: >-
+    For learners who know basic grammar and want to speak more freely. Every lesson has
+    grammar, vocabulary and pronunciation plus listening, reading, speaking and writing,
+    and every lesson comes with homework.
 
 units:
   - number: 1
@@ -24,6 +28,9 @@ units:
     description: >-
       Знакомство и вопросы, внешность и характер, одежда и описание картинки.
       Practical English — как сообщить о проблеме и встретить старого друга.
+    description_en: >-
+      Questions and introductions, appearance and personality, clothes and describing a picture.
+      Practical English: how to report a problem and meet an old friend.
     lessons:
       - include: unit1/1a.yaml
       - include: unit1/1b.yaml

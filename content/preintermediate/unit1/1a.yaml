@@ -8,6 +8,10 @@ goals:
   - задавать вопросы с be, can и do / does / did в правильном порядке слов
   - поддерживать разговор уточняющими вопросами
   - называть буквы и понимать их на слух — продиктовать имя, e-mail, адрес
+goals_en:
+  - "ask questions with be, can and do / does / did using the correct word order"
+  - "keep a conversation going with follow-up questions"
+  - "say and understand letters — spell a name, an email address and an address"
 can_do:
   - ask and answer questions about everyday life and the past
   - keep a conversation going with follow-up questions
@@ -21,7 +25,6 @@ teacher_tips: |
 scripts:
   club:
     title: "Speak Easy Club: the questionnaire"
-    voices: {Mia: f}
     lines:
       - [Mia, "Hi everyone, and welcome to the Speak Easy Club! Here are our questions for new members."]
       - [Mia, "One. What do you do in your free time?"]
@@ -36,7 +39,6 @@ scripts:
       - [Mia, "Ten. Why do you want to speak English?"]
   follow:
     title: "Two conversations"
-    voices: {Ben: m, Olga: f, Sam: m, Lucy: f}
     lines:
       - [Ben, "Do you play any sports, Olga?"]
       - [Olga, "Yes, I do. I play volleyball."]
@@ -48,20 +50,8 @@ scripts:
       - [Sam, "Oh, nice! How did you get there?"]
       - [Lucy, "We drove. It took four hours. Did you do anything special?"]
       - [Sam, "Not really. I stayed at home and cooked."]
-  letters:
-    title: "Letter groups"
-    voices: {Narrator: f}
-    lines:
-      - [Narrator, "Day: A. H. J. K."]
-      - [Narrator, "See: B. C. D. E. G. P. T. V."]
-      - [Narrator, "Bed: F. L. M. N. S. X. Z."]
-      - [Narrator, "My: I. Y."]
-      - [Narrator, "Go: O."]
-      - [Narrator, "You: Q. U. W."]
-      - [Narrator, "Far: R."]
   forms:
     title: "Five conversations"
-    voices: {Receptionist: f, Martin: m, Nurse: m, Mrs Clark: f, Driver: m, Woman: f, Librarian: f, Student: m, Operator: m, Customer: f}
     lines:
       - [Receptionist, "Welcome to Fit Zone. Can I have your surname, please?"]
       - [Martin, "Yes, it's Hobbs. H, O, double B, S."]
@@ -79,13 +69,67 @@ scripts:
       - [Customer, "To the train station, please. I'm at 46 Oak Street."]
       - [Operator, "46 Oak Street. The car will be there in ten minutes."]
 
+# Записи из открытых источников. VOA Learning English: тексты, MP3 и видео — общественное достояние,
+# перепечатка разрешена с указанием learningenglish.voanews.com (кроме материалов AP, Reuters, AFP).
+media:
+  voa-l2-02:
+    kind: video
+    title: "Let's Learn English, Level 2, Lesson 2: The Interview"
+    url: https://voa-video.voanews.eu/pangeavideo/2021/02/1/17/1706ec69-afcc-40bb-a79c-4a053b5c77ad_480p.mp4
+    source: VOA Learning English
+    source_url: https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/3960471.html
+    license: общественное достояние
+    license_en: public domain
+    transcript:
+      - [Anna, "Ms. Weaver is giving new assignments out. I am ready to take on anything she gives me. Well, except reporting traffic from a helicopter. Wish me luck."]
+      - [Professor Bot, "I wonder what Anna's new assignment will be? Professor Bot here! While you are watching, look for phrasal, or two-word verbs. Some stay together, like \"go back\" and some can come apart, like \"give assignments out.\" Good luck, Anna!"]
+      - [Ms. Weaver, "So, as I said at the meeting last week, I have new assignments for everyone at The Studio. Anna, you're good at asking questions. So, I want you to go back to hosting and reporting."]
+      - [Anna, "That sounds great."]
+      - [Ms. Weaver, "You're also a team player. So, I want you to team up with someone ..."]
+      - [Anna, "That sounds even better!"]
+      - [Ms. Weaver, "... someone who is very \"different\" from you."]
+      - [Anna, "That sounds ... what do you mean \"different\"?"]
+      - [Ms. Weaver, "Well, you are very cheerful, you're a people person. I want you to team up with someone who ... isn't."]
+      - [Anna, "Ms. Weaver, I will find that person."]
+      - [Mimi, "Excuse me. Are you using this chair?"]
+      - [Pete, "Yes."]
+      - [Anna, "Pete, hi! Thanks for meeting me."]
+      - [Pete, "Sure. But I don't have lots of time, Anna. I'm busy looking for work."]
+      - [Anna, "Pete, you can tear these want ads up and throw them away! I have good news!"]
+      - [Pete, "Anna, I was working on that crossword puzzle."]
+      - [Anna, "Oh. Sorry. Sorry. Pete, forget about the crossword puzzle. I have a job offer for you!"]
+      - [Pete, "I'm listening."]
+      - [Anna, "My boss wants me to team up with someone to host a talk show. But the person must be different from me. So, I thought of you."]
+      - [Pete, "Different from you? What do you mean?"]
+      - [Anna, "I'm sorry, Pete, I don't have time right now. Here's my boss's address. Your interview is tomorrow morning at 10 am."]
+      - [Pete, "But what do you mean \"different\"?"]
+      - [Anna, "Just be yourself, Pete. Just be yourself."]
+      - [Professor Bot, "Did you find any two-word verbs? Here's one example. Pete can throw the want ads away! Throw away is a two-word verb."]
+      - [Ms. Weaver, "Thanks for coming in, Pete."]
+      - [Pete, "Thanks for the opportunity, Ms. Weaver."]
+      - [Ms. Weaver, "I need to find out if you have the skills for this job. And I want you to be completely honest."]
+      - [Pete, "Okay."]
+      - [Ms. Weaver, "First, let's talk about your personal skills. Pete, are you a people person?"]
+      - [Pete, "Well, okay, sometimes I think people talk too much."]
+      - [Ms. Weaver, "Pete, what work of yours are you most proud of?"]
+      - [Pete, "Last year, I locked myself in a cabin and wrote a book. I didn't speak to anybody the entire time! It was the best two months of my life."]
+      - [Ms. Weaver, "Okay. I think I've heard enough."]
+      - [Anna, "Hey! Hey, Pete, how was the interview with Ms. Weaver?"]
+      - [Pete, "Well, she said I was grumpy and not good with people."]
+      - [Anna, "And … ?"]
+      - [Pete, "And, I got the job!"]
+      - [Anna, "I knew it! Congratulations! Let's go celebrate."]
+      - [Pete, "Okay!"]
+      - [Professor Bot, "Did you find more two-word verbs? Here is the list: give out, find out, take on, tear up, go back, throw away, team up, come in."]
+
 sections:
   - title: VOCABULARY & SPEAKING
     subtitle: common verb phrases
     steps:
       - key: 1a-verbs-words
         type: words
-        instructions: "Прослушайте сочетания (🔊) и добавьте их в словарик."
+        instructions: "Выучите сочетания и добавьте их в словарик — они попадут в повторение."
+        instructions_en: "Learn the phrases and add them to your word list — they will come up in your reviews."
         data:
           words:
             - {en: "be born", ru: "родиться", example: "My brother was born in March."}
@@ -104,6 +148,7 @@ sections:
       - key: 1a-club-gap
         type: gap
         instructions: "Это анкета для новых участников разговорного клуба. Вставьте глагол из списка."
+        instructions_en: "This is a questionnaire for new members of a conversation club. Complete it with a verb from the list."
         data:
           bank: ["do", "go", "listen", "play", "get", "have", "have", "watching", "want"]
           items:
@@ -118,9 +163,10 @@ sections:
             - {text: "Why do you ___ to speak English?", answers: ["want"]}
 
       - key: 1a-club-listen
-        type: listen
-        audio: club
-        instructions: "Послушайте организатора клуба и проверьте свои ответы."
+        type: dialogue
+        dialogue: club
+        instructions: "Прочитайте приветствие организатора клуба и проверьте свои ответы."
+        instructions_en: "Read the club organiser's welcome and check your answers."
 
       - key: 1a-tip-follow
         type: rule
@@ -132,11 +178,17 @@ sections:
             - покажите интерес: *Really? · Oh, nice! · Me too!*
             - задайте **уточняющий вопрос**: *Do you play any sports? — Yes, volleyball. — **Where do you play?***
             - верните вопрос собеседнику: ***What about you?*** / ***And you?***
+          body_en: |
+            A short "Yes" or "No" ends a conversation quickly. To keep it going:
+            - show interest: *Really? · Oh, nice! · Me too!*
+            - ask a **follow-up question**: *Do you play any sports? — Yes, volleyball. — **Where do you play?***
+            - return the question: ***What about you?*** / ***And you?***
 
       - key: 1a-club-speak
         type: speak
         category: speaking
         instructions: "Ответьте вслух на вопросы анкеты. После каждого ответа добавьте одну деталь и верните вопрос: «What about you?»"
+        instructions_en: "Answer the questionnaire out loud. After each answer, add one detail and return the question: \"What about you?\""
         data:
           prompts:
             - "What do you do in your free time?"
@@ -152,6 +204,7 @@ sections:
       - key: 1a-correct-question
         type: choice
         instructions: "Какой вопрос правильный?"
+        instructions_en: "Which question is correct?"
         data:
           items:
             - {options: ["Where your parents live?", "Where do your parents live?"], answer: 1}
@@ -166,6 +219,7 @@ sections:
       - key: 1a-rule
         type: rule
         title: "Порядок слов в вопросе"
+        title_en: "Word order in questions"
         category: grammar
         data:
           body: |
@@ -186,10 +240,29 @@ sections:
 
             ⚠️ По-русски вопрос можно задать интонацией («Ты работаешь здесь?»), по-английски нужен вспомогательный глагол:
             ❌ *You work here?* → ✅ **Do you work here?**
+          body_en: |
+            **Be and can** — put the verb before the subject:
+            *Your sister is a doctor.* → **Is your sister** a doctor? · *They can swim.* → **Can they** swim?
+
+            **Other verbs** — use the auxiliary *do / does / did*:
+
+            | Question word | Auxiliary | Subject | Verb |
+            |---|---|---|---|
+            |  | **Do** | you | eat meat? |
+            | How often | **does** | Ivan | call you? |
+            | Where | **did** | you | park the car? |
+
+            After *does / did* use the base form of the verb: *Where does he **work**?* (❌ works), *Did she **call**?* (❌ called).
+
+            A preposition usually goes at the end: *Who are you waiting **for**? · What is the film **about**?*
+
+            ⚠️ Intonation alone doesn't make a question in English — you need the auxiliary:
+            ❌ *You work here?* → ✅ **Do you work here?**
 
       - key: 1a-aux-gap
         type: gap
         instructions: "Вставьте do, does, did, is, are, was, were или can."
+        instructions_en: "Complete with do, does, did, is, are, was, were or can."
         data:
           items:
             - {text: "How often ___ your brother call you?", answers: ["does"]}
@@ -206,6 +279,7 @@ sections:
       - key: 1a-order
         type: order
         instructions: "Соберите вопрос: нажимайте на слова по порядку (нажатие на слово в ответе возвращает его)."
+        instructions_en: "Make the question: tap the words in order (tap a word in your answer to send it back)."
         data:
           items:
             - {words: ["books", "do", "kind", "read", "what", "you", "of"], answer: "What kind of books do you read?"}
@@ -217,13 +291,15 @@ sections:
             - {words: ["finish", "time", "work", "does", "she", "what"], answer: "What time does she finish work?"}
 
       - key: 1a-follow-listen
-        type: listen
-        audio: follow
-        instructions: "Послушайте два коротких разговора. Обратите внимание, как люди задают уточняющие вопросы."
+        type: dialogue
+        dialogue: follow
+        instructions: "Прочитайте два коротких разговора. Обратите внимание, как люди задают уточняющие вопросы."
+        instructions_en: "Read two short conversations. Notice how people ask follow-up questions."
 
       - key: 1a-follow-gap
         type: gap
         instructions: "Допишите уточняющий вопрос (одно-два слова в каждом пропуске)."
+        instructions_en: "Complete the follow-up question (one or two words in each gap)."
         data:
           items:
             - {text: "Do you play any sports? — Yes, volleyball. — Where ___ you ___?", answers: ["do", "play"]}
@@ -237,6 +313,7 @@ sections:
         type: speak
         category: speaking
         instructions: "Задайте каждый вопрос (одногруппнику, партнёру или себе вслух). Если ответ «Yes», задайте ещё один уточняющий вопрос."
+        instructions_en: "Ask each question (to a classmate, a partner or yourself out loud). If the answer is \"Yes\", ask one more follow-up question."
         data:
           prompts:
             - "Do you drink a lot of coffee? → How many cups…?"
@@ -263,45 +340,39 @@ sections:
 
             Самые коварные пары: **E** /iː/ и **I** /aɪ/, **G** /dʒiː/ и **J** /dʒeɪ/, **A** /eɪ/ и **R** /ɑː/.
             Двойные буквы читаются так: *double L, double S*.
+          body_en: |
+            The letters of the alphabet are grouped by the vowel sound in their name.
+            Remember each group by its key word:
 
-      - key: 1a-letters-listen
-        type: listen
-        audio: letters
-        instructions: "Послушайте группы букв и повторите их вслух."
+            | /eɪ/ **day** | /iː/ **see** | /e/ **bed** | /aɪ/ **my** | /əʊ/ **go** | /uː/ **you** | /ɑː/ **far** |
+            |---|---|---|---|---|---|---|
+            | A H J K | B C D E G P T V | F L M N S X Z | I Y | O | Q U W | R |
+
+            Letters people often mix up: **E** /iː/ and **I** /aɪ/, **G** /dʒiː/ and **J** /dʒeɪ/, **A** /eɪ/ and **R** /ɑː/.
+            For two identical letters, say *double L, double S*.
 
       - key: 1a-letter-sort
         type: choice
-        instructions: "В какой группе эта буква? Назовите её вслух (или нажмите 🔊) и выберите ключевое слово."
+        instructions: "В какой группе эта буква? Назовите её вслух и выберите ключевое слово."
+        instructions_en: "Which group is this letter in? Say it out loud and choose the key word."
         data:
           inline: true
           items:
-            - {text: "K", say: "K", options: ["day", "see", "bed"], answer: 0}
-            - {text: "G", say: "G", options: ["day", "see", "you"], answer: 1}
-            - {text: "X", say: "X", options: ["see", "bed", "my"], answer: 1}
-            - {text: "Y", say: "Y", options: ["you", "my", "day"], answer: 1}
-            - {text: "Q", say: "Q", options: ["you", "go", "see"], answer: 0}
-            - {text: "R", say: "R", options: ["day", "far", "bed"], answer: 1}
-            - {text: "J", say: "J", options: ["day", "see", "my"], answer: 0}
-            - {text: "E", say: "E", options: ["bed", "see", "my"], answer: 1}
-            - {text: "I", say: "I", options: ["see", "my", "day"], answer: 1}
-            - {text: "W", say: "W", options: ["go", "bed", "you"], answer: 2}
-
-      - key: 1a-spelling
-        type: gap
-        category: listening
-        instructions: "Нажмите 🔊 — слово продиктуют по буквам. Запишите его."
-        data:
-          items:
-            - {text: "Surname: ___", answers: ["Fenwick"], say: "F. E. N. W. I. C. K."}
-            - {text: "City: ___", answers: ["York"], say: "Y. O. R. K."}
-            - {text: "First name: ___", answers: ["Gemma"], say: "G. E. double M. A."}
-            - {text: "Street: ___ Lane", answers: ["Quayle"], say: "Q. U. A. Y. L. E."}
-            - {text: "Postcode: ___", answers: ["JR4 9HX"], say: "J. R. four. nine. H. X."}
-            - {text: "Email: ___@post.com", answers: ["ivy.rhodes"], say: "I. V. Y. dot. R. H. O. D. E. S."}
+            - {text: "K", options: ["day", "see", "bed"], answer: 0}
+            - {text: "G", options: ["day", "see", "you"], answer: 1}
+            - {text: "X", options: ["see", "bed", "my"], answer: 1}
+            - {text: "Y", options: ["you", "my", "day"], answer: 1}
+            - {text: "Q", options: ["you", "go", "see"], answer: 0}
+            - {text: "R", options: ["day", "far", "bed"], answer: 1}
+            - {text: "J", options: ["day", "see", "my"], answer: 0}
+            - {text: "E", options: ["bed", "see", "my"], answer: 1}
+            - {text: "I", options: ["see", "my", "day"], answer: 1}
+            - {text: "W", options: ["go", "bed", "you"], answer: 2}
 
       - key: 1a-spell-speak
         type: speak
         instructions: "Продиктуйте по буквам свои данные. Запишите себя и проверьте, не перепутали ли вы E / I, G / J, A / R."
+        instructions_en: "Spell your details out loud. Record yourself and check you didn't mix up E / I, G / J or A / R."
         data:
           prompts:
             - "your first name and surname"
@@ -309,12 +380,13 @@ sections:
             - "your email address"
             - "the name of your favourite singer or band"
 
-  - title: LISTENING & SPEAKING
+  - title: READING & SPEAKING
     steps:
       - key: 1a-forms-gap
         type: gap
-        audio: forms
-        instructions: "Послушайте пять разговоров и запишите информацию."
+        dialogue: forms
+        instructions: "Прочитайте пять коротких разговоров и запишите информацию."
+        instructions_en: "Read five short conversations and write down the information."
         data:
           items:
             - {text: "1 Surname: ___", answers: ["Hobbs"]}
@@ -327,9 +399,12 @@ sections:
       - key: 1a-forms-match
         type: match
         instructions: "Где происходит каждый разговор?"
+        instructions_en: "Where does each conversation take place?"
         data:
           left_title: Разговор
+          left_title_en: "Conversation"
           right_title: Ситуация
+          right_title_en: "Situation"
           pairs:
             - ["1", "joining a gym"]
             - ["2", "booking a dentist appointment"]
@@ -340,11 +415,79 @@ sections:
       - key: 1a-form-roleplay
         type: speak
         instructions: "Ролевая игра: вы записываетесь в спортзал. Сыграйте обе роли (или с партнёром) и запишите себя."
+        instructions_en: "Role-play: you are joining a gym. Play both roles (or work with a partner) and record yourself."
         data:
           roles:
             A: "Администратор. Узнайте имя и фамилию (попросите продиктовать по буквам), адрес, телефон и e-mail."
+            A_en: "Receptionist. Ask for the first name and surname (ask them to spell it), address, phone number and email."
             B: "Посетитель. Отвечайте, диктуйте по буквам. В конце спросите, во сколько открывается зал."
+            B_en: "Visitor. Answer and spell your details. At the end, ask what time the gym opens."
           phrases: ["Can you spell that, please?", "What's your phone number?", "Sorry, was that M or N?", "What time do you open?"]
+
+  - title: LISTENING
+    subtitle: "The interview"
+    steps:
+      - key: 1a-voa-predict
+        type: speak
+        category: speaking
+        instructions: "Вы посмотрите сценку о собеседовании на работу. Сначала ответьте вслух: какие вопросы обычно задают на собеседовании? Какой вопрос самый трудный?"
+        instructions_en: "You are going to watch a scene about a job interview. First, answer out loud: what questions do people usually ask at a job interview? Which question is the most difficult?"
+        data:
+          prompts:
+            - "What do interviewers usually ask?"
+            - "Which question is the hardest to answer? Why?"
+          phrases: ["What do you do?", "Why do you want this job?", "Are you a team player?", "What are you good at?"]
+
+      - key: 1a-voa-gist
+        type: choice
+        media: voa-l2-02
+        instructions: "Посмотрите видео один раз. Выберите правильный ответ."
+        instructions_en: "Watch the video once. Choose the correct answer."
+        data:
+          items:
+            - {text: "What is Anna's new job at The Studio?", options: ["to report traffic from a helicopter", "to host a talk show with a partner", "to write a book"], answer: 1}
+            - {text: "What kind of partner does Ms. Weaver want for Anna?", options: ["someone very different from her", "someone very similar to her", "someone with a lot of experience"], answer: 0}
+            - {text: "Who does Anna choose?", options: ["Mimi", "Pete", "Ms. Weaver"], answer: 1}
+            - {text: "Does Pete get the job?", options: ["Yes, he does.", "No, he doesn't.", "We don't know."], answer: 0}
+
+      - key: 1a-voa-detail
+        type: choice
+        media: voa-l2-02
+        instructions: "Посмотрите видео ещё раз. Выберите правильный ответ."
+        instructions_en: "Watch the video again. Choose the correct answer."
+        data:
+          items:
+            - {text: "Why doesn't Pete have much time?", options: ["He's busy looking for work.", "He's writing a book.", "He's going to a meeting."], answer: 0}
+            - {text: "When is Pete's interview?", options: ["today at 10 am", "tomorrow at 10 am", "tomorrow at 2 pm"], answer: 1}
+            - {text: "What is Ms. Weaver's first question?", options: ["Where are you from?", "Are you a people person?", "Can you write?"], answer: 1}
+            - {text: "What work is Pete most proud of?", options: ["a talk show", "a crossword puzzle", "a book he wrote alone in a cabin"], answer: 2}
+            - {text: "How does Ms. Weaver describe Pete?", options: ["cheerful and friendly", "grumpy and not good with people", "shy but clever"], answer: 1}
+
+      - key: 1a-voa-words
+        type: gap
+        instructions: "Слова из видео. Вставьте подходящее слово или выражение."
+        instructions_en: "Words from the video. Complete with the correct word or phrase."
+        data:
+          bank: ["people person", "team player", "cheerful", "grumpy", "team up", "job offer"]
+          items:
+            - {text: "She loves meeting new people and talking to them — she's a real ___.", answers: ["people person"]}
+            - {text: "He works well with others and always helps his colleagues. He's a good ___.", answers: ["team player"]}
+            - {text: "Why are you so ___ today? Did you sleep badly?", answers: ["grumpy"]}
+            - {text: "My sister is always smiling and happy — she's very ___.", answers: ["cheerful"]}
+            - {text: "Let's ___ and do the project together.", answers: ["team up"]}
+            - {text: "I got a ___ from a bank! They want me to start in May.", answers: ["job offer"]}
+
+      - key: 1a-voa-speak
+        type: speak
+        instructions: "Ролевая игра: вы берёте интервью у кандидата в напарники для своего шоу. Задайте 6 вопросов (be, can, do / does, did) и ответьте на них сами за кандидата. Запишите себя."
+        instructions_en: "Role-play: you are interviewing someone to be your partner on a show. Ask 6 questions (with be, can, do / does and did) and answer them yourself as the candidate. Record yourself."
+        data:
+          prompts:
+            - "Are you a people person?"
+            - "What are you good at?"
+            - "Can you work at weekends?"
+            - "What did you do in your last job?"
+          phrases: ["Tell me about…", "What do you mean?", "That sounds great.", "Thanks for coming in."]
 
 homework:
   - title: VOCABULARY
@@ -352,6 +495,7 @@ homework:
       - key: 1a-hw-match
         type: match
         instructions: "Соедините глагол с продолжением."
+        instructions_en: "Match the verbs with the endings."
         data:
           pairs:
             - ["play", "the piano"]
@@ -367,6 +511,7 @@ homework:
       - key: 1a-hw-conv
         type: gap
         instructions: "Вставьте одно пропущенное слово."
+        instructions_en: "Complete with one missing word."
         data:
           items:
             - {text: "A: What time do you usually ___ to bed? B: At about eleven.", answers: ["go"]}
@@ -381,6 +526,7 @@ homework:
       - key: 1a-hw-circle
         type: choice
         instructions: "Выберите правильный вариант."
+        instructions_en: "Choose the correct option."
         data:
           items:
             - {options: ["What does your mum do?", "What your mum does?"], answer: 0}
@@ -393,6 +539,7 @@ homework:
       - key: 1a-hw-order
         type: order
         instructions: "Соберите вопрос."
+        instructions_en: "Make the question."
         data:
           items:
             - {words: ["you", "often", "how", "cinema", "go", "do", "the", "to"], answer: "How often do you go to the cinema?"}
@@ -421,12 +568,13 @@ homework:
 
             My advice? Find a partner, meet regularly, and don't worry about mistakes.
           glossary:
-            - {w: "language exchange", d: "встречи, на которых двое учат друг друга своим языкам"}
-            - {w: "regularly", d: "регулярно"}
+            - {w: "language exchange", d: "встречи, на которых двое учат друг друга своим языкам", d_en: "meetings where two people teach each other their languages"}
+            - {w: "regularly", d: "регулярно", d_en: "often, at fixed times"}
 
       - key: 1a-hw-text-q
         type: choice
         instructions: "Выберите правильный ответ."
+        instructions_en: "Choose the correct answer."
         data:
           items:
             - {text: "How often do they meet?", options: ["every day", "once a week", "once a month"], answer: 1}
@@ -441,8 +589,14 @@ homework:
         type: write
         data:
           prompt: "К вам в группу пришёл новый ученик. Напишите 8 вопросов, которые вы ему зададите: минимум два с be, один с can, два в Past Simple и два уточняющих вопроса."
+          prompt_en: "A new student has joined your class. Write 8 questions to ask them: at least two with be, one with can, two in the past simple and two follow-up questions."
           min_words: 40
           checklist:
             - "в каждом вопросе есть вспомогательный глагол (или be / can)"
             - "после does / did — начальная форма глагола"
             - "предлоги — в конце вопроса (Who do you live with?)"
+          checklist_en:
+            - "every question has an auxiliary verb (or be / can)"
+            - "after does / did, the verb is in the base form"
+            - "prepositions go at the end of the question (Who do you live with?)"
+

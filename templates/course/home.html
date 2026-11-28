@@ -1,7 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Курс{% endblock %}
+{% block title %}{{ ui.course }}{% endblock %}
 {% block content %}
-<div class="page-head"><h1>Курс английского</h1></div>
+<div class="page-head"><h1>{{ ui.course_title }}</h1>
+  <a class="lang-switch" href="{{ switch_url }}" title="{{ ui.lang_switch_title }}">{% if lang == "ru" %}EN{% else %}RU{% endif %} · {{ ui.lang_switch }}</a></div>
 
 {% for l in levels %}
 <section class="level">
@@ -9,18 +10,18 @@
     <h2>{{ l.level.title }}{% if l.level.cefr %} <span class="cefr">{{ l.level.cefr }}</span>{% endif %}</h2>
     {% if l.level.series %}<span class="muted">{{ l.level.series }}</span>{% endif %}
   </div>
-  {% if l.level.description %}<p class="muted">{{ l.level.description }}</p>{% endif %}
+  {% if l.description %}<p class="muted">{{ l.description }}</p>{% endif %}
   <ul class="units">
     {% for u in l.units %}
     <li class="card unit-card">
       <a class="unit-title" href="{% url 'course:unit' l.level.slug u.unit.number %}">
         <span class="unit-no">Unit {{ u.unit.number }}</span> {{ u.unit.title }}
       </a>
-      <span class="progress" title="Выполнено {{ u.progress }}%"><span style="width: {{ u.progress }}%"></span></span>
+      <span class="progress" title="{{ ui.done_pct }} {{ u.progress }}%"><span style="width: {{ u.progress }}%"></span></span>
       <ol class="lesson-list">
         {% for c in u.lessons %}
         <li><a href="{% url 'course:lesson' l.level.slug u.unit.number c.lesson.slug %}"><b>{{ c.lesson.code }}</b> {{ c.lesson.title }}</a>
-          <span class="muted small">{{ c.class_progress }}% · ДЗ {{ c.homework_progress }}%</span></li>
+          <span class="muted small">{{ c.class_progress }}% · {{ ui.hw_short }} {{ c.homework_progress }}%</span></li>
         {% endfor %}
       </ol>
     </li>
@@ -29,8 +30,8 @@
 </section>
 {% empty %}
 <div class="empty card">
-  <h2>Курс ещё не загружен</h2>
-  <p>Администратор загружает уровень командой:</p>
+  <h2>{{ ui.not_loaded }}</h2>
+  <p>{{ ui.not_loaded_hint }}</p>
   <pre class="cmd">manage.py import_course content/preintermediate/course.yaml --source source/preintermediate</pre>
 </div>
 {% endfor %}

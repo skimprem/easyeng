@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Unit {{ unit.number }}{% endblock %}
 {% block content %}
-<nav class="crumbs"><a href="{% url 'course:home' %}">Курс</a> › {{ level.title }}</nav>
+<div class="crumbs-row">
+  <nav class="crumbs"><a href="{% url 'course:home' %}">{{ ui.course }}</a> › {{ level.title }}</nav>
+  <a class="lang-switch" href="{{ switch_url }}" title="{{ ui.lang_switch_title }}">{% if lang == "ru" %}EN{% else %}RU{% endif %} · {{ ui.lang_switch }}</a>
+</div>
 <div class="page-head">
   <h1>Unit {{ unit.number }}{% if unit.title %}: {{ unit.title }}{% endif %}</h1>
-  <span class="muted">выполнено {{ progress }}%</span>
+  <span class="muted">{{ ui.done_pct }} {{ progress }}%</span>
 </div>
-{% if unit.description %}<p>{{ unit.description }}</p>{% endif %}
+{% if description %}<p>{{ description }}</p>{% endif %}
 
 <ul class="lesson-cards">
   {% for c in lessons %}
@@ -21,9 +24,9 @@
       {% if l.pronunciation %}<span class="gvp gvp-pronunciation">P</span> {{ l.pronunciation }}{% endif %}
     </div>
     <div class="lesson-parts">
-      <a href="{% url 'course:lesson' level.slug unit.number l.slug %}">В классе
+      <a href="{% url 'course:lesson' level.slug unit.number l.slug %}">{{ parts.class }}
         <span class="progress"><span style="width: {{ c.class_progress }}%"></span></span></a>
-      <a href="{% url 'course:lesson' level.slug unit.number l.slug %}?part=homework">Домашнее задание
+      <a href="{% url 'course:lesson' level.slug unit.number l.slug %}?part=homework">{{ parts.homework }}
         <span class="progress"><span style="width: {{ c.homework_progress }}%"></span></span></a>
     </div>
   </li>

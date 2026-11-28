@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="ru">
+<html lang="{{ site_lang|default:'ru' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,26 +19,26 @@
     <a class="brand" href="{% url 'library:list' %}">Easy<span>Eng</span></a>
     {% if user.is_authenticated %}
     <nav class="nav">
-      <a href="{% url 'course:home' %}">Курс</a>
-      <a href="{% url 'library:list' %}">Библиотека</a>
+      <a href="{% url 'course:home' %}">{{ nav.course }}</a>
+      <a href="{% url 'library:list' %}">{{ nav.library }}</a>
       <details class="menu">
-        <summary>Добавить</summary>
+        <summary>{{ nav.add }}</summary>
         <div class="menu-body">
-          <a href="{% url 'library:upload' %}">Загрузить файл</a>
-          <a href="{% url 'library:gutenberg' %}">Из Project Gutenberg</a>
-          <a href="{% url 'library:create' %}">Написать / вставить текст</a>
+          <a href="{% url 'library:upload' %}">{{ nav.upload }}</a>
+          <a href="{% url 'library:gutenberg' %}">{{ nav.gutenberg }}</a>
+          <a href="{% url 'library:create' %}">{{ nav.create }}</a>
         </div>
       </details>
-      <a href="{% url 'vocab:list' %}">Словарик{% if vocab_due %} <span class="badge" title="Пора повторить">{{ vocab_due }}</span>{% endif %}</a>
-      <a href="{% url 'library:inbox' %}">Входящие{% if inbox_count %} <span class="badge">{{ inbox_count }}</span>{% endif %}</a>
-      <a href="{% url 'dictionary:list' %}">Словари</a>
+      <a href="{% url 'vocab:list' %}">{{ nav.vocab }}{% if vocab_due %} <span class="badge" title="{{ nav.due }}">{{ vocab_due }}</span>{% endif %}</a>
+      <a href="{% url 'library:inbox' %}">{{ nav.inbox }}{% if inbox_count %} <span class="badge">{{ inbox_count }}</span>{% endif %}</a>
+      <a href="{% url 'dictionary:list' %}">{{ nav.dictionaries }}</a>
       <details class="menu menu-right">
         <summary>{{ user.username }}</summary>
         <div class="menu-body">
-          <a href="{% url 'accounts:settings' %}">Настройки</a>
-          <button type="button" class="linklike" data-theme-cycle>Тема оформления</button>
-          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
-          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linklike">Выйти</button></form>
+          <a href="{% url 'accounts:settings' %}">{{ nav.settings }}</a>
+          <button type="button" class="linklike" data-theme-cycle>{{ nav.theme }}</button>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{{ nav.admin }}</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linklike">{{ nav.logout }}</button></form>
         </div>
       </details>
     </nav>

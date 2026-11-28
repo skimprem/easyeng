@@ -5,6 +5,9 @@ title: "Review and check"
 goals:
   - повторить грамматику, лексику и произношение юнита 1
   - понимать короткие ответы разных людей в живой речи
+goals_en:
+  - "review the grammar, vocabulary and pronunciation of Unit 1"
+  - "understand short answers from different people speaking naturally"
 can_do:
   - use questions, the present simple and the present continuous correctly
   - describe people, clothes and where things are
@@ -15,7 +18,6 @@ teacher_tips: |
 scripts:
   street:
     title: "On the street"
-    voices: {Reporter: f, Dan: m, Elif: f, Marco: m, Grace: f}
     lines:
       - [Reporter, "Excuse me, can I ask you a few questions? What do you do, and what are you doing today?"]
       - [Dan, "I'm a bus driver. Today's my day off, so I'm buying a present for my wife. It's her birthday tomorrow."]
@@ -32,6 +34,7 @@ sections:
       - key: r1-quiz
         type: choice
         instructions: "Выберите правильный вариант."
+        instructions_en: "Choose the correct option."
         data:
           items:
             - {text: "Where ___ your parents live?", options: ["do", "does", "are"], answer: 0}
@@ -48,6 +51,7 @@ sections:
       - key: r1-vocab
         type: choice
         instructions: "Выберите правильное слово."
+        instructions_en: "Choose the correct word."
         data:
           items:
             - {text: "He doesn't have any hair. He's ___.", options: ["bald", "blonde", "slim"], answer: 0}
@@ -62,6 +66,7 @@ sections:
       - key: r1-pron
         type: choice
         instructions: "Какое слово звучит иначе?"
+        instructions_en: "Which word sounds different?"
         data:
           items:
             - {text: "Letters: which letter has a different vowel sound?", options: ["A", "J", "E"], answer: 2}
@@ -69,13 +74,14 @@ sections:
             - {text: "Which word has /ɜː/?", options: ["sweater", "shirt", "jacket"], answer: 1}
             - {text: "Which -es is a separate syllable /ɪz/?", options: ["goes", "watches", "likes"], answer: 1}
 
-  - title: CAN YOU UNDERSTAND THESE PEOPLE?
+  - title: READING
     category: listening
     steps:
       - key: r1-street
         type: choice
-        audio: street
-        instructions: "Послушайте четыре коротких интервью на улице и выберите правильный ответ."
+        dialogue: street
+        instructions: "Прочитайте четыре коротких интервью на улице и выберите правильный ответ."
+        instructions_en: "Read four short street interviews and choose the correct answer."
         data:
           items:
             - {text: "Dan is buying a present because…", options: ["it's his wife's birthday tomorrow", "he's a bus driver", "it's his day off"], answer: 0}
@@ -87,8 +93,10 @@ sections:
         type: speak
         category: speaking
         instructions: "Ответьте на вопросы репортёра сами. Запишите себя и сравните с интервью."
+        instructions_en: "Answer the reporter's questions yourself. Record yourself and compare with the interviews."
         data:
           prompts:
             - "What do you do, and what are you doing today?"
             - "How would you describe your best friend?"
             - "What do you usually wear at the weekend?"
+

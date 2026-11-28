@@ -44,7 +44,22 @@ def load_manifest(path):
     return manifest
 
 
-def _check_activity(where, spec, scripts):
+MEDIA_KINDS = {"video", "audio"}
+
+
+def _check_media(code, media):
+    for key, m in media.items():
+        where = f"{code}: запись {key}"
+        if m.get("kind") not in MEDIA_KINDS:
+            raise ImproperManifest(f"{where}: kind должен быть video или audio")
+        if not str(m.get("url", "")).startswith("https://"):
+            raise ImproperManifest(f"{where}: нужен url (https)")
+        for field in ("source", "source_url", "license"):
+            if not m.get(field):
+                raise ImproperManifest(f"{where}: укажите {field} — источник и лицензию записи")
+
+
+def _check_activity(where, spec, scripts, media):
     for key in ("key", "type"):
         if not spec.get(key):
             raise ImproperManifest(f"{where}: у шага нет поля {key}: {spec}")
@@ -53,10 +68,14 @@ def _check_activity(where, spec, scripts):
         raise ImproperManifest(f"{where}: неизвестный тип {spec['type']}")
     if spec.get("category") and spec["category"] not in dict(Activity.CATEGORY_CHOICES):
         raise ImproperManifest(f"{where}: неизвестная категория {spec['category']}")
-    if spec.get("audio") and spec["audio"] not in scripts:
-        raise ImproperManifest(f"{where}: нет сценария аудио {spec['audio']}")
-    if spec["type"] == "listen" and not spec.get("audio"):
-        raise ImproperManifest(f"{where}: у шага listen нет audio")
+    if spec.get("dialogue") and spec["dialogue"] not in scripts:
+        raise ImproperManifest(f"{where}: нет диалога {spec['dialogue']}")
+    if spec["type"] == "dialogue" and not spec.get("dialogue"):
+        raise ImproperManifest(f"{where}: у шага dialogue нет поля dialogue")
+    if spec.get("media") and spec["media"] not in media:
+        raise ImproperManifest(f"{where}: нет записи {spec['media']}")
+    if spec["type"] == "watch" and not spec.get("media"):
+        raise ImproperManifest(f"{where}: у шага watch нет поля media")
     data = spec.get("data", {})
     if spec["type"] == "gap":
         for item in data["items"]:
@@ -92,17 +111,20 @@ def import_course(manifest_path):
     level, _ = Level.objects.update_or_create(
         slug=lv["slug"],
         defaults={"title": lv["title"], "cefr": lv.get("cefr", ""), "description": lv.get("description", ""),
+                  "description_en": lv.get("description_en", ""),
                   "order": lv.get("order", 0)},
     )
-
     for u in manifest.get("units", []):
         unit, _ = Unit.objects.update_or_create(
             level=level, number=u["number"],
-            defaults={"title": u.get("title", ""), "description": u.get("description", "")},
+            defaults={"title": u.get("title", ""), "description": u.get("description", ""),
+                      "description_en": u.get("description_en", "")},
         )
         seen_lessons = []
         for order, ls in enumerate(u.get("lessons", [])):
             scripts = ls.get("scripts", {})
+            media = ls.get("media", {})
+            _check_media(ls["code"], media)
             for key, script in scripts.items():
                 if not script.get("lines"):
                     raise ImproperManifest(f"{ls['code']}: пустой сценарий {key}")
@@ -112,12 +134,14 @@ def import_course(manifest_path):
                     "code": ls["code"], "title": ls["title"], "kind": ls.get("kind", Lesson.LESSON),
                     "grammar": ls.get("grammar", ""), "vocabulary": ls.get("vocabulary", ""),
                     "pronunciation": ls.get("pronunciation", ""), "goals": ls.get("goals", []),
+                    "goals_en": ls.get("goals_en", []),
                     "can_do": ls.get("can_do", []), "teacher_tips": ls.get("teacher_tips", ""),
-                    "scripts": scripts, "order": order,
+                    "scripts": scripts, "media": media, "tg_pages": str(ls.get("tg_pages", "")), "order": order,
                 },
             )
             seen_lessons.append(lesson.pk)
             report.lessons += 1
+
 
             # Разделы пересоздаются; шаги — обновляются по ключу, чтобы не терять прогресс
             old_sections = list(lesson.sections.values_list("pk", flat=True))
@@ -130,12 +154,13 @@ def import_course(manifest_path):
                         report.warnings.append(f"{ls['code']}: нет картинки static/{image}")
                     section = Section.objects.create(
                         lesson=lesson, part=part, number=sp.get("number", s_order + 1), title=sp["title"],
-                        subtitle=sp.get("subtitle", ""), image=image, image_alt=sp.get("image_alt", ""), order=s_order,
+                        subtitle=sp.get("subtitle", ""), image=image, image_alt=sp.get("image_alt", ""),
+                        image_alt_en=sp.get("image_alt_en", ""), order=s_order,
                     )
                     report.sections += 1
                     letters = iter(string.ascii_lowercase)
                     for step in sp.get("steps", []):
-                        _check_activity(f"{ls['code']} {sp['title']}", step, scripts)
+                        _check_activity(f"{ls['code']} {sp['title']}", step, scripts, media)
                         activity, _ = Activity.objects.update_or_create(
                             lesson=lesson, key=step["key"],
                             defaults={
@@ -143,7 +168,8 @@ def import_course(manifest_path):
                                 "letter": "" if step["type"] == "rule" else next(letters),
                                 "category": _category(sp, step), "type": step["type"],
                                 "title": step.get("title", ""), "instructions": step.get("instructions", ""),
-                                "data": step.get("data", {}), "audio": step.get("audio", ""), "order": a_order,
+                                "title_en": step.get("title_en", ""), "instructions_en": step.get("instructions_en", ""),
+                                "data": step.get("data", {}), "dialogue": step.get("dialogue", ""), "media": step.get("media", ""), "order": a_order,
                             },
                         )
                         a_order += 1

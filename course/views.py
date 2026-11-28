@@ -9,7 +9,16 @@ from library.markdown import render_markdown
 from vocab.models import Card
 
 from .grading import grade, public_data
+from .i18n import PARTS, UI, get_lang, localize, pick
 from .models import Activity, Lesson, Level, Result, Section, Unit
+
+
+def _ctx(request, **extra):
+    """Общий контекст страниц курса: язык, надписи интерфейса, ссылка на переключение."""
+    lang = get_lang(request)
+    query = request.GET.copy()
+    query["lang"] = "en" if lang == "ru" else "ru"
+    return {"lang": lang, "ui": UI[lang], "switch_url": "?" + query.urlencode(), **extra}
 
 
 def _results(user, activities):
@@ -41,14 +50,17 @@ def _lesson_cards(user, lessons):
 
 @login_required
 def home(request):
+    ctx = _ctx(request)
     levels = []
     for level in Level.objects.prefetch_related("units"):
         units = []
         for unit in level.units.all():
             cards, progress = _lesson_cards(request.user, unit.lessons.all())
-            units.append({"unit": unit, "lessons": cards, "progress": progress})
-        levels.append({"level": level, "units": units})
-    return render(request, "course/home.html", {"levels": levels})
+            units.append({"unit": unit, "lessons": cards, "progress": progress,
+                          "description": pick(unit.description, unit.description_en, ctx["lang"])})
+        levels.append({"level": level, "units": units,
+                       "description": pick(level.description, level.description_en, ctx["lang"])})
+    return render(request, "course/home.html", {**ctx, "levels": levels})
 
 
 def _unit(level_slug, number):
@@ -58,11 +70,19 @@ def _unit(level_slug, number):
 @login_required
 def unit_detail(request, level, unit):
     unit = _unit(level, unit)
+    ctx = _ctx(request)
     cards, progress = _lesson_cards(request.user, unit.lessons.all())
-    return render(request, "course/unit.html", {"unit": unit, "level": unit.level, "lessons": cards, "progress": progress})
+    return render(request, "course/unit.html", {
+        **ctx, "unit": unit, "level": unit.level, "lessons": cards, "progress": progress,
+        "parts": PARTS[ctx["lang"]], "description": pick(unit.description, unit.description_en, ctx["lang"]),
+    })
 
 
-def _render_step(a, result, user):
+def _render_step(a, result, user, scripts, media, lang):
+    # Язык: подставляем английские пары полей (в памяти, без сохранения)
+    a.data = localize(a.data, lang)
+    a.instructions = pick(a.instructions, a.instructions_en, lang)
+    a.title = pick(a.title, a.title_en, lang)
     if a.type in ("rule", "text"):
         data = {**a.data, "html": render_markdown(a.data.get("body", ""))}
     else:
@@ -72,7 +92,10 @@ def _render_step(a, result, user):
         "data": data,
         "result": result,
         "saved": result.answers if result else {},  # в шаблоне — через json_script
-        "in_vocab": _in_vocab_count(user, a) if a.type == "words" else 0,
+        "in_vocab": (n := _in_vocab_count(user, a) if a.type == "words" else 0),
+        "in_vocab_text": UI[lang]["in_vocab"].format(n=n, total=len(a.data.get("words", []))) if n else "",
+        "dialogue": localize(scripts.get(a.dialogue), lang) if a.dialogue else None,
+        "media": localize(media.get(a.media), lang) if a.media else None,
     }
 
 
@@ -80,6 +103,8 @@ def _render_step(a, result, user):
 def lesson_detail(request, level, unit, lesson):
     unit = _unit(level, unit)
     lesson = get_object_or_404(Lesson, unit=unit, slug=lesson)
+    ctx = _ctx(request)
+    lang = ctx["lang"]
     part = request.GET.get("part", Section.CLASS)
     if part not in dict(Section.PART_CHOICES):
         part = Section.CLASS
@@ -87,18 +112,28 @@ def lesson_detail(request, level, unit, lesson):
     all_activities = list(lesson.activities.select_related("section"))
     results = _results(request.user, all_activities)
     sections = []
+    shown_media = set()  # запись показывается плеером один раз — дальше шаги ссылаются на неё
     for section in lesson.sections.filter(part=part):
-        steps = [_render_step(a, results.get(a.pk), request.user) for a in all_activities if a.section_id == section.pk]
+        steps = []
+        for a in (x for x in all_activities if x.section_id == section.pk):
+            step = _render_step(a, results.get(a.pk), request.user, lesson.scripts, lesson.media, lang)
+            if a.media:
+                step["media_repeat"] = a.media in shown_media
+                shown_media.add(a.media)
+            steps.append(step)
+        section.image_alt = pick(section.image_alt, section.image_alt_en, lang)
         sections.append({"s": section, "steps": steps})
 
     siblings = list(unit.lessons.all())
     idx = next(i for i, l in enumerate(siblings) if l.pk == lesson.pk)
     return render(request, "course/lesson.html", {
+        **ctx,
+        "goals": pick(lesson.goals, lesson.goals_en, lang),
         "level": unit.level,
         "unit": unit,
         "lesson": lesson,
         "part": part,
-        "parts": Section.PART_CHOICES,
+        "parts": list(PARTS[lang].items()),
         "sections": sections,
         "prev": siblings[idx - 1] if idx > 0 else None,
         "next": siblings[idx + 1] if idx + 1 < len(siblings) else None,
@@ -155,3 +190,4 @@ def add_words(request, pk):
         )
         added += 1
     return JsonResponse({"added": added, "total": _in_vocab_count(request.user, activity)})
+

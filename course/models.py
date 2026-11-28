@@ -1,9 +1,7 @@
 """Курс: уровень → юнит → урок → разделы → шаги (упражнения).
 
-Методика (порядок разделов, приёмы) повторяет серию учебников, по которой построен курс,
-но все тексты, диалоги, упражнения и иллюстрации — собственные. Материалы издательства
-платформа не хранит и не показывает. Контент описывается в content/<уровень>/course.yaml
-и загружается командой import_course.
+Весь контент собственный: content/<уровень>/course.yaml, загрузка — import_course.
+Материалы издательств сервис не хранит и не показывает.
 """
 from django.conf import settings
 from django.db import models
@@ -14,6 +12,7 @@ class Level(models.Model):
     title = models.CharField("Название", max_length=100)
     cefr = models.CharField("Уровень CEFR", max_length=10, blank=True)
     description = models.TextField("Описание", blank=True)
+    description_en = models.TextField("Описание (англ.)", blank=True)
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -28,6 +27,7 @@ class Unit(models.Model):
     number = models.PositiveSmallIntegerField("Номер")
     title = models.CharField("Название", max_length=200, blank=True)
     description = models.TextField("Описание", blank=True)
+    description_en = models.TextField("Описание (англ.)", blank=True)
 
     class Meta:
         ordering = ["number"]
@@ -50,11 +50,16 @@ class Lesson(models.Model):
     vocabulary = models.CharField("Лексика", max_length=200, blank=True)
     pronunciation = models.CharField("Произношение", max_length=200, blank=True)
     goals = models.JSONField("Цели урока", default=list, blank=True)
+    goals_en = models.JSONField("Цели урока (англ.)", default=list, blank=True)
     can_do = models.JSONField("Can you…? — самооценка в конце", default=list, blank=True)
-    teacher_tips = models.TextField("Подсказки учителю", blank=True)
-    # Сценарии аудирования: {"ключ": {"title": "...", "voices": {"A": "f"}, "lines": [["A", "текст"], ...]}}
-    # Озвучиваются синтезом речи в браузере.
+    teacher_tips = models.TextField("Методические заметки (не показываются)", blank=True)
+    # Собственные диалоги урока: {"ключ": {"title": "...", "lines": [["A", "реплика"], ...]}}
     scripts = models.JSONField(default=dict, blank=True)
+    # Записи из открытых источников (живая речь): {"ключ": {"kind": "video"|"audio", "url": "...",
+    # "title": "...", "source": "VOA Learning English", "source_url": "...", "license": "...",
+    # "transcript": [["Anna", "реплика"], ...]?}}
+    media = models.JSONField(default=dict, blank=True)
+    tg_pages = models.CharField("Методический ориентир (страницы)", max_length=20, blank=True)  # для автора, не показывается
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -78,6 +83,7 @@ class Section(models.Model):
     subtitle = models.CharField(max_length=200, blank=True)
     image = models.CharField(max_length=200, blank=True)  # путь в static: иллюстрация раздела
     image_alt = models.CharField(max_length=300, blank=True)
+    image_alt_en = models.CharField(max_length=300, blank=True)
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -110,7 +116,8 @@ class Activity(models.Model):
         ("match", "Сопоставить"),
         ("words", "Список слов"),
         ("text", "Текст для чтения"),
-        ("listen", "Прослушать"),
+        ("dialogue", "Диалог для чтения"),
+        ("watch", "Посмотреть / послушать запись"),
         ("speak", "Говорение"),
         ("write", "Письмо"),
         ("rule", "Правило / подсказка"),
@@ -125,8 +132,11 @@ class Activity(models.Model):
     type = models.CharField(max_length=10, choices=TYPE_CHOICES)
     title = models.CharField("Заголовок", max_length=200, blank=True)  # для рамок-подсказок и текстов
     instructions = models.TextField("Задание", blank=True)
+    instructions_en = models.TextField("Задание (англ.)", blank=True)
+    title_en = models.CharField("Заголовок (англ.)", max_length=200, blank=True)
     data = models.JSONField(default=dict, blank=True)
-    audio = models.CharField("Сценарий аудио", max_length=40, blank=True)  # ключ в lesson.scripts
+    dialogue = models.CharField("Диалог", max_length=40, blank=True)  # ключ в lesson.scripts — текст диалога
+    media = models.CharField("Запись", max_length=40, blank=True)  # ключ в lesson.media — плеер над заданием
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

@@ -70,7 +70,7 @@ class ImportTests(CourseTestBase):
         self.assertEqual(list(Lesson.objects.values_list("code", flat=True)), ["1A", "1B", "1C", "PE1", "R1"])
         lesson = Lesson.objects.get(code="1A")
         titles = list(lesson.sections.filter(part=Section.CLASS).values_list("title", flat=True))
-        self.assertEqual(titles, ["VOCABULARY & SPEAKING", "GRAMMAR", "PRONUNCIATION", "LISTENING & SPEAKING"])
+        self.assertEqual(titles, ["VOCABULARY & SPEAKING", "GRAMMAR", "PRONUNCIATION", "READING & SPEAKING", "LISTENING"])
         self.assertTrue(lesson.sections.filter(part=Section.HOMEWORK).exists())
 
     def test_letters_and_categories(self):
@@ -80,9 +80,13 @@ class ImportTests(CourseTestBase):
         self.assertEqual(steps[0].category, "vocabulary")  # из заголовка раздела
         self.assertEqual(Activity.objects.get(key="1a-tip-follow").letter, "")
 
-    def test_every_audio_step_has_script(self):
-        for a in Activity.objects.exclude(audio="").select_related("lesson"):
-            self.assertIn(a.audio, a.lesson.scripts, a.key)
+    def test_every_dialogue_step_has_script(self):
+        for a in Activity.objects.exclude(dialogue="").select_related("lesson"):
+            self.assertIn(a.dialogue, a.lesson.scripts, a.key)
+
+    def test_no_speech_synthesis_left(self):
+        for a in Activity.objects.all():
+            self.assertNotIn('"say"', json.dumps(a.data), a.key)
 
     def test_reimport_keeps_progress(self):
         a = Activity.objects.get(key="1a-aux-gap")
@@ -109,23 +113,26 @@ class ViewTests(CourseTestBase):
     def test_pages_render(self):
         self.assertContains(self.client.get(reverse("course:home")), "Pre-intermediate")
         self.assertContains(self.client.get(reverse("course:unit", args=[self.level.slug, 1])), "Friends wanted")
-        resp = self.client.get(self.lesson_url())
+        resp = self.client.get(self.lesson_url(part="class"))
         self.assertContains(resp, "VOCABULARY &amp; SPEAKING")
-        self.assertContains(resp, "lesson-scripts")
         self.assertNotContains(resp, "My language exchange")  # домашнее — на своей вкладке
         self.assertContains(self.client.get(self.lesson_url(part="homework")), "My language exchange")
         for slug in ("1b", "1c", "pe1", "review"):
             self.assertEqual(self.client.get(self.lesson_url(slug)).status_code, 200)
 
     def test_answers_not_leaked(self):
-        resp = self.client.get(self.lesson_url())
+        resp = self.client.get(self.lesson_url(part="class"))
         self.assertNotContains(resp, '"answers"')
         self.assertNotContains(resp, "Who do you work with?")  # ответ упражнения order
 
-    def test_teacher_tips_only_for_staff(self):
-        self.assertNotContains(self.client.get(self.lesson_url()), "Для учителя")
+    def test_no_teacher_block(self):
         self.client.force_login(self.staff)
-        self.assertContains(self.client.get(self.lesson_url()), "Для учителя")
+        self.assertNotContains(self.client.get(self.lesson_url()), "Для учителя")
+
+    def test_dialogue_rendered_as_text(self):
+        resp = self.client.get(self.lesson_url(part="class"))
+        self.assertContains(resp, "Welcome to Fit Zone")
+        self.assertNotContains(resp, "speechSynthesis")
 
     def test_check_saves_best_result(self):
         a = Activity.objects.get(key="1a-correct-question")
@@ -149,7 +156,7 @@ class ViewTests(CourseTestBase):
         lesson = Lesson.objects.get(code="1A")
         for a in lesson.activities.filter(section__part=Section.CLASS).exclude(type="rule"):
             Result.objects.create(user=self.user, activity=a, completed=True)
-        resp = self.client.get(self.lesson_url())
+        resp = self.client.get(self.lesson_url(part="class"))
         self.assertEqual(resp.context["class_progress"], 100)
 
     def test_add_words_to_vocab(self):
@@ -163,3 +170,93 @@ class ViewTests(CourseTestBase):
     def test_login_required(self):
         self.client.logout()
         self.assertEqual(self.client.get(reverse("course:home")).status_code, 302)
+
+
+
+class MediaTests(CourseTestBase):
+    """Записи из открытых источников: плеер над заданием, источник и лицензия."""
+
+    def test_every_media_step_points_to_lesson_media(self):
+        steps = Activity.objects.exclude(media="").select_related("lesson")
+        self.assertTrue(steps.exists())
+        for a in steps:
+            m = a.lesson.media.get(a.media)
+            self.assertIsNotNone(m, a.key)
+            self.assertTrue(m["url"].startswith("https://"), a.key)
+            self.assertTrue(m["source"] and m["license"], a.key)
+
+    def test_player_and_credit_rendered(self):
+        resp = self.client.get(self.lesson_url("1c", part="class"))
+        self.assertContains(resp, "<video", count=None)
+        self.assertContains(resp, "voa-video.voanews.eu")
+        self.assertContains(resp, "VOA Learning English")
+        self.assertContains(resp, "Показать текст")
+
+    def test_same_media_shown_once(self):
+        resp = self.client.get(self.lesson_url("1c", part="class"))
+        html = resp.content.decode()
+        self.assertEqual(html.count("3d8d63a8-2984-4469-9737-d34b0d519506_480p.mp4"), 1)
+        self.assertContains(resp, "ещё раз")
+
+    def test_media_without_license_rejected(self):
+        from course.importer import _check_media
+
+        with self.assertRaises(ImproperManifest):
+            _check_media("X", {"v": {"kind": "video", "url": "https://example.org/a.mp4", "source": "S", "source_url": "https://e"}})
+        with self.assertRaises(ImproperManifest):
+            _check_media("X", {"v": {"kind": "video", "url": "http://insecure/a.mp4", "source": "S",
+                                     "source_url": "https://e", "license": "PD"}})
+
+
+class EnglishModeTests(CourseTestBase):
+    """Переключатель RU / EN: в английском режиме задания и интерфейс — на английском."""
+
+    CYR = __import__("re").compile(r"[А-Яа-яЁё]")
+
+    def main_text(self, resp):
+        import re
+
+        html = resp.content.decode()
+        html = html[html.index('<main'):html.index('</main>')]
+        html = re.sub(r'<table class="words">.*?</table>', "", html, flags=re.S)  # переводы слов — словарь
+        html = re.sub(r"<script.*?</script>", "", html, flags=re.S)
+        html = re.sub(r'<a class="lang-switch".*?</a>', "", html, flags=re.S)  # «Русский» — название языка
+        return re.sub(r"<[^>]+>", " ", html)
+
+    def test_switch_is_remembered(self):
+        self.client.get(self.lesson_url() + "?lang=en")
+        self.assertEqual(self.client.session["course_lang"], "en")
+        resp = self.client.get(self.lesson_url())
+        self.assertContains(resp, "Check")
+        self.assertContains(resp, "lang=ru")
+
+    def test_no_russian_in_english_mode(self):
+        self.client.get(reverse("course:home") + "?lang=en")
+        for slug in ("1a", "1b", "1c", "pe1", "review"):
+            for part in ("class", "homework"):
+                text = self.main_text(self.client.get(self.lesson_url(slug, part=part)))
+                found = self.CYR.findall(text)
+                self.assertFalse(found, f"{slug}/{part}: {text[text.find(found[0]) - 60: text.find(found[0]) + 60] if found else ''}")
+
+    def test_russian_is_default(self):
+        resp = self.client.get(self.lesson_url())
+        self.assertContains(resp, "Проверить")
+        self.assertContains(resp, "lang=en")
+
+    def test_english_rule_body(self):
+        self.client.get(self.lesson_url() + "?lang=en")
+        resp = self.client.get(self.lesson_url(part="class"))
+        self.assertContains(resp, "use the auxiliary")
+
+
+class SiteMenuLanguageTests(CourseTestBase):
+    def test_menu_follows_switch(self):
+        resp = self.client.get(reverse("course:home"))
+        self.assertContains(resp, "Библиотека")
+        self.client.get(reverse("course:home") + "?lang=en")
+        resp = self.client.get(reverse("library:list"))  # меню на любой странице сайта
+        self.assertContains(resp, ">Library<")
+        self.assertContains(resp, '<html lang="en">')
+        html = resp.content.decode()
+        header = html[html.index('<header class="topbar">'):html.index("</header>")]
+        self.assertNotRegex(header, "[А-Яа-яЁё]")

@@ -8,6 +8,10 @@ goals:
   - рассказывать, что происходит сейчас и что изображено на картинке
   - различать Present Simple и Present Continuous
   - называть одежду и объяснять, где что находится
+goals_en:
+  - "say what is happening now and what is in a picture"
+  - "choose between the present simple and the present continuous"
+  - "name clothes and say where things are"
 can_do:
   - describe what people are wearing
   - say what is happening in a picture
@@ -19,15 +23,8 @@ teacher_tips: |
   Звук /ə/ — самый частый звук английского и бывает только в безударных слогах; /ɜː/ — долгий, под ударением.
 
 scripts:
-  sounds:
-    title: "/ə/ and /ɜː/"
-    voices: {Narrator: f}
-    lines:
-      - [Narrator, "Schwa, as in teacher: jacket, sweater, trousers, banana, about, doctor."]
-      - [Narrator, "Long sound, as in shirt: skirt, first, work, learn, Thursday, purple."]
   photographer:
     title: "A street photographer"
-    voices: {Interviewer: m, Lena: f}
     lines:
       - [Interviewer, "Lena, you take photos of strangers in cafés and on the street. How did you start?"]
       - [Lena, "Ten years ago I was a waitress in a busy café. Every day I watched people — what they wore, how they sat, who they talked to. One day I brought my old camera to work, and that was it."]
@@ -39,7 +36,6 @@ scripts:
       - [Lena, "I'm making a book about cafés in five different cities. This month I'm photographing Lisbon. It's raining a lot, so I'm very happy!"]
   scene:
     title: "The café picture"
-    voices: {Guide: m}
     lines:
       - [Guide, "In this picture we're in a small café. There's a window on the left, and it's raining outside."]
       - [Guide, "There's a big plant in the corner. There's a picture on the wall, above the table."]
@@ -47,15 +43,77 @@ scripts:
       - [Guide, "A man in a red coat is standing between the table and the counter. He's looking at his phone."]
       - [Guide, "Behind the counter there's a barista. He's pouring coffee. The door is on the right, and there's a clock above the door."]
 
+# Записи из открытых источников. VOA Learning English: тексты, MP3 и видео — общественное достояние,
+# перепечатка разрешена с указанием learningenglish.voanews.com (кроме материалов AP, Reuters, AFP).
+media:
+  voa-l14:
+    kind: video
+    title: "Let's Learn English, Lesson 14: How About This?"
+    url: https://voa-video.voanews.eu/pangeavideo/2021/02/3/3d/3d8d63a8-2984-4469-9737-d34b0d519506_480p.mp4
+    source: VOA Learning English
+    source_url: https://learningenglish.voanews.com/a/lets-learn-english-lesson-14-how-about-this/3323771.html
+    license: общественное достояние
+    license_en: "public domain"
+    transcript:
+      - [Anna, "Hi, there! In Washington, D.C. people do many things in the evening. They go listen to music. They eat at a restaurant. They go to the theater."]
+      - [Anna, "Tonight I am going to the theater with my friends. But I don't know what clothes to wear. Maybe this magazine can help."]
+      - [Anna, "Her clothes are beautiful! I really want a friend like her to help me."]
+      - [Anna, "Who are you?"]
+      - [Genie, "I am Genie! You want help. I am here to help you find the right clothes."]
+      - [Anna, "Awesome! How about jeans and a t-shirt?"]
+      - [Genie, "No! Jeans and a t-shirt are too casual. How about something more formal?"]
+      - [Anna, "Sure!"]
+      - [Anna, "Wow! Genie, this dress is beautiful. But it's not the right size. It's too small."]
+      - [Genie, "Yes, it is too small. But green looks great on you."]
+      - [Anna, "Thanks."]
+      - [Genie, "Take off the green dress. Let's try a green shirt and a skirt."]
+      - [Anna, "Oh, Genie! This green shirt is too large and this orange skirt is too … orange."]
+      - [Genie, "Yes, the right size for you is medium. Let's try again."]
+      - [Anna, "Oh, I don't like this outfit."]
+      - [Genie, "No. That does not match."]
+      - [Anna, "These clothes are formal: a suit jacket, a dress shirt and a tie! They look great!"]
+      - [Genie, "Those clothes look great … for a man! Something is wrong."]
+      - [Anna, "Let me see. There. Now try."]
+      - [Genie, "Oh. Thanks! Now these clothes look great on you!"]
+      - [Anna, "They do! Um, Genie, can you put on a gold belt?"]
+      - [Genie, "Sure! That looks great."]
+      - [Anna, "Can you put on a jacket?"]
+      - [Genie, "Why not?"]
+      - [Anna, "I love the jacket! How about a hat?"]
+      - [Genie, "Why not? Mm, take off the hat. That's better."]
+      - [Anna, "Genie, these clothes look and feel great! Let's go to the theater!"]
+      - [Genie, "Sorry, Anna. I have to help other friends. Go to the magazine if you want me to help again."]
+      - [Anna, "Thanks, Genie. Sure thing. Goodbye!"]
+      - [Genie, "Goodbye!"]
+      - [Anna, "There are many places in DC to go for a great evening out! And it's nice to have a friend to help me look my best. Until next time! Bye!"]
+  voa-l14-speaking:
+    kind: video
+    title: "Lesson 14: Speaking Practice"
+    url: https://voa-video.voanews.eu/pangeavideo/2016/05/f/ff/ffbcdde8-b378-41b0-8848-0d92ed7ba07a_hq.mp4
+    source: VOA Learning English
+    source_url: https://learningenglish.voanews.com/a/lets-learn-english-lesson-14-how-about-this/3323771.html
+    license: общественное достояние
+    license_en: "public domain"
+  voa-l14-pron:
+    kind: video
+    title: "Lesson 14: Pronunciation Practice"
+    url: https://voa-video.voanews.eu/pangeavideo/2016/05/5/5e/5e4cf6c6-3582-42fb-8f3d-60fcd8a1e546_hq.mp4
+    source: VOA Learning English
+    source_url: https://learningenglish.voanews.com/a/lets-learn-english-lesson-14-how-about-this/3323771.html
+    license: общественное достояние
+    license_en: "public domain"
+
 sections:
   - title: VOCABULARY
     subtitle: clothes
     image: course/preintermediate/cafe.svg
     image_alt: "Кафе в дождливый день: женщина за столом читает книгу, мужчина в красном пальто смотрит в телефон, бариста за стойкой наливает кофе, под столом спит собака"
+    image_alt_en: "A café on a rainy day: a woman at a table is reading a book, a man in a red coat is looking at his phone, a barista behind the counter is pouring coffee, a dog is sleeping under the table"
     steps:
       - key: 1c-clothes
         type: words
         instructions: "Одежда и аксессуары: прослушайте и добавьте в словарик."
+        instructions_en: "Clothes and accessories: learn the words and add them to your word list."
         data:
           words:
             - {en: "trousers", ru: "брюки", ipa: "ˈtraʊzəz"}
@@ -78,6 +136,7 @@ sections:
       - key: 1c-wearing
         type: choice
         instructions: "Посмотрите на картинку. Кто во что одет?"
+        instructions_en: "Look at the picture. Who is wearing what?"
         data:
           inline: true
           items:
@@ -90,6 +149,86 @@ sections:
             - {text: "white trainers", options: ["the woman", "the man", "the barista"], answer: 0}
             - {text: "black boots", options: ["the woman", "the man", "the barista"], answer: 1}
 
+  - title: LISTENING
+    subtitle: "What should I wear?"
+    steps:
+      - key: 1c-voa-predict
+        type: speak
+        category: speaking
+        instructions: "Анна идёт вечером в театр с друзьями и не знает, что надеть. Перед просмотром ответьте вслух: что носят в театр? Что вы надели бы сами?"
+        instructions_en: "Anna is going to the theatre with friends tonight and doesn't know what to wear. Before you watch, answer out loud: what do people wear to the theatre? What would you wear?"
+        data:
+          prompts:
+            - "What do people usually wear to the theatre in your city?"
+            - "Is it OK to wear jeans and a T-shirt? Why (not)?"
+          phrases: ["casual", "formal", "smart", "I'd wear…", "It depends on…"]
+
+      - key: 1c-voa-gist
+        type: choice
+        media: voa-l14
+        instructions: "Посмотрите видео один раз. Выберите правильный ответ."
+        instructions_en: "Watch the video once. Choose the correct answer."
+        data:
+          items:
+            - {text: "Where is Anna going tonight?", options: ["to a restaurant", "to the theatre", "to a concert"], answer: 1}
+            - {text: "Who helps Anna?", options: ["her friend from work", "a shop assistant", "a genie from a magazine"], answer: 2}
+            - {text: "How does Anna feel at the end?", options: ["She's happy with her clothes.", "She's tired.", "She wants to stay at home."], answer: 0}
+
+      - key: 1c-voa-detail
+        type: choice
+        media: voa-l14
+        instructions: "Посмотрите видео ещё раз. Что не так с каждым вариантом одежды?"
+        instructions_en: "Watch the video again. What is wrong with each outfit?"
+        data:
+          inline: true
+          items:
+            - {text: "jeans and a T-shirt", options: ["too casual", "too small", "the wrong colour"], answer: 0}
+            - {text: "the green dress", options: ["too large", "too small", "too formal"], answer: 1}
+            - {text: "the green shirt", options: ["too large", "too small", "too casual"], answer: 0}
+            - {text: "the green shirt and the orange skirt together", options: ["They don't match.", "They're too formal.", "They're too expensive."], answer: 0}
+            - {text: "a suit jacket, a dress shirt and a tie", options: ["They're clothes for a man.", "They're too casual.", "They're too small."], answer: 0}
+            - {text: "the hat", options: ["It looks better without it.", "It's too large.", "It's the wrong colour."], answer: 0}
+
+      - key: 1c-voa-words
+        type: gap
+        instructions: "Слова из видео. Вставьте подходящее слово."
+        instructions_en: "Words from the video. Complete with the correct word."
+        data:
+          bank: ["casual", "formal", "size", "medium", "match", "outfit", "looks great on"]
+          items:
+            - {text: "Jeans and trainers are too ___ for a wedding.", answers: ["casual"]}
+            - {text: "For a job interview, wear something more ___.", answers: ["formal"]}
+            - {text: "These shoes are the wrong ___. I need a 39.", answers: ["size"]}
+            - {text: "I'm not small and I'm not large — I'm ___.", answers: ["medium"]}
+            - {text: "A red shirt and pink trousers? They don't ___.", answers: ["match"]}
+            - {text: "I love your ___! Where did you buy the jacket?", answers: ["outfit"]}
+            - {text: "That colour really ___ you!", answers: ["looks great on"]}
+
+      - key: 1c-voa-pron
+        type: watch
+        category: pronunciation
+        media: voa-l14-pron
+        instructions: "Pronunciation Practice: посмотрите и повторяйте за ведущей вслух."
+        instructions_en: "Pronunciation Practice: watch and repeat after the presenter."
+
+      - key: 1c-voa-speaking
+        type: watch
+        category: speaking
+        media: voa-l14-speaking
+        instructions: "Speaking Practice: посмотрите и отвечайте на вопросы ведущей вслух, в паузах."
+        instructions_en: "Speaking Practice: watch and answer the presenter's questions out loud in the pauses."
+
+      - key: 1c-voa-speak
+        type: speak
+        instructions: "Помогите другу выбрать одежду. Используйте too + прилагательное и How about…? Запишите себя."
+        instructions_en: "Help a friend choose clothes. Use too + adjective and How about…? Record yourself."
+        data:
+          prompts:
+            - "Your friend is going to a job interview in jeans and an old T-shirt."
+            - "Your friend's new coat is two sizes too big."
+            - "Your friend wants to wear a green jacket with purple trousers."
+          phrases: ["That's too casual.", "It's too big for you.", "They don't match.", "How about…?", "Why don't you try…?", "That looks great on you!"]
+
   - title: PRONUNCIATION
     subtitle: "/ə/ and /ɜː/"
     steps:
@@ -101,31 +240,31 @@ sections:
           body: |
             **/ə/** (schwa) — короткий «нейтральный» звук. Бывает **только в безударных слогах**: *jack**e**t, sweat**er**, **a**bout, doct**or***.
             **/ɜː/** — долгий звук, всегда **под ударением**. Обычно пишется *ir, er, ur, or* после *w*: *sh**ir**t, l**ear**n, Th**ur**sday, w**or**k*.
-
-      - key: 1c-sounds-listen
-        type: listen
-        audio: sounds
-        instructions: "Послушайте и повторите слова."
+          body_en: |
+            **/ə/** (schwa) is a short, relaxed sound. It is **only in unstressed syllables**: *jack**e**t, sweat**er**, **a**bout, doct**or***.
+            **/ɜː/** is a long sound and is always **stressed**. It is often spelt *ir, er, ur*, or *or* after *w*: *sh**ir**t, l**ear**n, Th**ur**sday, w**or**k*.
 
       - key: 1c-schwa
         type: choice
         instructions: "Какой звук в выделенной (заглавными буквами) части слова?"
+        instructions_en: "Which sound is in the part of the word in capital letters?"
         data:
           inline: true
           items:
-            - {text: "doctOR", say: "doctor", options: ["/ə/", "/ɜː/"], answer: 0}
-            - {text: "SKIRT", say: "skirt", options: ["/ə/", "/ɜː/"], answer: 1}
-            - {text: "PURple", say: "purple", options: ["/ə/", "/ɜː/"], answer: 1}
-            - {text: "Again", say: "again", options: ["/ə/", "/ɜː/"], answer: 0}
-            - {text: "WORD", say: "word", options: ["/ə/", "/ɜː/"], answer: 1}
-            - {text: "sweatER", say: "sweater", options: ["/ə/", "/ɜː/"], answer: 0}
-            - {text: "FIRST", say: "first", options: ["/ə/", "/ɜː/"], answer: 1}
-            - {text: "pictURE", say: "picture", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "doctOR", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "SKIRT", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "PURple", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "Again", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "WORD", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "sweatER", options: ["/ə/", "/ɜː/"], answer: 0}
+            - {text: "FIRST", options: ["/ə/", "/ɜː/"], answer: 1}
+            - {text: "pictURE", options: ["/ə/", "/ɜː/"], answer: 0}
 
       - key: 1c-clothes-speak
         type: speak
         category: speaking
         instructions: "Ответьте вслух."
+        instructions_en: "Answer out loud."
         data:
           prompts:
             - "What are you wearing today?"
@@ -139,6 +278,7 @@ sections:
       - key: 1c-picture-gap
         type: gap
         instructions: "Посмотрите на картинку (в начале урока) и поставьте глагол в Present Continuous."
+        instructions_en: "Look at the picture (at the start of the lesson) and put the verb in the present continuous."
         data:
           items:
             - {text: "It ___ outside.", hint: "rain", answers: ["'s raining|is raining"]}
@@ -151,6 +291,7 @@ sections:
       - key: 1c-rule
         type: rule
         title: "Present Continuous и Present Simple"
+        title_en: "Present continuous and present simple"
         category: grammar
         data:
           body: |
@@ -167,10 +308,25 @@ sections:
 
             Правописание -ing: *make → making* (убираем -e), *run → running, sit → sitting* (удваиваем согласную),
             *lie → lying*, *study → studying*.
+          body_en: |
+            **Present continuous** = *am / is / are* + verb-**ing**:
+            - an action happening right now: *Sorry, I**'m driving**. I'll call you back.*
+            - a temporary situation around now: *She**'s learning** to drive this month.*
+            - what is happening in a picture: *In the picture a man **is standing** near the counter.*
+
+            **Present simple** — habits and permanent facts: *He **works** in a bank.*
+            Compare: *What **do** you **do**?* (your job) — *What **are** you **doing**?* (now).
+
+            **State verbs** don't usually take -ing: *like, love, hate, want, need, know, understand, remember, believe.*
+            *I **like** this song.* (❌ I'm liking)
+
+            -ing spelling: *make → making* (drop the -e), *run → running, sit → sitting* (double the consonant),
+            *lie → lying*, *study → studying*.
 
       - key: 1c-simple-cont
         type: choice
         instructions: "Simple или Continuous?"
+        instructions_en: "Simple or continuous?"
         data:
           items:
             - {text: "Look! It ___ again.", options: ["snows", "is snowing"], answer: 1}
@@ -185,6 +341,7 @@ sections:
       - key: 1c-ing
         type: gap
         instructions: "Напишите форму на -ing."
+        instructions_en: "Write the -ing form."
         data:
           items:
             - {text: "run → ___", answers: ["running"]}
@@ -196,12 +353,13 @@ sections:
             - {text: "write → ___", answers: ["writing"]}
             - {text: "travel → ___", answers: ["travelling|traveling"]}
 
-  - title: LISTENING
+  - title: READING
     steps:
       - key: 1c-photo-predict
         type: speak
         category: speaking
-        instructions: "Вы услышите интервью с уличным фотографом. Перед прослушиванием подумайте вслух: где лучше всего фотографировать людей? Что делает фотографию интересной?"
+        instructions: "Сейчас вы прочитаете интервью с уличным фотографом. Сначала подумайте вслух: где лучше всего фотографировать людей? Что делает фотографию интересной?"
+        instructions_en: "You are going to read an interview with a street photographer. First, think out loud: where is the best place to take photos of people? What makes a photo interesting?"
         data:
           prompts:
             - "Where can you take interesting photos of people?"
@@ -209,8 +367,9 @@ sections:
 
       - key: 1c-photo-q
         type: choice
-        audio: photographer
-        instructions: "Послушайте Лену и выберите правильный ответ."
+        dialogue: photographer
+        instructions: "Прочитайте интервью с Леной и выберите правильный ответ."
+        instructions_en: "Read the interview with Lena and choose the correct answer."
         data:
           items:
             - {text: "What was Lena's job ten years ago?", options: ["a photographer", "a waitress", "a journalist"], answer: 1}
@@ -221,7 +380,8 @@ sections:
 
       - key: 1c-photo-notes
         type: gap
-        instructions: "Послушайте ещё раз и допишите детали, которые любит Лена."
+        instructions: "Найдите в интервью детали, которые любит Лена, и допишите их."
+        instructions_en: "Find the details Lena loves in the interview and complete them."
         data:
           items:
             - {text: "the light through a wet ___", answers: ["window"]}
@@ -233,10 +393,12 @@ sections:
     subtitle: prepositions of place
     image: course/preintermediate/cafe.svg
     image_alt: "Та же картинка кафе"
+    image_alt_en: "The same café picture"
     steps:
       - key: 1c-prepositions
         type: gap
         instructions: "Посмотрите на картинку и вставьте предлог (нажмите на слово, чтобы вставить его в активное поле)."
+        instructions_en: "Look at the picture and complete with a preposition (tap a word to put it in the active gap)."
         data:
           bank: ["above", "behind", "between", "in", "in the corner", "on", "on the left", "on the right", "under"]
           items:
@@ -251,9 +413,10 @@ sections:
             - {text: "It's raining. There's a lot of water ___ the street.", answers: ["in|on"]}
 
       - key: 1c-scene-listen
-        type: listen
-        audio: scene
-        instructions: "Послушайте описание картинки и проверьте ответы."
+        type: dialogue
+        dialogue: scene
+        instructions: "Прочитайте описание картинки и проверьте свои ответы."
+        instructions_en: "Read the description of the picture and check your answers."
 
   - title: SPEAKING
     steps:
@@ -267,10 +430,16 @@ sections:
             - Что делают люди — **Present Continuous**: *A woman is reading a book.*
             - Где — **предлоги места**: *on the left, in the middle, in the background, next to, behind.*
             - Ваше мнение: *It looks… · I think… · I like it because…*
+          body_en: |
+            - What is in the picture — ***There is / There are***: *There's a plant in the corner.*
+            - What people are doing — the **present continuous**: *A woman is reading a book.*
+            - Where things are — **prepositions of place**: *on the left, in the middle, in the background, next to, behind.*
+            - Your opinion: *It looks… · I think… · I like it because…*
 
       - key: 1c-describe
         type: speak
         instructions: "Откройте любую фотографию (из телефона, из интернета) и опишите её за минуту. Запишите себя."
+        instructions_en: "Open any photo (from your phone or the internet) and describe it for a minute. Record yourself."
         data:
           prompts:
             - "Where is it? What can you see?"
@@ -286,6 +455,7 @@ homework:
       - key: 1c-hw-clothes
         type: gap
         instructions: "Что это? Напишите слово."
+        instructions_en: "What is it? Write the word."
         data:
           items:
             - {text: "You wear them on your feet when you go running: ___", answers: ["trainers"]}
@@ -298,6 +468,7 @@ homework:
       - key: 1c-hw-room
         type: gap
         instructions: "Опишите свою комнату: вставьте предлог."
+        instructions_en: "Describe your room: complete with a preposition."
         data:
           items:
             - {text: "My bed is ___ the window and the wardrobe.", answers: ["between"]}
@@ -311,6 +482,7 @@ homework:
       - key: 1c-hw-mixed
         type: gap
         instructions: "Present Simple или Present Continuous?"
+        instructions_en: "Present simple or present continuous?"
         data:
           items:
             - {text: "My dad usually ___ a suit, but today he ___ jeans.", hint: "wear", answers: ["wears", "'s wearing|is wearing"]}
@@ -326,8 +498,14 @@ homework:
         type: write
         data:
           prompt: "Опишите фотографию, которую вы любите: где она сделана, кто на ней, во что одеты люди, что они делают, почему она вам нравится."
+          prompt_en: "Describe a photo you love: where it was taken, who is in it, what the people are wearing, what they are doing and why you like it."
           min_words: 60
           checklist:
             - "There is / There are"
             - "Present Continuous для того, что происходит на фото"
             - "минимум три предлога места"
+          checklist_en:
+            - "There is / There are"
+            - "the present continuous for what is happening in the photo"
+            - "at least three prepositions of place"
+
