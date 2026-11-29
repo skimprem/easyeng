@@ -25,6 +25,39 @@ class Profile(models.Model):
         _("Карточек за одно повторение"), default=20,
         validators=[MinValueValidator(5), MaxValueValidator(200)],
     )
+    # Почта подтверждена кодом из письма — без этого вход не завершается (см. accounts/otp.py)
+    email_verified = models.BooleanField(default=False, editable=False)
 
     def __str__(self):
         return f"Профиль {self.user}"
+
+
+class EmailCode(models.Model):
+    """Одноразовый код из письма: подтверждение почты, второй шаг входа, сброс пароля.
+
+    Хранится только HMAC кода; код действует недолго, число попыток ограничено.
+    """
+
+    SIGNUP, LOGIN, VERIFY_EMAIL, RESET = "signup", "login", "verify_email", "reset"
+    PURPOSE_CHOICES = [
+        (SIGNUP, "Регистрация"),
+        (LOGIN, "Вход"),
+        (VERIFY_EMAIL, "Подтверждение почты"),
+        (RESET, "Сброс пароля"),
+    ]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="email_codes")
+    email = models.EmailField()
+    purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES)
+    code_hash = models.CharField(max_length=64)
+    created = models.DateTimeField(auto_now_add=True)
+    expires = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    used = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created"]
+        indexes = [models.Index(fields=["user", "purpose", "-created"])]
+
+    def __str__(self):
+        return f"{self.user} · {self.purpose} · {self.created:%Y-%m-%d %H:%M}"

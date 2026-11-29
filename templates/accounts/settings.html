@@ -5,6 +5,8 @@
 {% block main_class %}page narrow{% endblock %}
 {% block content %}
 <h1>{% translate "Настройки" %}</h1>
+<p class="muted">{% blocktranslate with email=user.email %}Почта для входа: <b>{{ email }}</b>{% endblocktranslate %} ·
+  <a href="{% url 'accounts:password_change' %}">{% translate "Сменить пароль" %}</a></p>
 <form method="post" class="settings">{% csrf_token %}
   {% if form.non_field_errors %}<div class="msg msg-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
 

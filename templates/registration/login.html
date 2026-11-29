@@ -11,6 +11,7 @@
     <input type="hidden" name="next" value="{{ next }}">
     <button class="btn btn-primary wide">{% translate "Войти" %}</button>
   </form>
+  <p class="muted center auth-links"><a href="{% url 'accounts:reset' %}">{% translate "Забыли пароль?" %}</a></p>
   <p class="muted center">{% translate "Нет аккаунта?" %} <a href="{% url 'accounts:signup' %}">{% translate "Зарегистрируйтесь" %}</a></p>
 </div>
 {% endblock %}

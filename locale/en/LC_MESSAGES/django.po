@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 23:50+0300\n"
+"POT-Creation-Date: 2026-11-29 09:08+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,17 +22,62 @@ msgstr ""
 msgid "Аккаунты"
 msgstr "Accounts"
 
-#: accounts/forms.py:19 accounts/models.py:19 dictionary/apps.py:8
-#: templates/accounts/settings.html:24 templates/base.html:39
+#: accounts/forms.py:24
+msgid "На эту почту придёт код подтверждения; она же нужна для входа."
+msgstr ""
+"We'll send a confirmation code to this address; you'll also use it to log "
+"in."
+
+#: accounts/forms.py:32
+msgid "Это имя уже занято"
+msgstr "This username is already taken"
+
+#: accounts/forms.py:38
+msgid "Аккаунт с этой почтой уже есть. Войдите или восстановите пароль."
+msgstr ""
+"There is already an account with this email. Log in or reset your password."
+
+#: accounts/forms.py:47
+#| msgid "Получен от пользователя"
+msgid "Email или имя пользователя"
+msgstr "Email or username"
+
+#: accounts/forms.py:49
+msgid "Пароль"
+msgstr "Password"
+
+#: accounts/forms.py:55 templates/registration/code.html:3
+#: templates/registration/code.html:7
+msgid "Код из письма"
+msgstr "Code from the email"
+
+#: accounts/forms.py:59
+msgid "Доверять этому устройству 30 дней"
+msgstr "Trust this device for 30 days"
+
+#: accounts/forms.py:64
+msgid "Код — это 6 цифр"
+msgstr "The code is 6 digits"
+
+#: accounts/forms.py:69
+msgid "Пришлём на неё код подтверждения."
+msgstr "We'll send a confirmation code to it."
+
+#: accounts/forms.py:78
+msgid "Эта почта уже привязана к другому аккаунту"
+msgstr "This email is already linked to another account"
+
+#: accounts/forms.py:88 accounts/models.py:19 dictionary/apps.py:8
+#: templates/accounts/settings.html:26 templates/base.html:39
 #: templates/dictionary/list.html:3 templates/dictionary/list.html:7
 msgid "Словари"
 msgstr "Dictionaries"
 
-#: accounts/forms.py:22
+#: accounts/forms.py:91
 msgid "Опрашиваются сверху вниз — перетащите, чтобы изменить порядок."
 msgstr "Checked from top to bottom — drag to change the order."
 
-#: accounts/forms.py:49
+#: accounts/forms.py:118
 msgid "Языки должны различаться"
 msgstr "The languages must be different"
 
@@ -60,13 +105,80 @@ msgstr ""
 msgid "Карточек за одно повторение"
 msgstr "Cards per review session"
 
-#: accounts/views.py:17
+#: accounts/otp.py:83
+msgid "EasyEng: код подтверждения регистрации"
+msgstr "EasyEng: your sign-up confirmation code"
+
+#: accounts/otp.py:84
+msgid "EasyEng: код для входа"
+msgstr "EasyEng: your login code"
+
+#: accounts/otp.py:85
+msgid "EasyEng: подтверждение почты"
+msgstr "EasyEng: confirm your email"
+
+#: accounts/otp.py:86
+msgid "EasyEng: сброс пароля"
+msgstr "EasyEng: password reset"
+
+#: accounts/otp.py:92
+#, python-format
+msgid ""
+"Ваш код: %(code)s\n"
+"\n"
+"Код действует 10 минут. Если вы не запрашивали его, просто проигнорируйте это письмо — без кода в аккаунт не войти."
+msgstr ""
+"Your code: %(code)s\n"
+"\n"
+"The code is valid for 10 minutes. If you didn't request it, just ignore this email — nobody can log in without the code."
+
+#: accounts/views.py:36 accounts/views.py:158
+#, python-format
+msgid "Код уже отправлен. Новый можно запросить через %(s)s с."
+msgstr "A code has already been sent. You can request a new one in %(s)s s."
+
+#: accounts/views.py:38 accounts/views.py:160 accounts/views.py:178
+#| msgid "Нельзя отправить текст самому себе"
+msgid "Не удалось отправить письмо. Попробуйте позже."
+msgstr "Couldn't send the email. Please try again later."
+
+#: accounts/views.py:90
+msgid ""
+"Слишком много неудачных попыток. Подождите 15 минут или восстановите пароль."
+msgstr "Too many failed attempts. Wait 15 minutes or reset your password."
+
+#: accounts/views.py:95
+msgid "Неверный логин или пароль."
+msgstr "Wrong login or password."
+
+#: accounts/views.py:103
+#| msgid "Аккаунты"
+msgid "Аккаунт отключён."
+msgstr "This account is disabled."
+
+#: accounts/views.py:143
 msgid "Добро пожаловать! Добавьте первый текст для чтения."
 msgstr "Welcome! Add your first text to read."
 
-#: accounts/views.py:27
+#: accounts/views.py:145 accounts/views.py:200
+msgid "Неверный или устаревший код. Проверьте письмо или запросите новый код."
+msgstr "Wrong or expired code. Check the email or request a new code."
+
+#: accounts/views.py:156
+msgid "Новый код отправлен."
+msgstr "A new code has been sent."
+
+#: accounts/views.py:198
+msgid "Пароль изменён."
+msgstr "Password changed."
+
+#: accounts/views.py:213
 msgid "Настройки сохранены"
 msgstr "Settings saved"
+
+#: accounts/views.py:227
+msgid "Пароль изменён. На других устройствах нужно войти заново."
+msgstr "Password changed. You'll need to log in again on your other devices."
 
 #: dictionary/forms.py:10
 msgid "Файл словаря"
@@ -320,38 +432,49 @@ msgstr "“%(title)s” added to your library"
 msgid "Настройки"
 msgstr "Settings"
 
-#: templates/accounts/settings.html:12
+#: templates/accounts/settings.html:8
+#, python-format
+msgid "Почта для входа: <b>%(email)s</b>"
+msgstr "Login email: <b>%(email)s</b>"
+
+#: templates/accounts/settings.html:9
+#: templates/registration/password_change.html:11
+#| msgid "Сбросить переводы?"
+msgid "Сменить пароль"
+msgstr "Change password"
+
+#: templates/accounts/settings.html:14
 msgid "Языки"
 msgstr "Languages"
 
-#: templates/accounts/settings.html:25
+#: templates/accounts/settings.html:27
 msgid "Выключенные не опрашиваются."
 msgstr "Disabled ones are skipped."
 
-#: templates/accounts/settings.html:25
+#: templates/accounts/settings.html:27
 #, python-format
 msgid "Свои словари загружаются в разделе <a href=\"%(dict_url)s\">«Словари»</a>."
 msgstr ""
 "You can upload your own dictionaries in <a "
 "href=\"%(dict_url)s\">Dictionaries</a>."
 
-#: templates/accounts/settings.html:32
+#: templates/accounts/settings.html:34
 msgid "онлайн"
 msgstr "online"
 
-#: templates/accounts/settings.html:35
+#: templates/accounts/settings.html:37
 msgid "Выше"
 msgstr "Up"
 
-#: templates/accounts/settings.html:36
+#: templates/accounts/settings.html:38
 msgid "Ниже"
 msgstr "Down"
 
-#: templates/accounts/settings.html:44
+#: templates/accounts/settings.html:46
 msgid "Словарик и повторение"
 msgstr "My words and reviews"
 
-#: templates/accounts/settings.html:55 templates/library/edit.html:33
+#: templates/accounts/settings.html:57 templates/library/edit.html:33
 #: templates/vocab/edit.html:10
 msgid "Сохранить"
 msgstr "Save"
@@ -813,6 +936,57 @@ msgstr ""
 "Plain text is converted to Markdown carefully: paragraphs are kept and "
 "chapter titles (“CHAPTER I”) become headings."
 
+#: templates/registration/add_email.html:3
+#: templates/registration/add_email.html:7
+msgid "Подтвердите почту"
+msgstr "Confirm your email"
+
+#: templates/registration/add_email.html:8
+#, python-format
+msgid ""
+"Аккаунт <b>%(name)s</b> ещё не привязан к подтверждённой почте. Теперь вход "
+"защищён кодом из письма — укажите адрес, на который его присылать."
+msgstr ""
+"The account <b>%(name)s</b> isn't linked to a confirmed email yet. Logging "
+"in is now protected by a code sent by email — enter the address to send it "
+"to."
+
+#: templates/registration/add_email.html:11
+#: templates/registration/reset.html:11
+#| msgid "Отправить"
+msgid "Отправить код"
+msgstr "Send code"
+
+#: templates/registration/code.html:8
+#, python-format
+msgid ""
+"Мы отправили 6-значный код на <b>%(email)s</b>. Код действует 10 минут."
+msgstr ""
+"We've sent a 6-digit code to <b>%(email)s</b>. It's valid for 10 minutes."
+
+#: templates/registration/code.html:11
+#| msgid "Проверить себя"
+msgid "Подтвердить и войти"
+msgstr "Confirm and log in"
+
+#: templates/registration/code.html:11 templates/registration/login.html:12
+#: templates/registration/signup.html:12
+msgid "Войти"
+msgstr "Log in"
+
+#: templates/registration/code.html:14
+msgid "Письмо не пришло? Проверьте «Спам» или"
+msgstr "No email? Check your spam folder or"
+
+#: templates/registration/code.html:15
+#| msgid "Отправить текст"
+msgid "отправьте код ещё раз"
+msgstr "send the code again"
+
+#: templates/registration/code.html:17
+msgid "← Начать вход заново"
+msgstr "← Start logging in again"
+
 #: templates/registration/logged_out.html:3
 msgid "Вы вышли."
 msgstr "You have logged out."
@@ -829,17 +1003,72 @@ msgstr "Log in"
 msgid "Читайте на иностранном языке — перевод по двойному клику."
 msgstr "Read in a foreign language — double-click a word to translate it."
 
-#: templates/registration/login.html:12 templates/registration/signup.html:12
-msgid "Войти"
-msgstr "Log in"
-
 #: templates/registration/login.html:14
+msgid "Забыли пароль?"
+msgstr "Forgot your password?"
+
+#: templates/registration/login.html:15
 msgid "Нет аккаунта?"
 msgstr "No account?"
 
-#: templates/registration/login.html:14
+#: templates/registration/login.html:15
 msgid "Зарегистрируйтесь"
 msgstr "Sign up"
+
+#: templates/registration/password_change.html:3
+#: templates/registration/password_change.html:7
+msgid "Смена пароля"
+msgstr "Change password"
+
+#: templates/registration/password_change.html:8
+msgid "После смены пароля на других устройствах нужно будет войти заново."
+msgstr ""
+"After you change your password, you'll need to log in again on your other "
+"devices."
+
+#: templates/registration/password_change.html:13
+#| msgid "Настройки"
+msgid "← К настройкам"
+msgstr "← Back to settings"
+
+#: templates/registration/reset.html:3 templates/registration/reset.html:7
+#| msgid "Направление перевода"
+msgid "Восстановление пароля"
+msgstr "Reset your password"
+
+#: templates/registration/reset.html:8
+msgid "Укажите почту аккаунта — пришлём на неё код для сброса пароля."
+msgstr ""
+"Enter your account email and we'll send you a code to reset your password."
+
+#: templates/registration/reset.html:13
+msgid "← Вернуться ко входу"
+msgstr "← Back to login"
+
+#: templates/registration/reset_confirm.html:3
+#: templates/registration/reset_confirm.html:7
+#| msgid "Новый текст"
+msgid "Новый пароль"
+msgstr "New password"
+
+#: templates/registration/reset_confirm.html:8
+#, python-format
+msgid ""
+"Если аккаунт с почтой <b>%(email)s</b> существует, на неё отправлен код. "
+"Введите его и новый пароль."
+msgstr ""
+"If there is an account with <b>%(email)s</b>, a code has been sent to it. "
+"Enter the code and your new password."
+
+#: templates/registration/reset_confirm.html:12
+#| msgid "Сбросить переводы?"
+msgid "Сохранить пароль и войти"
+msgstr "Save password and log in"
+
+#: templates/registration/reset_confirm.html:14
+#| msgid "Сбросить переводы?"
+msgid "Запросить код ещё раз"
+msgstr "Request a new code"
 
 #: templates/registration/signup.html:3 templates/registration/signup.html:7
 msgid "Регистрация"

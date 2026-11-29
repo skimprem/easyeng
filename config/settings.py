@@ -137,6 +137,26 @@ MEDIA_ROOT = VAR_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_URL = "login"
+
+# Сессия: 90 дней и продлевается при каждом заходе — входить заново нужно редко.
+# Код из письма на знакомом устройстве — раз в 30 дней (accounts/otp.py).
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 90
+SESSION_SAVE_EVERY_REQUEST = True
+
+# Почта для кодов подтверждения. Gmail: адрес и пароль приложения
+# (https://myaccount.google.com/apppasswords, нужна двухэтапная проверка в Google).
+# Без EMAIL_HOST_USER письма пишутся в консоль (удобно для разработки).
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 15
+EMAIL_BACKEND = (
+    "django.core.mail.backends.smtp.EmailBackend" if EMAIL_HOST_USER
+    else "django.core.mail.backends.console.EmailBackend"
+)
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"EasyEng <{EMAIL_HOST_USER}>" if EMAIL_HOST_USER else "EasyEng <noreply@localhost>")
 LOGIN_REDIRECT_URL = "library:list"
 LOGOUT_REDIRECT_URL = "login"
 
