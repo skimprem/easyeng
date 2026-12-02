@@ -434,3 +434,15 @@ class WholeSiteEnglishTests(CourseTestBase):
         self.set_lang("en")
         resp = self.client.post(reverse("accounts:settings"), {}, follow=True)
         self.assertNotContains(resp, "Настройки сохранены")
+
+
+class CssIsolationTests(TestCase):
+    """Стили курса не должны задевать читалку: у неё <body class="reading">."""
+
+    def test_no_bare_reading_rules(self):
+        import re
+
+        css = (Path(settings.BASE_DIR) / "static" / "css" / "app.css").read_text(encoding="utf-8")
+        allowed = {".reading .topbar"}  # правило самой читалки
+        rules = {m.group(0).strip() for m in re.finditer(r"^\.reading(?![\w-])[^{,]*", css, flags=re.M)}
+        self.assertEqual(rules - allowed, set())

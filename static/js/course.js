@@ -334,7 +334,7 @@
   }
 
   function lookupFromPoint(e) {
-    const area = e.target.closest(".reading");
+    const area = e.target.closest(".course-text");
     if (!area) return;
     let node = null;
     let offset = 0;
@@ -351,7 +351,7 @@
   }
   document.addEventListener("dblclick", lookupFromPoint);
   document.addEventListener("contextmenu", (e) => {
-    if (e.target.closest(".reading") && matchMedia("(pointer: coarse)").matches) {
+    if (e.target.closest(".course-text") && matchMedia("(pointer: coarse)").matches) {
       e.preventDefault();
       lookupFromPoint(e);
     }
