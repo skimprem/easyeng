@@ -33,7 +33,7 @@
       {% if m.transcript %} · <button type="button" class="linklike small" data-transcript>{{ ui.show_text }}</button>{% endif %}
     </figcaption>
     {% if m.transcript %}
-    <div class="dialogue reading transcript" lang="en" hidden>
+    <div class="dialogue course-text transcript" lang="en" hidden>
       {% for line in m.transcript %}<p class="line"><b class="speaker">{{ line.0 }}</b> {{ line.1 }}</p>{% endfor %}
     </div>
     {% endif %}
@@ -41,7 +41,7 @@
   {% endwith %}{% endif %}
 
   {% if it.dialogue %}
-  <div class="dialogue reading" lang="en">
+  <div class="dialogue course-text" lang="en">
     {% if it.dialogue.title %}<h3 class="reading-title">{{ it.dialogue.title }}</h3>{% endif %}
     {% for line in it.dialogue.lines %}<p class="line"><b class="speaker">{{ line.0 }}</b> {{ line.1 }}</p>{% endfor %}
   </div>
@@ -123,7 +123,7 @@
     </div>
 
   {% elif a.type == "text" %}
-    <div class="reading" lang="en">
+    <div class="course-text" lang="en">
       {% if a.title %}<h3 class="reading-title">{{ a.title }}</h3>{% endif %}
       {{ d.html|safe }}
     </div>
@@ -149,7 +149,7 @@
   {% elif a.type == "write" %}
     {% if d.prompt %}<p class="q">{{ d.prompt }}</p>{% endif %}
     {% if d.checklist %}<ul class="checklist muted">{% for c in d.checklist %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
-    {% if d.model %}<details class="model"><summary class="small">{{ ui.model_answer }}</summary><div class="reading" lang="en">{{ d.model|linebreaks }}</div></details>{% endif %}
+    {% if d.model %}<details class="model"><summary class="small">{{ ui.model_answer }}</summary><div class="course-text" lang="en">{{ d.model|linebreaks }}</div></details>{% endif %}
     <textarea rows="7" class="essay" placeholder="{{ ui.write_placeholder }}" lang="en"></textarea>
     <span class="muted small"><span data-wc>0</span>{% if d.min_words %} / {{ d.min_words }}{% endif %} {{ ui.words }}</span>
   {% endif %}

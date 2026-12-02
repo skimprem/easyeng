@@ -591,11 +591,11 @@ input.blank.bad { border-color: var(--bad); background: color-mix(in srgb, var(-
 .tip-title { font-weight: 700; color: var(--c, var(--accent)); margin-bottom: .3rem; }
 
 
-.reading { font: 400 1.08rem/1.7 var(--read); max-width: 40rem; padding: 1rem 1.2rem; background: var(--surface);
+.course-text { font: 400 1.08rem/1.7 var(--read); max-width: 40rem; padding: 1rem 1.2rem; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius); }
 .reading-title { font: 600 1.4rem/1.25 var(--read); margin: 0 0 .6rem; }
-.reading p { margin: 0 0 .8em; }
-.reading strong { background: color-mix(in srgb, #f2c230 35%, transparent); font-weight: inherit; padding: 0 .1em; }
+.course-text p { margin: 0 0 .8em; }
+.course-text strong { background: color-mix(in srgb, #f2c230 35%, transparent); font-weight: inherit; padding: 0 .1em; }
 .dialogue { margin: .4rem 0 .8rem; }
 .dialogue .line { margin: 0 0 .35em; }
 .dialogue .speaker { font-family: var(--ui); font-size: .85em; color: var(--accent); margin-right: .3em; }
