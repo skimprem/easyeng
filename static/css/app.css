@@ -668,3 +668,10 @@ input.blank.bad { border-color: var(--bad); background: color-mix(in srgb, var(-
 .bank-back a:hover { border-color: var(--accent); text-decoration: none; }
 /* Место, куда вернулись из банка, — подсвечиваем */
 .bank-ref:target, .activity:target { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 4px; }
+
+/* Вход и подтверждение кода */
+.auth-links { margin-top: 1rem; }
+.auth-links form, form.auth-links { display: inline; }
+.auth input[name="code"] { font: 600 1.6rem/1.2 var(--ui); letter-spacing: .4em; text-align: center; }
+.auth .field:has(input[type=checkbox]) { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: .5rem; }
+.auth .field input[type=checkbox] { width: auto; }

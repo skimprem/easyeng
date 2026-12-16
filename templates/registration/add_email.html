@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Подтвердите почту" %}{% endblock %}
+{% block main_class %}page narrow{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>{% translate "Подтвердите почту" %}</h1>
+  <p class="muted">{% blocktranslate with name=user_obj.username %}Аккаунт <b>{{ name }}</b> ещё не привязан к подтверждённой почте. Теперь вход защищён кодом из письма — укажите адрес, на который его присылать.{% endblocktranslate %}</p>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <button class="btn btn-primary wide">{% translate "Отправить код" %}</button>
+  </form>
+</div>
+{% endblock %}

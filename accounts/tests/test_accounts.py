@@ -6,11 +6,11 @@ User = get_user_model()
 
 
 class AccountTests(TestCase):
-    def test_signup_creates_profile_and_logs_in(self):
+    def test_signup_creates_profile(self):
         resp = self.client.post(reverse("accounts:signup"), {
-            "username": "newbie", "email": "", "password1": "Very-Secret-42", "password2": "Very-Secret-42",
+            "username": "newbie", "email": "newbie@example.com", "password1": "Very-Secret-42", "password2": "Very-Secret-42",
         })
-        self.assertRedirects(resp, reverse("library:list"))
+        self.assertRedirects(resp, reverse("accounts:code"))  # вход — после кода из письма (см. test_auth)
         user = User.objects.get(username="newbie")
         self.assertEqual((user.profile.source_lang, user.profile.target_lang), ("en", "ru"))
 

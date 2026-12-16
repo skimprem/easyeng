@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Восстановление пароля" %}{% endblock %}
+{% block main_class %}page narrow{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>{% translate "Восстановление пароля" %}</h1>
+  <p class="muted">{% translate "Укажите почту аккаунта — пришлём на неё код для сброса пароля." %}</p>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <button class="btn btn-primary wide">{% translate "Отправить код" %}</button>
+  </form>
+  <p class="muted center"><a href="{% url 'login' %}">{% translate "← Вернуться ко входу" %}</a></p>
+</div>
+{% endblock %}

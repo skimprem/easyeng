@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Новый пароль" %}{% endblock %}
+{% block main_class %}page narrow{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>{% translate "Новый пароль" %}</h1>
+  <p class="muted">{% blocktranslate %}Если аккаунт с почтой <b>{{ email }}</b> существует, на неё отправлен код. Введите его и новый пароль.{% endblocktranslate %}</p>
+  <form method="post">{% csrf_token %}
+    {% with form=code_form %}{% include "_form.html" %}{% endwith %}
+    {% with form=pass_form %}{% include "_form.html" %}{% endwith %}
+    <button class="btn btn-primary wide">{% translate "Сохранить пароль и войти" %}</button>
+  </form>
+  <p class="muted center"><a href="{% url 'accounts:reset' %}">{% translate "Запросить код ещё раз" %}</a></p>
+</div>
+{% endblock %}

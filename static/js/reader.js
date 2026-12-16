@@ -441,6 +441,34 @@
     show(range, word);
   });
 
+  // Выделение мышью части слова («engage» в «engaged») или целого слова протяжкой —
+  // переводим выделенное, как при двойном клике. Только в пределах одного текстового
+  // узла: так в выделение не попадёт текст закреплённых переводов над словами.
+  reader.addEventListener("mouseup", (e) => {
+    if (e.detail !== 1 || e.button !== 0 || lastPointer === "touch") return;
+    if (e.target.closest("ruby.gloss, a")) return;
+    setTimeout(() => {
+      const s = selectionInReader();
+      if (!s) return;
+      const r = s.range;
+      const node = r.startContainer;
+      if (node !== r.endContainer || node.nodeType !== Node.TEXT_NODE || !content.contains(node) || node.parentElement.closest("rt")) return;
+      let start = r.startOffset, end = r.endOffset;
+      while (start < end && !WORD_CHAR.test(node.data[start])) start++;
+      while (end > start && !WORD_CHAR.test(node.data[end - 1])) end--;
+      while (start < end && /['’\-]/.test(node.data[start])) start++;
+      while (end > start && /['’\-]/.test(node.data[end - 1])) end--;
+      const word = node.data.slice(start, end);
+      if (!word || !WORD_RE.test(word) || word.length > 40) return;
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, end);
+      s.sel.removeAllRanges();
+      s.sel.addRange(range);
+      show(range, word);
+    }, 0);
+  });
+
   // ---------- Сенсорные экраны: перевод по тапу ----------
   // Текст на телефоне невыделяемый (см. CSS): иначе Chrome показывает свои
   // меню «Перевести / Скопировать» и «Touch to Search» поверх читалки.
